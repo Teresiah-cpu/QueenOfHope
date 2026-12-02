@@ -1,0 +1,386 @@
+
+import { useState } from 'react';
+import {
+    Users,
+    Heart,
+    HandHeart,
+    BookOpen,
+    Send,
+    ArrowRight
+} from 'lucide-react';
+
+import { Link } from 'react-router-dom';
+
+import './Join.css';
+
+function Join() {
+    const [formData, setFormData] = useState({
+        fullName: '',
+        email: '',
+        phone: '',
+        location: '',
+        interest: 'Women Empowerment',
+        reason: ''
+    });
+
+    const [submitted, setSubmitted] = useState(false);
+
+    function handleChange(event) {
+        const { name, value } = event.target;
+
+        setFormData((previousData) => ({
+            ...previousData,
+            [name]: value
+        }));
+    }
+
+    function handleSubmit(event) {
+        event.preventDefault();
+        setSubmitted(true);
+    }
+
+    const membershipBenefits = [
+        {
+            icon: Users,
+            title: 'Community and Connection',
+            description:
+                'Become part of a community where women connect, encourage and support one another.'
+        },
+        {
+            icon: BookOpen,
+            title: 'Learning and Growth',
+            description:
+                'Participate in opportunities that encourage personal development, knowledge and confidence.'
+        },
+        {
+            icon: HandHeart,
+            title: 'Make a Difference',
+            description:
+                'Contribute to initiatives that promote dignity, empowerment and positive community change.'
+        },
+        {
+            icon: Heart,
+            title: 'Support and Encouragement',
+            description:
+                'Find encouragement and meaningful connections through shared experiences and activities.'
+        }
+    ];
+
+    return (
+        <main className="join-page">
+
+            {/* HERO */}
+            <section className="join-hero">
+                <div className="join-hero-content">
+                    <span className="eyebrow">
+                        YOU BELONG HERE
+                    </span>
+
+                    <h1>Join Queen of Hope</h1>
+
+                    <p>
+                        Become part of a community that believes
+                        in hope, dignity, empowerment and the
+                        strength of women supporting women.
+                    </p>
+
+                    <a href="#membership-form" className="button-gold">
+                        Express Your Interest
+                    </a>
+                </div>
+            </section>
+
+            {/* INTRODUCTION */}
+            <section className="join-intro section-container">
+                <span className="eyebrow">
+                    BE PART OF SOMETHING MEANINGFUL
+                </span>
+
+                <h2>Together, We Can Create Lasting Change</h2>
+
+                <p>
+                    Queen of Hope welcomes individuals who believe
+                    in empowering women, promoting dignity,
+                    supporting communities and creating opportunities
+                    for positive transformation.
+                </p>
+            </section>
+
+            {/* BENEFITS */}
+            <section className="join-benefits">
+                <div className="section-container">
+
+                    <div className="section-heading">
+                        <span className="eyebrow">
+                            WHY JOIN US?
+                        </span>
+
+                        <h2>Grow, Connect and Make a Difference</h2>
+
+                        <p>
+                            Being part of a community creates
+                            opportunities to learn, contribute
+                            and inspire others.
+                        </p>
+                    </div>
+
+                    <div className="join-benefits-grid">
+                        {membershipBenefits.map((benefit, index) => {
+                            const Icon = benefit.icon;
+
+                            return (
+                                <article
+                                    className="join-benefit-card"
+                                    key={index}
+                                >
+                                    <div className="join-benefit-icon">
+                                        <Icon size={27} />
+                                    </div>
+
+                                    <h3>{benefit.title}</h3>
+
+                                    <p>{benefit.description}</p>
+                                </article>
+                            );
+                        })}
+                    </div>
+
+                </div>
+            </section>
+
+            {/* MEMBERSHIP INTEREST FORM */}
+            <section
+                className="join-form-section"
+                id="membership-form"
+            >
+                <div className="section-container join-form-layout">
+
+                    <div className="join-form-info">
+                        <span className="eyebrow">
+                            TAKE THE FIRST STEP
+                        </span>
+
+                        <h2>We Would Love to Connect With You</h2>
+
+                        <p>
+                            Complete the form to express your interest
+                            in joining Queen of Hope. Our team can
+                            follow up with you about membership and
+                            available participation opportunities.
+                        </p>
+
+                        <div className="join-form-points">
+                            <div>
+                                <Heart size={20} />
+                                <span>Be part of a supportive community</span>
+                            </div>
+
+                            <div>
+                                <Users size={20} />
+                                <span>Participate in community activities</span>
+                            </div>
+
+                            <div>
+                                <HandHeart size={20} />
+                                <span>Contribute to meaningful initiatives</span>
+                            </div>
+                        </div>
+
+                        <p className="join-privacy-note">
+                            Your information should be handled
+                            respectfully and only used for
+                            membership-related communication.
+                        </p>
+                    </div>
+
+                    <div className="join-form-card">
+                        <div className="join-form-heading">
+                            <h2>Membership Interest Form</h2>
+
+                            <p>
+                                Tell us a little about yourself.
+                            </p>
+                        </div>
+
+                        {submitted ? (
+                            <div className="join-success">
+                                <Send size={36} />
+
+                                <h3>Thank You for Your Interest!</h3>
+
+                                <p>
+                                    Your form has been completed.
+                                    We will enable actual submission
+                                    and follow-up when we connect
+                                    this form to Django.
+                                </p>
+
+                                <button
+                                    type="button"
+                                    className="button-royal"
+                                    onClick={() => {
+                                        setSubmitted(false);
+
+                                        setFormData({
+                                            fullName: '',
+                                            email: '',
+                                            phone: '',
+                                            location: '',
+                                            interest: 'Women Empowerment',
+                                            reason: ''
+                                        });
+                                    }}
+                                >
+                                    Submit Another Response
+                                </button>
+                            </div>
+                        ) : (
+                            <form
+                                className="join-form"
+                                onSubmit={handleSubmit}
+                            >
+                                <div className="join-field">
+                                    <label htmlFor="join-name">
+                                        Full Name *
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        id="join-name"
+                                        name="fullName"
+                                        placeholder="Enter your full name"
+                                        value={formData.fullName}
+                                        onChange={handleChange}
+                                        required
+                                    />
+                                </div>
+
+                                <div className="join-form-row">
+                                    <div className="join-field">
+                                        <label htmlFor="join-email">
+                                            Email Address *
+                                        </label>
+
+                                        <input
+                                            type="email"
+                                            id="join-email"
+                                            name="email"
+                                            placeholder="Your email address"
+                                            value={formData.email}
+                                            onChange={handleChange}
+                                            required
+                                        />
+                                    </div>
+
+                                    <div className="join-field">
+                                        <label htmlFor="join-phone">
+                                            Phone Number *
+                                        </label>
+
+                                        <input
+                                            type="tel"
+                                            id="join-phone"
+                                            name="phone"
+                                            placeholder="Your phone number"
+                                            value={formData.phone}
+                                            onChange={handleChange}
+                                            required
+                                        />
+                                    </div>
+                                </div>
+
+                                <div className="join-field">
+                                    <label htmlFor="join-location">
+                                        Your Location *
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        id="join-location"
+                                        name="location"
+                                        placeholder="Town, county or area"
+                                        value={formData.location}
+                                        onChange={handleChange}
+                                        required
+                                    />
+                                </div>
+
+                                <div className="join-field">
+                                    <label htmlFor="join-interest">
+                                        Area of Interest *
+                                    </label>
+
+                                    <select
+                                        id="join-interest"
+                                        name="interest"
+                                        value={formData.interest}
+                                        onChange={handleChange}
+                                        required
+                                    >
+                                        <option>Women Empowerment</option>
+                                        <option>Mentorship</option>
+                                        <option>Community Outreach</option>
+                                        <option>GBV Awareness and Prevention</option>
+                                        <option>Faith and Fellowship</option>
+                                        <option>Volunteering</option>
+                                        <option>Partnership</option>
+                                        <option>General Membership</option>
+                                    </select>
+                                </div>
+
+                                <div className="join-field">
+                                    <label htmlFor="join-reason">
+                                        Why Would You Like to Join?
+                                    </label>
+
+                                    <textarea
+                                        id="join-reason"
+                                        name="reason"
+                                        rows="5"
+                                        placeholder="Tell us what interests you about Queen of Hope..."
+                                        value={formData.reason}
+                                        onChange={handleChange}
+                                    />
+                                </div>
+
+                                <button
+                                    type="submit"
+                                    className="join-submit"
+                                >
+                                    Submit Interest
+                                    <Send size={17} />
+                                </button>
+                            </form>
+                        )}
+                    </div>
+
+                </div>
+            </section>
+
+            {/* CTA */}
+            <section className="join-cta">
+                <div className="section-container">
+                    <span className="eyebrow">
+                        HOPE IS STRONGER TOGETHER
+                    </span>
+
+                    <h2>Your Journey Can Inspire Someone Else</h2>
+
+                    <p>
+                        Every contribution matters. Together,
+                        we can encourage women, strengthen communities
+                        and create opportunities for lasting change.
+                    </p>
+
+                    <Link to="/contact" className="button-gold">
+                        Contact Our Team
+                        <ArrowRight size={17} />
+                    </Link>
+                </div>
+            </section>
+
+        </main>
+    );
+}
+
+export default Join;

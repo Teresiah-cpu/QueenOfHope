@@ -1,0 +1,485 @@
+
+/* VOLUNTEER PAGE */
+
+.volunteer-page {
+    width: 100%;
+    overflow: hidden;
+}
+
+/* HERO */
+
+.volunteer-hero {
+    min-height: 480px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 85px 7%;
+    background: linear-gradient(
+        135deg,
+        var(--plum),
+        var(--primary)
+    );
+    color: var(--white);
+}
+
+.volunteer-hero-content {
+    max-width: 850px;
+}
+
+.volunteer-hero .eyebrow {
+    color: var(--gold-light);
+}
+
+.volunteer-hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 5vw, 4.3rem);
+    line-height: 1.15;
+    margin: 20px 0;
+}
+
+.volunteer-hero h1 span {
+    display: block;
+    color: var(--gold-light);
+}
+
+.volunteer-hero p {
+    max-width: 700px;
+    margin: 0 auto 30px;
+    line-height: 1.8;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+/* INTRODUCTION */
+
+.volunteer-intro {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 55px;
+    align-items: center;
+    padding-top: 90px;
+    padding-bottom: 90px;
+}
+
+.volunteer-intro-content h2 {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4vw, 3rem);
+    color: var(--primary);
+    margin: 15px 0 22px;
+}
+
+.volunteer-intro-content p {
+    color: var(--muted);
+    line-height: 1.9;
+    margin-bottom: 16px;
+}
+
+.volunteer-intro-highlight {
+    padding: 45px 35px;
+    background: var(--secondary);
+    border-radius: 16px;
+    border-bottom: 5px solid var(--gold);
+}
+
+.volunteer-highlight-icon {
+    font-size: 42px;
+    margin-bottom: 18px;
+}
+
+.volunteer-intro-highlight h3 {
+    font-family: var(--font-display);
+    color: var(--primary);
+    font-size: 1.7rem;
+    line-height: 1.5;
+    margin-bottom: 15px;
+}
+
+.volunteer-intro-highlight p {
+    color: var(--muted);
+    line-height: 1.8;
+}
+
+/* VOLUNTEERING AREAS */
+
+.volunteer-areas-section {
+    padding: 90px 0;
+    background: var(--secondary);
+}
+
+.volunteer-areas-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin-top: 45px;
+}
+
+.volunteer-area-card {
+    padding: 32px 25px;
+    background: var(--white);
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.volunteer-area-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-soft);
+}
+
+.volunteer-area-icon {
+    width: 65px;
+    height: 65px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(128, 77, 139, 0.1);
+    border-radius: 50%;
+    font-size: 28px;
+    margin-bottom: 20px;
+}
+
+.volunteer-area-card h3 {
+    font-family: var(--font-display);
+    color: var(--primary);
+    margin-bottom: 12px;
+    font-size: 1.3rem;
+}
+
+.volunteer-area-card p {
+    color: var(--muted);
+    line-height: 1.8;
+    font-size: 0.95rem;
+}
+
+/* BENEFITS */
+
+.volunteer-benefits {
+    padding-top: 90px;
+    padding-bottom: 90px;
+}
+
+.volunteer-benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+    margin-top: 45px;
+}
+
+.volunteer-benefit {
+    display: flex;
+    gap: 22px;
+    padding: 25px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--white);
+}
+
+.volunteer-benefit > span {
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--primary);
+    color: var(--white);
+    border-radius: 50%;
+    font-weight: 700;
+}
+
+.volunteer-benefit h3 {
+    color: var(--primary);
+    font-family: var(--font-display);
+    margin-bottom: 10px;
+}
+
+.volunteer-benefit p {
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+/* PROCESS */
+
+.volunteer-process-section {
+    padding: 90px 0;
+    background: var(--secondary);
+}
+
+.volunteer-process-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    margin-top: 45px;
+}
+
+.volunteer-process-card {
+    padding: 30px;
+    background: var(--white);
+    border-radius: 12px;
+    border-bottom: 4px solid var(--gold);
+}
+
+.volunteer-step {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    background: var(--primary);
+    color: var(--white);
+    border-radius: 50%;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.volunteer-process-card h3 {
+    font-family: var(--font-display);
+    color: var(--primary);
+    margin-bottom: 12px;
+}
+
+.volunteer-process-card p {
+    color: var(--muted);
+    line-height: 1.8;
+}
+
+/* VOLUNTEER FORM */
+
+.volunteer-form-section {
+    padding: 90px 7%;
+    background: var(--white);
+}
+
+.volunteer-form-container {
+    max-width: 1150px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 65px;
+    align-items: start;
+}
+
+.volunteer-form-intro {
+    padding-top: 25px;
+}
+
+.volunteer-form-intro h2 {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4vw, 3rem);
+    color: var(--primary);
+    margin: 18px 0;
+}
+
+.volunteer-form-intro > p {
+    color: var(--muted);
+    line-height: 1.8;
+}
+
+.volunteer-form-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    padding: 22px;
+    background: var(--secondary);
+    border-left: 4px solid var(--gold);
+    border-radius: 9px;
+    margin-top: 30px;
+}
+
+.volunteer-form-note span {
+    font-size: 25px;
+}
+
+.volunteer-form-note p {
+    color: var(--muted);
+    line-height: 1.8;
+}
+
+.volunteer-contact {
+    margin-top: 40px;
+}
+
+.volunteer-contact h3 {
+    font-family: var(--font-display);
+    color: var(--primary);
+    margin-bottom: 10px;
+}
+
+.volunteer-contact p {
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+/* FORM CARD */
+
+.volunteer-form-card {
+    padding: 38px;
+    background: var(--white);
+    border-radius: 16px;
+    box-shadow: var(--shadow-soft);
+    border: 1px solid var(--border);
+}
+
+.volunteer-form-card h3 {
+    font-family: var(--font-display);
+    color: var(--primary);
+    font-size: 1.5rem;
+    margin-bottom: 25px;
+}
+
+.volunteer-field {
+    margin-bottom: 20px;
+}
+
+.volunteer-field label {
+    display: block;
+    font-weight: 600;
+    color: var(--foreground);
+    margin-bottom: 9px;
+}
+
+.volunteer-field input,
+.volunteer-field select,
+.volunteer-field textarea {
+    width: 100%;
+    padding: 14px 15px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--white);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-size: 0.95rem;
+    outline: none;
+}
+
+.volunteer-field textarea {
+    resize: vertical;
+    min-height: 110px;
+}
+
+.volunteer-field input:focus,
+.volunteer-field select:focus,
+.volunteer-field textarea:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(128, 77, 139, 0.1);
+}
+
+.volunteer-submit {
+    width: 100%;
+    padding: 16px;
+    border: none;
+    cursor: pointer;
+}
+
+.volunteer-disclaimer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.8rem;
+    line-height: 1.6;
+    margin-top: 16px;
+}
+
+/* SUCCESS MESSAGE */
+
+.volunteer-success {
+    text-align: center;
+    padding: 40px 10px;
+}
+
+.volunteer-success-icon {
+    font-size: 55px;
+    margin-bottom: 20px;
+}
+
+.volunteer-success h2 {
+    color: var(--primary);
+    font-family: var(--font-display);
+    margin-bottom: 18px;
+}
+
+.volunteer-success p {
+    color: var(--muted);
+    line-height: 1.8;
+    margin-bottom: 18px;
+}
+
+/* FINAL CTA */
+
+.volunteer-final-cta {
+    padding: 85px 0;
+    text-align: center;
+    background: var(--plum);
+    color: var(--white);
+}
+
+.volunteer-final-cta .eyebrow {
+    color: var(--gold-light);
+}
+
+.volunteer-final-cta h2 {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4vw, 3rem);
+    margin: 18px 0;
+}
+
+.volunteer-final-cta p {
+    max-width: 650px;
+    margin: 0 auto 30px;
+    color: rgba(255, 255, 255, 0.9);
+    line-height: 1.8;
+}
+
+/* RESPONSIVENESS */
+
+@media (max-width: 900px) {
+    .volunteer-intro {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .volunteer-areas-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .volunteer-form-container {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+}
+
+@media (max-width: 650px) {
+    .volunteer-hero {
+        min-height: 420px;
+        padding: 65px 6%;
+    }
+
+    .volunteer-intro,
+    .volunteer-benefits {
+        padding-top: 60px;
+        padding-bottom: 60px;
+    }
+
+    .volunteer-areas-section,
+    .volunteer-process-section {
+        padding: 60px 0;
+    }
+
+    .volunteer-areas-grid,
+    .volunteer-benefits-grid,
+    .volunteer-process-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .volunteer-form-section {
+        padding: 60px 5%;
+    }
+
+    .volunteer-form-card {
+        padding: 25px 18px;
+    }
+
+    .volunteer-final-cta {
+        padding: 65px 5%;
+    }
+}

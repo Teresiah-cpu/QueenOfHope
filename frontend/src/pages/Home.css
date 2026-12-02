@@ -1,0 +1,500 @@
+
+/* GENERAL HOMEPAGE CONTAINER */
+
+.home-page {
+    width: 100%;
+    overflow: hidden;
+}
+
+.home-container {
+    width: min(100% - 40px, 1280px);
+    margin: 0 auto;
+}
+
+
+/* HERO SECTION */
+
+.home-hero {
+    position: relative;
+    min-height: 650px;
+    display: flex;
+    align-items: center;
+    background: var(--plum);
+    color: var(--white);
+    overflow: hidden;
+}
+
+.home-hero-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    opacity: 0.55;
+}
+
+.home-hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        rgba(48, 27, 61, 1) 0%,
+        rgba(48, 27, 61, 0.88) 48%,
+        rgba(48, 27, 61, 0.25) 100%
+    );
+}
+
+.home-hero-content {
+    position: relative;
+    z-index: 2;
+    padding-top: 100px;
+    padding-bottom: 100px;
+}
+
+.home-hero-text {
+    max-width: 760px;
+}
+
+.home-hero h1 {
+    margin-top: 22px;
+    font-size: clamp(43px, 6vw, 76px);
+    font-weight: 600;
+    line-height: 1.08;
+    letter-spacing: -1.5px;
+}
+
+.home-hero h1 span {
+    color: var(--gold);
+    font-style: italic;
+}
+
+.home-hero-description {
+    max-width: 620px;
+    margin-top: 25px;
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 18px;
+    line-height: 1.8;
+}
+
+.home-hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 35px;
+}
+
+
+/* IMPACT STATISTICS */
+
+.impact-section {
+    background: linear-gradient(
+        120deg,
+        #e9c978,
+        #c99b3e
+    );
+    color: #35213e;
+}
+
+.impact-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+    padding-top: 35px;
+    padding-bottom: 35px;
+}
+
+.impact-item {
+    text-align: center;
+}
+
+.impact-number {
+    font-family: var(--font-display);
+    font-size: 43px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.impact-label {
+    margin-top: 5px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+
+/* SECTION HEADINGS */
+
+.section-heading {
+    max-width: 750px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.section-heading h2 {
+    margin-top: 15px;
+    color: var(--primary);
+    font-size: clamp(36px, 5vw, 53px);
+}
+
+
+/* FOUR PILLARS */
+
+.pillars-section {
+    padding: 100px 0;
+    background: var(--background);
+}
+
+.pillars-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+    margin-top: 55px;
+}
+
+.pillar-card {
+    padding: 30px 25px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.pillar-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-soft);
+}
+
+.pillar-icon {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 12px;
+    background: var(--secondary);
+    color: var(--primary);
+    transition: background 0.25s ease, color 0.25s ease;
+}
+
+.pillar-card:hover .pillar-icon {
+    background: var(--primary);
+    color: var(--gold);
+}
+
+.pillar-card h3 {
+    margin-top: 22px;
+    font-size: 25px;
+}
+
+.pillar-card p {
+    margin-top: 12px;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+
+/* MEETINGS SECTION */
+
+.meetings-section {
+    background: var(--secondary);
+    padding: 100px 0;
+}
+
+.meetings-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 65px;
+}
+
+.meetings-image-wrapper {
+    overflow: hidden;
+    border-radius: 25px;
+    box-shadow: var(--shadow-soft);
+}
+
+.meetings-image-wrapper img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
+
+.meetings-content h2 {
+    margin-top: 15px;
+    color: var(--primary);
+    font-size: clamp(36px, 4vw, 51px);
+}
+
+.meetings-description {
+    margin-top: 20px;
+    color: var(--muted);
+    line-height: 1.8;
+}
+
+.meeting-schedule {
+    display: grid;
+    gap: 15px;
+    margin-top: 28px;
+    margin-bottom: 28px;
+}
+
+.meeting-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 18px;
+    background: var(--white);
+    border-radius: 12px;
+}
+
+.meeting-item svg {
+    flex-shrink: 0;
+    color: var(--primary);
+}
+
+.meeting-item p {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    font-size: 14px;
+}
+
+.meeting-item span {
+    color: var(--muted);
+}
+
+
+/* DEVOTIONAL AND HELP CARDS */
+
+.hope-cards-section {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 25px;
+    padding-top: 100px;
+    padding-bottom: 100px;
+}
+
+.devotional-card {
+    display: block;
+    padding: 40px;
+    border-radius: 20px;
+    background: var(--primary);
+    color: var(--white);
+    transition: transform 0.25s ease;
+}
+
+.devotional-card:hover,
+.get-help-card:hover {
+    transform: translateY(-5px);
+}
+
+.devotional-card > svg {
+    color: var(--gold);
+}
+
+.devotional-verse {
+    margin-top: 28px;
+    font-family: var(--font-display);
+    font-size: clamp(27px, 3.2vw, 40px);
+    font-style: italic;
+    line-height: 1.35;
+}
+
+.devotional-reference {
+    margin-top: 22px;
+    color: var(--gold);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.get-help-card {
+    display: block;
+    padding: 35px;
+    border: 2px solid var(--gold);
+    border-radius: 20px;
+    background: var(--gold-light);
+    transition: transform 0.25s ease;
+}
+
+.get-help-card > svg {
+    color: var(--primary);
+}
+
+.get-help-card h3 {
+    margin-top: 25px;
+    color: var(--primary);
+    font-size: 32px;
+}
+
+.get-help-card p {
+    margin-top: 12px;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.get-help-card span {
+    display: inline-block;
+    margin-top: 20px;
+    color: var(--primary);
+    font-weight: 700;
+}
+
+
+/* DONATION CALL TO ACTION */
+
+.donation-cta {
+    padding: 100px 0;
+    background: linear-gradient(
+        135deg,
+        var(--plum),
+        var(--primary)
+    );
+    color: var(--white);
+}
+
+.donation-cta-content {
+    max-width: 850px;
+    text-align: center;
+}
+
+.donation-cta h2 {
+    font-size: clamp(38px, 5vw, 56px);
+}
+
+.donation-cta h2 span {
+    color: var(--gold);
+}
+
+.donation-cta p {
+    max-width: 650px;
+    margin: 22px auto 0;
+    color: rgba(255, 255, 255, 0.8);
+    line-height: 1.8;
+}
+
+.donation-cta-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 32px;
+}
+
+
+/* TABLET RESPONSIVENESS */
+
+@media (max-width: 1000px) {
+
+    .pillars-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .meetings-grid {
+        gap: 35px;
+    }
+
+    .home-hero {
+        min-height: 580px;
+    }
+
+}
+
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 700px) {
+
+    .home-container {
+        width: min(100% - 30px, 1280px);
+    }
+
+    .home-hero {
+        min-height: 620px;
+    }
+
+    .home-hero-image {
+        object-position: 60% center;
+    }
+
+    .home-hero-overlay {
+        background: rgba(48, 27, 61, 0.78);
+    }
+
+    .home-hero-content {
+        padding-top: 80px;
+        padding-bottom: 80px;
+    }
+
+    .home-hero h1 {
+        font-size: clamp(40px, 10vw, 57px);
+    }
+
+    .home-hero-description {
+        font-size: 16px;
+    }
+
+    .impact-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 30px 15px;
+    }
+
+    .impact-number {
+        font-size: 36px;
+    }
+
+    .pillars-section,
+    .meetings-section {
+        padding: 70px 0;
+    }
+
+    .pillars-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+        margin-top: 35px;
+    }
+
+    .pillar-card {
+        padding: 25px;
+    }
+
+    .meetings-grid {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .hope-cards-section {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding-top: 70px;
+        padding-bottom: 70px;
+    }
+
+    .devotional-card,
+    .get-help-card {
+        padding: 28px;
+    }
+
+    .donation-cta {
+        padding: 75px 0;
+    }
+
+}
+
+@media (max-width: 420px) {
+
+    .home-hero-buttons,
+    .donation-cta-buttons {
+        flex-direction: column;
+    }
+
+    .home-hero-buttons a,
+    .donation-cta-buttons a {
+        width: 100%;
+    }
+
+    .impact-number {
+        font-size: 32px;
+    }
+
+}

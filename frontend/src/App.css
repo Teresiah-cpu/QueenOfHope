@@ -1,0 +1,45 @@
+.app {
+    min-height: 100vh;
+    background-color: #faf7fc;
+    color: #352344;
+    font-family: Arial, sans-serif;
+}
+
+.hero {
+    background-color: #51316f;
+    color: white;
+    text-align: center;
+    padding: 70px 20px;
+}
+
+.hero h1 {
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 18px;
+}
+
+.content {
+    max-width: 800px;
+    margin: 50px auto;
+    padding: 30px;
+    text-align: center;
+}
+
+.success {
+    background-color: white;
+    border: 1px solid #e5d9ed;
+    border-radius: 12px;
+    padding: 30px;
+    margin-top: 25px;
+}
+
+.success h3 {
+    color: #68428a;
+}
+
+.error {
+    color: #c62828;
+}

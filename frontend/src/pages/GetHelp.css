@@ -1,0 +1,482 @@
+
+/* GET HELP PAGE */
+
+.get-help-page {
+    width: 100%;
+    overflow: hidden;
+}
+
+/* HERO SECTION */
+
+.help-hero {
+    min-height: 480px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 85px 7%;
+    background: linear-gradient(
+        135deg,
+        var(--plum),
+        var(--primary)
+    );
+    color: var(--white);
+}
+
+.help-hero-content {
+    max-width: 850px;
+}
+
+.help-hero .eyebrow {
+    color: var(--gold-light);
+}
+
+.help-hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 5vw, 4.3rem);
+    line-height: 1.15;
+    margin: 20px 0;
+}
+
+.help-hero h1 span {
+    display: block;
+    color: var(--gold-light);
+}
+
+.help-hero p {
+    max-width: 700px;
+    margin: 0 auto 30px;
+    line-height: 1.8;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+/* INTRODUCTION */
+
+.help-intro {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 55px;
+    align-items: center;
+    padding-top: 90px;
+    padding-bottom: 90px;
+}
+
+.help-intro-content h2 {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4vw, 3rem);
+    color: var(--primary);
+    margin: 15px 0 22px;
+}
+
+.help-intro-content p {
+    color: var(--muted);
+    line-height: 1.9;
+    margin-bottom: 16px;
+}
+
+.help-intro-quote {
+    padding: 45px 35px;
+    background: var(--secondary);
+    border-radius: 16px;
+    border-bottom: 5px solid var(--gold);
+}
+
+.help-quote-icon {
+    font-size: 42px;
+    margin-bottom: 18px;
+}
+
+.help-intro-quote h3 {
+    font-family: var(--font-display);
+    color: var(--primary);
+    font-size: 1.7rem;
+    line-height: 1.5;
+    margin-bottom: 15px;
+}
+
+.help-intro-quote p {
+    color: var(--muted);
+    line-height: 1.8;
+}
+
+/* SUPPORT OPTIONS */
+
+.help-support-section {
+    padding: 90px 0;
+    background: var(--secondary);
+}
+
+.help-support-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin-top: 45px;
+}
+
+.help-support-card {
+    padding: 32px 25px;
+    background: var(--white);
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.help-support-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-soft);
+}
+
+.help-support-icon {
+    width: 65px;
+    height: 65px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(128, 77, 139, 0.1);
+    border-radius: 50%;
+    font-size: 28px;
+    margin-bottom: 20px;
+}
+
+.help-support-card h3 {
+    font-family: var(--font-display);
+    color: var(--primary);
+    margin-bottom: 12px;
+    font-size: 1.3rem;
+}
+
+.help-support-card p {
+    color: var(--muted);
+    line-height: 1.8;
+    font-size: 0.95rem;
+}
+
+/* HOW IT WORKS */
+
+.help-process {
+    padding-top: 90px;
+    padding-bottom: 90px;
+}
+
+.help-process-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    margin-top: 45px;
+}
+
+.help-process-card {
+    padding: 30px;
+    border-left: 3px solid var(--gold);
+    background: var(--white);
+    box-shadow: var(--shadow-soft);
+    border-radius: 10px;
+}
+
+.help-step-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    background: var(--primary);
+    color: var(--white);
+    border-radius: 50%;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.help-process-card h3 {
+    font-family: var(--font-display);
+    color: var(--primary);
+    margin-bottom: 12px;
+}
+
+.help-process-card p {
+    color: var(--muted);
+    line-height: 1.8;
+}
+
+/* REQUEST SUPPORT */
+
+.help-request-section {
+    padding: 90px 7%;
+    background: var(--secondary);
+}
+
+.help-request-container {
+    max-width: 1150px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 65px;
+    align-items: start;
+}
+
+.help-request-intro {
+    padding-top: 25px;
+}
+
+.help-request-intro h2 {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4vw, 3rem);
+    color: var(--primary);
+    margin: 18px 0;
+}
+
+.help-request-intro > p {
+    color: var(--muted);
+    line-height: 1.8;
+}
+
+.help-request-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    padding: 22px;
+    background: var(--white);
+    border-left: 4px solid var(--gold);
+    border-radius: 9px;
+    margin-top: 30px;
+}
+
+.help-request-note > span {
+    font-size: 25px;
+}
+
+.help-request-note h4 {
+    color: var(--primary);
+    margin-bottom: 8px;
+}
+
+.help-request-note p {
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.7;
+}
+
+.help-contact-link {
+    margin-top: 40px;
+}
+
+.help-contact-link h3 {
+    font-family: var(--font-display);
+    color: var(--primary);
+    margin-bottom: 10px;
+}
+
+.help-contact-link p {
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+/* FORM CARD */
+
+.help-request-form-card {
+    background: var(--white);
+    padding: 38px;
+    border-radius: 16px;
+    box-shadow: var(--shadow-soft);
+}
+
+.help-request-form-card h3 {
+    font-family: var(--font-display);
+    color: var(--primary);
+    font-size: 1.5rem;
+    margin-bottom: 25px;
+}
+
+.help-form-field {
+    margin-bottom: 20px;
+}
+
+.help-form-field label {
+    display: block;
+    font-weight: 600;
+    color: var(--foreground);
+    margin-bottom: 9px;
+}
+
+.help-form-field input,
+.help-form-field select,
+.help-form-field textarea {
+    width: 100%;
+    padding: 14px 15px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--white);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-size: 0.95rem;
+    outline: none;
+}
+
+.help-form-field textarea {
+    resize: vertical;
+    min-height: 130px;
+}
+
+.help-form-field input:focus,
+.help-form-field select:focus,
+.help-form-field textarea:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(128, 77, 139, 0.1);
+}
+
+.help-form-privacy {
+    font-size: 0.85rem;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+.help-submit {
+    width: 100%;
+    border: none;
+    cursor: pointer;
+    padding: 16px;
+}
+
+.help-form-disclaimer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.8rem;
+    line-height: 1.6;
+    margin-top: 16px;
+}
+
+/* SUCCESS MESSAGE */
+
+.help-success {
+    text-align: center;
+    padding: 40px 10px;
+}
+
+.help-success-icon {
+    font-size: 55px;
+    margin-bottom: 20px;
+}
+
+.help-success h2 {
+    color: var(--primary);
+    font-family: var(--font-display);
+    margin-bottom: 18px;
+}
+
+.help-success p {
+    color: var(--muted);
+    line-height: 1.8;
+    margin-bottom: 18px;
+}
+
+/* SAFETY SECTION */
+
+.help-safety-section {
+    padding: 85px 0;
+    background: var(--white);
+}
+
+.help-safety-content {
+    max-width: 850px;
+    margin: auto;
+    text-align: center;
+}
+
+.help-safety-content h2 {
+    color: var(--primary);
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4vw, 3rem);
+    margin: 18px 0;
+}
+
+.help-safety-content p {
+    color: var(--muted);
+    line-height: 1.9;
+    margin-bottom: 16px;
+}
+
+.help-safety-content .button-outline {
+    display: inline-block;
+    margin-top: 15px;
+}
+
+/* FINAL CTA */
+
+.help-final-cta {
+    padding: 85px 0;
+    text-align: center;
+    background: var(--plum);
+    color: var(--white);
+}
+
+.help-final-cta .eyebrow {
+    color: var(--gold-light);
+}
+
+.help-final-cta h2 {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4vw, 3rem);
+    margin: 18px 0;
+}
+
+.help-final-cta p {
+    max-width: 650px;
+    margin: 0 auto 30px;
+    color: rgba(255, 255, 255, 0.9);
+    line-height: 1.8;
+}
+
+/* RESPONSIVENESS */
+
+@media (max-width: 900px) {
+    .help-intro {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .help-support-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .help-request-container {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+}
+
+@media (max-width: 650px) {
+    .help-hero {
+        min-height: 420px;
+        padding: 65px 6%;
+    }
+
+    .help-intro {
+        padding-top: 60px;
+        padding-bottom: 60px;
+    }
+
+    .help-support-section,
+    .help-process {
+        padding-top: 60px;
+        padding-bottom: 60px;
+    }
+
+    .help-support-grid,
+    .help-process-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .help-request-section {
+        padding: 60px 5%;
+    }
+
+    .help-request-form-card {
+        padding: 25px 18px;
+    }
+
+    .help-safety-section,
+    .help-final-cta {
+        padding: 65px 5%;
+    }
+}
