@@ -6,7 +6,9 @@ import {
     BriefcaseBusiness,
     HandHeart,
     BookOpen,
-    ArrowRight
+    ArrowRight,
+    Heart,
+    Sparkles
 } from 'lucide-react';
 
 import { Link } from 'react-router-dom';
@@ -64,16 +66,94 @@ function Programs() {
 
             {/* HERO */}
             <section className="programs-hero">
-                <div className="programs-hero-content">
-                    <span className="eyebrow">WHAT WE DO</span>
+                <div className="programs-hero-container">
 
-                    <h1>Our Programs</h1>
+                    <div className="programs-hero-content">
+                        <span className="eyebrow">WHAT WE DO</span>
 
-                    <p>
-                        Creating opportunities, building confidence
-                        and restoring hope through meaningful
-                        programs that transform lives.
-                    </p>
+                        <h1>
+                            Creating Change.
+                            <span> Inspiring Hope.</span>
+                        </h1>
+
+                        <p>
+                            Discover the programs through which we empower
+                            women, strengthen communities, promote dignity
+                            and create opportunities for lasting transformation.
+                        </p>
+
+                        <div className="programs-hero-actions">
+                            <Link to="/contact" className="button-gold">
+                                Explore Our Work
+                                <ArrowRight size={17} />
+                            </Link>
+
+                            <span className="programs-hero-note">
+                                <Heart size={15} />
+                                Every woman deserves an opportunity to thrive.
+                            </span>
+                        </div>
+                    </div>
+
+                    <div className="programs-hero-visual">
+
+                        <div className="programs-hero-orbit orbit-one"></div>
+                        <div className="programs-hero-orbit orbit-two"></div>
+                        <div className="programs-hero-glow"></div>
+
+                        <div className="programs-hero-art">
+
+                            <div className="programs-art-backdrop"></div>
+
+                            <div className="programs-art-person person-one">
+                                <div className="programs-person-head"></div>
+                                <div className="programs-person-hair"></div>
+                                <div className="programs-person-body"></div>
+                            </div>
+
+                            <div className="programs-art-person person-two">
+                                <div className="programs-person-head"></div>
+                                <div className="programs-person-hair"></div>
+                                <div className="programs-person-body"></div>
+                            </div>
+
+                            <div className="programs-art-person person-three">
+                                <div className="programs-person-head"></div>
+                                <div className="programs-person-hair"></div>
+                                <div className="programs-person-body"></div>
+                            </div>
+
+                            <div className="programs-art-sparkle sparkle-one">
+                                <Sparkles size={22} />
+                            </div>
+
+                            <div className="programs-art-sparkle sparkle-two">
+                                <Heart size={20} />
+                            </div>
+
+                        </div>
+
+                        <div className="programs-floating-card programs-card-top">
+                            <div className="programs-floating-icon">
+                                <HeartHandshake size={21} />
+                            </div>
+                            <div>
+                                <strong>Growing Together</strong>
+                                <small>Building stronger futures</small>
+                            </div>
+                        </div>
+
+                        <div className="programs-floating-card programs-card-bottom">
+                            <Heart size={17} />
+                            <span>Empowerment • Hope • Change</span>
+                        </div>
+
+                        <span className="programs-hero-caption">
+                            Together, we make a difference.
+                        </span>
+
+                    </div>
+
                 </div>
             </section>
 
@@ -82,7 +162,10 @@ function Programs() {
 
                 <span className="eyebrow">OUR APPROACH</span>
 
-                <h2>Empowering Women Through Action</h2>
+                <h2>
+                    Empowering Women
+                    <span> Through Action</span>
+                </h2>
 
                 <p>
                     At Queen of Hope, we believe lasting transformation
@@ -97,10 +180,16 @@ function Programs() {
                     create pathways towards a better future.
                 </p>
 
+                <div className="programs-intro-divider">
+                    <span></span>
+                    <Heart size={17} />
+                    <span></span>
+                </div>
+
             </section>
 
             {/* PROGRAM CARDS */}
-            <section className="programs-list">
+            <section className="programs-list" id="our-programs">
 
                 <div className="section-container">
 
@@ -173,6 +262,7 @@ function Programs() {
 
                         <Link to="/volunteer" className="button-gold">
                             Volunteer With Us
+                            <ArrowRight size={16} />
                         </Link>
 
                         <Link to="/donate" className="button-outline">

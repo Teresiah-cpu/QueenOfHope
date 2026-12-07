@@ -1,7 +1,14 @@
 
 import { useEffect, useState } from 'react';
 
-import { BookOpen, Heart, ArrowRight } from 'lucide-react';
+import {
+    BookOpen,
+    Heart,
+    ArrowRight,
+    Sparkles,
+    Cross
+} from 'lucide-react';
+
 import { Link } from 'react-router-dom';
 
 import './Devotionals.css';
@@ -40,20 +47,76 @@ function Devotionals() {
     return (
         <main className="devotionals-page">
 
+            {/* HERO SECTION */}
             <section className="devotionals-hero">
                 <div className="devotionals-hero-content">
-                    <span className="eyebrow">FAITH • HOPE • ENCOURAGEMENT</span>
+                    <span className="eyebrow">
+                        FAITH • HOPE • ENCOURAGEMENT
+                    </span>
 
-                    <h1>Devotionals</h1>
+                    <h1>
+                        Nourish Your Spirit,
+                        <span> Renew Your Hope.</span>
+                    </h1>
 
                     <p>
                         Words of faith and encouragement to strengthen
                         your spirit, renew your hope and remind you
                         of the value within you.
                     </p>
+
+                    <a href="#devotional-messages" className="button-gold">
+                        Explore Devotionals
+                        <ArrowRight size={17} />
+                    </a>
+
+                    <div className="devotionals-hero-note">
+                        <Heart size={16} />
+                        <span>A little encouragement for your journey</span>
+                    </div>
+                </div>
+
+                <div className="devotionals-hero-visual">
+                    <div className="devotional-orbit"></div>
+
+                    <div className="devotional-sunlight"></div>
+
+                    <div className="devotional-bible">
+                        <div className="bible-page bible-page-left">
+                            <span className="bible-lines"></span>
+                            <span className="bible-lines"></span>
+                            <span className="bible-lines"></span>
+                            <span className="bible-lines short"></span>
+                        </div>
+
+                        <div className="bible-page bible-page-right">
+                            <BookOpen size={35} />
+                            <span className="bible-verse">
+                                Words of Life
+                            </span>
+                            <span className="bible-lines"></span>
+                            <span className="bible-lines"></span>
+                            <span className="bible-lines short"></span>
+                        </div>
+                    </div>
+
+                    <div className="devotional-floating-card">
+                        <Sparkles size={18} />
+                        <span>Grace for Today</span>
+                    </div>
+
+                    <div className="devotional-cross">
+                        <Cross size={30} />
+                    </div>
+
+                    <div className="devotional-hero-caption">
+                        <Heart size={17} />
+                        <span>Faith makes room for hope</span>
+                    </div>
                 </div>
             </section>
 
+            {/* INTRODUCTION */}
             <section className="devotionals-intro section-container">
                 <BookOpen size={38} />
 
@@ -67,14 +130,23 @@ function Devotionals() {
                     Word, we find encouragement, wisdom and hope
                     to keep moving forward.
                 </p>
+
+                <div className="devotional-intro-divider">
+                    <span></span>
+                    <Heart size={15} />
+                    <span></span>
+                </div>
             </section>
 
-            <section className="devotional-list">
+            {/* DEVOTIONAL LIST */}
+            <section className="devotional-list" id="devotional-messages">
                 <div className="section-container">
 
                     <div className="section-heading">
                         <span className="eyebrow">WORDS OF HOPE</span>
+
                         <h2>Encouragement for Your Journey</h2>
+
                         <p>
                             Take a moment to reflect on these
                             messages and the scriptures that inspire them.
@@ -137,6 +209,7 @@ function Devotionals() {
                 </div>
             </section>
 
+            {/* REFLECTION SECTION */}
             <section className="devotional-reflection section-container">
                 <div className="reflection-content">
                     <span className="eyebrow">A REMINDER FOR YOU</span>
@@ -157,6 +230,7 @@ function Devotionals() {
                 </div>
             </section>
 
+            {/* CALL TO ACTION */}
             <section className="devotionals-cta">
                 <div className="section-container">
                     <span className="eyebrow">LET US GROW TOGETHER</span>

@@ -1,7 +1,7 @@
 
-/* 
+/* =====================================
    MEETINGS PAGE
- */
+===================================== */
 
 .meetings-page {
     overflow: hidden;
@@ -10,85 +10,435 @@
 /* HERO SECTION */
 
 .meetings-hero {
-    min-height: 420px;
-    display: flex;
+    position: relative;
+    min-height: 540px;
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
     align-items: center;
-    justify-content: center;
-    padding: 75px 20px;
-    text-align: center;
-    color: var(--white);
+    gap: 40px;
+    padding: 80px max(7%, calc((100% - 1200px) / 2));
+    overflow: hidden;
+    color: var(--plum);
     background:
         radial-gradient(
-            circle at 85% 20%,
+            circle at 80% 15%,
             rgba(214, 173, 84, 0.2),
-            transparent 35%
+            transparent 32%
         ),
         linear-gradient(
-            135deg,
-            #301b3d,
-            #673b82 65%,
-            #76508a
+            120deg,
+            #faf6fb,
+            #eee5f3 58%,
+            #f8f2e9
         );
 }
 
+.meetings-hero::before {
+    content: '';
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    top: -230px;
+    left: -130px;
+    border: 1px solid rgba(103, 59, 130, 0.13);
+    border-radius: 50%;
+}
+
+.meetings-hero::after {
+    content: '';
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    right: -140px;
+    bottom: -190px;
+    border: 1px solid rgba(214, 173, 84, 0.3);
+    border-radius: 50%;
+}
+
 .meetings-hero-content {
-    max-width: 760px;
+    position: relative;
+    z-index: 2;
+    max-width: 600px;
+}
+
+.meetings-hero .eyebrow {
+    display: inline-block;
+    padding: 9px 16px;
+    border: 1px solid rgba(103, 59, 130, 0.2);
+    border-radius: 30px;
+    background: rgba(255, 255, 255, 0.7);
+    color: var(--primary);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.7px;
 }
 
 .meetings-hero h1 {
-    margin: 18px 0;
-    font-size: clamp(42px, 6vw, 65px);
+    margin: 23px 0 20px;
+    color: var(--plum);
+    font-size: clamp(40px, 5.5vw, 65px);
+    line-height: 1.13;
+    letter-spacing: -1.8px;
+}
+
+.meetings-hero h1 span {
+    display: block;
+    color: var(--primary);
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-weight: 500;
 }
 
 .meetings-hero p {
-    max-width: 650px;
-    margin: 0 auto 28px;
-    color: rgba(255, 255, 255, 0.82);
-    font-size: 16px;
-    line-height: 1.8;
-}
-
-/* INTRODUCTION */
-
-.meetings-intro {
-    max-width: 850px;
-    padding-top: 85px;
-    padding-bottom: 75px;
-    text-align: center;
-}
-
-.meetings-intro h2 {
-    margin: 15px 0 20px;
-    color: var(--plum);
-    font-size: clamp(34px, 4vw, 45px);
-}
-
-.meetings-intro p {
+    max-width: 550px;
+    margin: 0;
     color: var(--muted);
     font-size: 15px;
     line-height: 1.9;
 }
 
+.meetings-hero-content > .button-gold {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 27px;
+    padding: 14px 23px;
+    border-radius: 30px;
+    text-decoration: none;
+}
+
+.meetings-hero-note {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: 23px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.meetings-hero-note svg {
+    color: var(--primary);
+}
+
+/* HERO ILLUSTRATION */
+
+.meetings-hero-visual {
+    position: relative;
+    min-height: 390px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.meetings-hero-orbit {
+    position: absolute;
+    width: 340px;
+    height: 340px;
+    border: 1px solid rgba(103, 59, 130, 0.17);
+    border-radius: 50%;
+}
+
+.meetings-hero-orbit::before,
+.meetings-hero-orbit::after {
+    content: '';
+    position: absolute;
+    border: 1px solid rgba(214, 173, 84, 0.3);
+    border-radius: 50%;
+}
+
+.meetings-hero-orbit::before {
+    inset: 25px;
+}
+
+.meetings-hero-orbit::after {
+    inset: 55px;
+}
+
+.meetings-hero-glow {
+    position: absolute;
+    width: 250px;
+    height: 250px;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,
+        rgba(214, 173, 84, 0.25),
+        rgba(214, 173, 84, 0.04) 65%,
+        transparent 75%
+    );
+}
+
+.meetings-hero-art {
+    position: relative;
+    z-index: 2;
+    width: 290px;
+    height: 260px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.meeting-art-circle {
+    position: absolute;
+    border-radius: 50%;
+}
+
+.meeting-art-circle-one {
+    width: 245px;
+    height: 245px;
+    background: linear-gradient(
+        145deg,
+        #e8d9ee,
+        #d9c5e4
+    );
+}
+
+.meeting-art-circle-two {
+    width: 190px;
+    height: 190px;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+}
+
+.meeting-people {
+    position: relative;
+    z-index: 2;
+    width: 220px;
+    height: 190px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 9px;
+}
+
+.meeting-person {
+    position: relative;
+    width: 65px;
+    height: 145px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.person-head {
+    position: relative;
+    z-index: 2;
+    width: 42px;
+    height: 48px;
+    border-radius: 48% 48% 45% 45%;
+    background: #9c6959;
+}
+
+.person-body {
+    width: 65px;
+    height: 105px;
+    margin-top: -3px;
+    border-radius: 30px 30px 10px 10px;
+    background: #76508a;
+}
+
+.person-one {
+    transform: rotate(-5deg);
+}
+
+.person-one .person-head {
+    background: #8e5e4e;
+}
+
+.person-one .person-body {
+    background: #76508a;
+}
+
+.person-two {
+    z-index: 3;
+    height: 165px;
+}
+
+.person-two .person-head {
+    width: 47px;
+    height: 52px;
+    background: #b77d60;
+}
+
+.person-two .person-body {
+    width: 75px;
+    height: 120px;
+    background: #c49a45;
+}
+
+.person-three {
+    transform: rotate(5deg);
+}
+
+.person-three .person-head {
+    background: #6d473b;
+}
+
+.person-three .person-body {
+    background: #a17ab2;
+}
+
+.meeting-art-heart {
+    position: absolute;
+    z-index: 4;
+    top: 13px;
+    right: 22px;
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--white);
+    color: #c49a45;
+    box-shadow: 0 10px 25px rgba(48, 27, 61, 0.1);
+}
+
+.meeting-floating-card {
+    position: absolute;
+    z-index: 4;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 13px 17px;
+    border: 1px solid rgba(103, 59, 130, 0.08);
+    border-radius: 30px;
+    background: var(--white);
+    color: var(--plum);
+    box-shadow: 0 12px 30px rgba(48, 27, 61, 0.1);
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.meeting-floating-card svg {
+    color: var(--primary);
+}
+
+.meeting-floating-top {
+    top: 42px;
+    right: -5px;
+}
+
+.meeting-floating-bottom {
+    bottom: 48px;
+    left: -15px;
+}
+
+.meetings-hero-caption {
+    position: absolute;
+    z-index: 3;
+    bottom: 5px;
+    left: 50%;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 12px 18px;
+    border-radius: 30px;
+    background: var(--white);
+    color: var(--plum);
+    box-shadow: 0 12px 30px rgba(48, 27, 61, 0.1);
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    transform: translateX(-50%);
+}
+
+.meetings-hero-caption span {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #c49a45;
+}
+
+/* INTRODUCTION */
+
+.meetings-intro {
+    width: 100%;
+    max-width: 850px;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 95px 22px 85px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.meetings-intro .eyebrow {
+    color: var(--primary);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+}
+
+.meetings-intro h2 {
+    width: 100%;
+    margin: 17px auto 20px;
+    color: var(--plum);
+    font-size: clamp(34px, 4vw, 45px);
+    line-height: 1.2;
+    text-align: center;
+}
+
+.meetings-intro p {
+    width: 100%;
+    max-width: 750px;
+    margin: 0 auto;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.9;
+    text-align: center;
+}
+
+.meetings-intro-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin: 27px auto 0;
+    color: #c49a45;
+}
+
+.meetings-intro-divider span {
+    width: 45px;
+    height: 1px;
+    background: rgba(196, 154, 69, 0.6);
+}
+
 /* WEEKLY MEETING PLATFORMS */
 
 .meeting-platform-section {
-    padding: 85px 0;
-    background: var(--background);
+    padding: 90px 0;
+    background: linear-gradient(
+        135deg,
+        #faf8fb,
+        #f1eaf5 60%,
+        #faf7f0
+    );
 }
 
 .meeting-platform-section .section-heading {
     max-width: 800px;
-    margin-bottom: 45px;
+    margin: 0 auto 45px;
+    text-align: center;
+}
+
+.meeting-platform-section .section-heading .eyebrow {
+    color: var(--primary);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
 }
 
 .meeting-platform-section .section-heading h2 {
     margin-top: 15px;
-    color: var(--primary);
+    color: var(--plum);
     font-size: clamp(34px, 4vw, 45px);
 }
 
 .meeting-platform-section .section-heading p {
-    margin-top: 18px;
+    max-width: 700px;
+    margin: 18px auto 0;
     color: var(--muted);
     font-size: 15px;
     line-height: 1.9;
@@ -101,16 +451,34 @@
 }
 
 .meeting-platform-card {
-    padding: 32px;
+    position: relative;
+    padding: 34px;
+    overflow: hidden;
     background: var(--white);
-    border: 1px solid var(--border);
+    border: 1px solid rgba(103, 59, 130, 0.1);
     border-radius: 18px;
-    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    box-shadow: 0 5px 20px rgba(48, 27, 61, 0.035);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.meeting-platform-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 55px;
+    height: 3px;
+    background: #c49a45;
+    transition: width 0.3s ease;
 }
 
 .meeting-platform-card:hover {
-    transform: translateY(-5px);
-    box-shadow: var(--shadow-soft);
+    transform: translateY(-6px);
+    box-shadow: 0 18px 40px rgba(48, 27, 61, 0.1);
+}
+
+.meeting-platform-card:hover::before {
+    width: 100%;
 }
 
 .meeting-platform-icon {
@@ -120,8 +488,8 @@
     align-items: center;
     justify-content: center;
     margin-bottom: 22px;
-    border-radius: 14px;
-    background: rgba(214, 173, 84, 0.16);
+    border-radius: 16px;
+    background: #f3ebf6;
     color: var(--primary);
 }
 
@@ -160,7 +528,7 @@
     gap: 16px;
     margin-top: 30px;
     padding: 25px;
-    background: var(--secondary);
+    background: #f5edf7;
     border-left: 4px solid var(--gold);
     border-radius: 12px;
 }
@@ -183,8 +551,37 @@
 /* MEETING TYPES */
 
 .meeting-types {
-    padding: 85px 0;
-    background: var(--secondary);
+    padding: 90px 0;
+    background: #faf7f0;
+}
+
+.meeting-types .section-heading {
+    margin-bottom: 40px;
+    text-align: center;
+}
+
+.meeting-types .section-heading .eyebrow,
+.meeting-expect .section-heading .eyebrow {
+    color: var(--primary);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+}
+
+.meeting-types .section-heading h2,
+.meeting-expect .section-heading h2 {
+    margin: 16px 0;
+    color: var(--plum);
+    font-size: clamp(32px, 4vw, 44px);
+}
+
+.meeting-types .section-heading p,
+.meeting-expect .section-heading p {
+    max-width: 650px;
+    margin: 0 auto;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.9;
 }
 
 .meeting-types-grid {
@@ -194,16 +591,19 @@
 }
 
 .meeting-type-card {
+    position: relative;
     padding: 32px 28px;
+    overflow: hidden;
     background: var(--white);
     border: 1px solid var(--border);
-    border-radius: 14px;
-    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    border-radius: 17px;
+    box-shadow: 0 5px 20px rgba(48, 27, 61, 0.035);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .meeting-type-card:hover {
-    transform: translateY(-5px);
-    box-shadow: var(--shadow-soft);
+    transform: translateY(-6px);
+    box-shadow: 0 18px 35px rgba(48, 27, 61, 0.09);
 }
 
 .meeting-type-icon {
@@ -214,7 +614,7 @@
     justify-content: center;
     margin-bottom: 20px;
     border-radius: 50%;
-    background: rgba(214, 173, 84, 0.15);
+    background: #f3ebf6;
     color: var(--primary);
 }
 
@@ -237,14 +637,22 @@
     grid-template-columns: 1.1fr 0.9fr;
     align-items: center;
     gap: 55px;
-    padding-top: 95px;
-    padding-bottom: 95px;
+    padding-top: 100px;
+    padding-bottom: 100px;
+}
+
+.meeting-information-content .eyebrow {
+    color: var(--primary);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
 }
 
 .meeting-information-content h2 {
     margin: 17px 0 20px;
     color: var(--plum);
     font-size: clamp(34px, 4vw, 45px);
+    line-height: 1.2;
 }
 
 .meeting-information-content p {
@@ -255,14 +663,19 @@
 }
 
 .meeting-information-content .button-royal {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
     margin-top: 12px;
+    text-decoration: none;
 }
 
 .meeting-details-card {
     padding: 32px;
-    background: var(--secondary);
+    background: #faf7f0;
     border: 1px solid var(--border);
-    border-radius: 16px;
+    border-radius: 17px;
+    box-shadow: 0 8px 25px rgba(48, 27, 61, 0.05);
 }
 
 .meeting-details-card h3 {
@@ -312,8 +725,17 @@
 /* WHAT TO EXPECT */
 
 .meeting-expect {
-    padding: 85px 0;
-    background: var(--secondary);
+    padding: 90px 0;
+    background: linear-gradient(
+        135deg,
+        #faf8fb,
+        #f1eaf5
+    );
+}
+
+.meeting-expect .section-heading {
+    margin-bottom: 40px;
+    text-align: center;
 }
 
 .meeting-expect-grid {
@@ -323,11 +745,18 @@
 }
 
 .meeting-expect-item {
-    padding: 28px 24px;
+    padding: 32px 25px;
     text-align: center;
     background: var(--white);
-    border-radius: 14px;
-    border: 1px solid var(--border);
+    border-radius: 16px;
+    border: 1px solid rgba(103, 59, 130, 0.1);
+    box-shadow: 0 5px 20px rgba(48, 27, 61, 0.035);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.meeting-expect-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(48, 27, 61, 0.08);
 }
 
 .meeting-expect-item > svg {
@@ -350,21 +779,42 @@
 /* CALL TO ACTION */
 
 .meetings-cta {
-    padding: 85px 0;
+    position: relative;
+    padding: 90px 0;
+    overflow: hidden;
     text-align: center;
-    background: var(--plum);
-    color: var(--white);
+    background:
+        radial-gradient(
+            circle at 90% 15%,
+            rgba(214, 173, 84, 0.2),
+            transparent 30%
+        ),
+        linear-gradient(
+            120deg,
+            #f2eaf5,
+            #e9dff0
+        );
+    color: var(--plum);
+}
+
+.meetings-cta .eyebrow {
+    color: var(--primary);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
 }
 
 .meetings-cta h2 {
     margin: 18px 0;
+    color: var(--plum);
     font-size: clamp(34px, 5vw, 48px);
+    line-height: 1.2;
 }
 
 .meetings-cta p {
     max-width: 650px;
     margin: 0 auto 28px;
-    color: rgba(255, 255, 255, 0.78);
+    color: var(--muted);
     font-size: 15px;
     line-height: 1.9;
 }
@@ -377,9 +827,30 @@
     gap: 15px;
 }
 
+.meetings-cta .button-outline {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+.meetings-cta .button-outline:hover {
+    background: var(--primary);
+    color: var(--white);
+}
+
 /* RESPONSIVE DESIGN */
 
-@media (max-width: 900px) {
+@media (max-width: 1000px) {
+    .meetings-hero {
+        grid-template-columns: 1fr 0.85fr;
+        gap: 20px;
+        padding-left: 5%;
+        padding-right: 5%;
+    }
+
+    .meetings-hero-visual {
+        transform: scale(0.9);
+    }
+
     .meeting-information {
         grid-template-columns: 1fr;
         gap: 35px;
@@ -390,31 +861,64 @@
     }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 700px) {
     .meetings-hero {
-        min-height: 350px;
+        grid-template-columns: 1fr;
+        gap: 5px;
+        padding: 75px 25px 55px;
+        text-align: center;
+    }
+
+    .meetings-hero-content {
+        margin: 0 auto;
+    }
+
+    .meetings-hero h1 {
+        font-size: clamp(40px, 9vw, 55px);
     }
 
     .meetings-hero p {
+        margin: 0 auto;
         font-size: 14px;
     }
 
+    .meetings-hero-content > .button-gold {
+        justify-content: center;
+    }
+
+    .meetings-hero-note {
+        justify-content: center;
+    }
+
+    .meetings-hero-visual {
+        min-height: 350px;
+        margin-top: 5px;
+        transform: scale(0.85);
+    }
+
+    .meeting-floating-top {
+        right: 0;
+    }
+
+    .meeting-floating-bottom {
+        left: 0;
+    }
+
     .meetings-intro {
-        padding-top: 65px;
-        padding-bottom: 60px;
+        padding: 70px 22px;
     }
 
     .meeting-platform-section {
-        padding: 65px 0;
+        padding: 70px 0;
     }
 
     .meeting-platform-grid {
         grid-template-columns: 1fr;
-        gap: 18px;
+        gap: 20px;
     }
 
     .meeting-platform-card {
-        padding: 25px 22px;
+        padding: 28px 24px;
     }
 
     .meeting-platform-note {
@@ -422,7 +926,7 @@
     }
 
     .meeting-types {
-        padding: 65px 0;
+        padding: 70px 0;
     }
 
     .meeting-types-grid {
@@ -430,16 +934,16 @@
     }
 
     .meeting-information {
-        padding-top: 65px;
-        padding-bottom: 65px;
+        padding-top: 70px;
+        padding-bottom: 70px;
     }
 
     .meeting-details-card {
-        padding: 25px 20px;
+        padding: 27px 22px;
     }
 
     .meeting-expect {
-        padding: 65px 0;
+        padding: 70px 0;
     }
 
     .meeting-expect-grid {
@@ -447,6 +951,45 @@
     }
 
     .meetings-cta {
-        padding: 65px 0;
+        padding: 70px 20px;
+    }
+}
+
+@media (max-width: 420px) {
+    .meetings-hero {
+        padding-left: 18px;
+        padding-right: 18px;
+    }
+
+    .meetings-hero-visual {
+        min-height: 310px;
+        margin: -5px -25px;
+        transform: scale(0.75);
+    }
+
+    .meeting-floating-card {
+        font-size: 11px;
+    }
+
+    .meetings-hero-caption {
+        font-size: 11px;
+    }
+
+    .meeting-platform-card {
+        padding: 25px 21px;
+    }
+
+    .meeting-type-card {
+        padding: 27px 23px;
+    }
+
+    .meetings-cta-buttons {
+        flex-direction: column;
+    }
+
+    .meetings-cta-buttons a {
+        width: 100%;
+        max-width: 280px;
+        justify-content: center;
     }
 }

@@ -5,7 +5,9 @@ import {
     CalendarDays,
     MapPin,
     Clock,
-    ArrowRight
+    ArrowRight,
+    Heart,
+    Sparkles
 } from 'lucide-react';
 
 import { Link } from 'react-router-dom';
@@ -81,16 +83,94 @@ function Events() {
 
             {/* HERO */}
             <section className="events-hero">
-                <div className="events-hero-content">
-                    <span className="eyebrow">CONNECT AND PARTICIPATE</span>
+                <div className="events-hero-container">
 
-                    <h1>Events & Activities</h1>
+                    <div className="events-hero-content">
+                        <span className="eyebrow">
+                            CONNECT AND PARTICIPATE
+                        </span>
 
-                    <p>
-                        Bringing women and communities together
-                        through meaningful gatherings, awareness
-                        and opportunities for growth.
-                    </p>
+                        <h1>
+                            Moments That
+                            <span> Bring Us Together.</span>
+                        </h1>
+
+                        <p>
+                            Bringing women and communities together
+                            through meaningful gatherings, awareness
+                            and opportunities for growth.
+                        </p>
+
+                        <div className="events-hero-actions">
+                            <a href="#upcoming-events" className="button-royal">
+                                Explore Upcoming Events
+                                <ArrowRight size={17} />
+                            </a>
+
+                            <span className="events-hero-note">
+                                <Heart size={16} />
+                                Building connections. Inspiring hope.
+                            </span>
+                        </div>
+                    </div>
+
+                    <div className="events-hero-visual">
+
+                        <div className="events-hero-orbit orbit-one"></div>
+                        <div className="events-hero-orbit orbit-two"></div>
+
+                        <div className="events-hero-sunlight"></div>
+
+                        <div className="events-hero-calendar">
+                            <div className="calendar-top">
+                                <span></span>
+                                <span></span>
+                            </div>
+
+                            <div className="calendar-heading">
+                                <CalendarDays size={25} />
+                                <span>MAKE TIME FOR WHAT MATTERS</span>
+                            </div>
+
+                            <div className="calendar-grid">
+                                {Array.from({ length: 21 }, (_, index) => (
+                                    <span
+                                        key={index}
+                                        className={index === 10 ? 'calendar-highlight' : ''}
+                                    >
+                                        {index + 1}
+                                    </span>
+                                ))}
+                            </div>
+
+                            <div className="calendar-footer">
+                                <Heart size={17} />
+                                <span>Gather • Connect • Grow</span>
+                            </div>
+                        </div>
+
+                        <div className="events-floating-card event-card-top">
+                            <span className="floating-icon">
+                                <Sparkles size={18} />
+                            </span>
+
+                            <div>
+                                <strong>Meaningful Moments</strong>
+                                <small>Experiences that inspire</small>
+                            </div>
+                        </div>
+
+                        <div className="events-floating-card event-card-bottom">
+                            <Heart size={19} />
+                            <span>Stronger Together</span>
+                        </div>
+
+                        <div className="events-hero-caption">
+                            Every gathering has a purpose.
+                        </div>
+
+                    </div>
+
                 </div>
             </section>
 
@@ -106,10 +186,16 @@ function Events() {
                     communities. Explore our activities and
                     join us in making a difference.
                 </p>
+
+                <div className="events-intro-divider">
+                    <span></span>
+                    <Heart size={17} />
+                    <span></span>
+                </div>
             </section>
 
             {/* UPCOMING EVENTS */}
-            <section className="upcoming-events">
+            <section className="upcoming-events" id="upcoming-events">
                 <div className="section-container">
 
                     <div className="section-heading">

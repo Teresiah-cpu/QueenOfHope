@@ -20,6 +20,7 @@ import Volunteer from './pages/Volunteer';
 
 import FloatingWhatsApp from './components/FloatingWhatsApp';
 import Chatbot from './components/Chatbot';
+import BackToTop from './components/BackToTop';
 
 import './styles/global.css';
 
@@ -96,6 +97,7 @@ function App() {
 
             <FloatingWhatsApp />
             <Chatbot />
+            <BackToTop />
 
             <Footer />
         </BrowserRouter>

@@ -1,31 +1,27 @@
 
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap');
 
-/* =====================================
-   1. GLOBAL VARIABLES
-===================================== */
+/* 1. GLOBAL VARIABLES */
 
 :root {
-    --background: #fcfafd;
-    --foreground: #35213e;
-    --primary: #673b82;
-    --plum: #301b3d;
-    --gold: #d6ad54;
-    --gold-light: #f5e8c9;
-    --secondary: #f2edf5;
+    --background: #ffffff;
+    --foreground: #352b38;
+    --primary: #76518a;
+    --plum: #49334f;
+    --gold: #c99b3e;
+    --gold-light: #f7eacb;
+    --secondary: #fbf9fc;
     --muted: #756b7a;
     --white: #ffffff;
-    --border: #e7deeb;
+    --border: #eee8ef;
 
     --font-display: 'Cormorant Garamond', Georgia, serif;
     --font-sans: 'DM Sans', Arial, sans-serif;
 
-    --shadow-soft: 0 15px 40px rgba(48, 27, 61, 0.12);
+    --shadow-soft: 0 15px 40px rgba(73, 51, 79, 0.09);
 }
 
-/* =====================================
-   2. GLOBAL RESET
-===================================== */
+/* 2. GLOBAL RESET */
 
 * {
     box-sizing: border-box;
@@ -79,12 +75,10 @@ h4 {
     letter-spacing: -0.01em;
 }
 
-/* =====================================
-   3. HELP STRIP
-===================================== */
+/* 3. HELP STRIP */
 
 .help-strip {
-    background: var(--plum);
+    background: #76518a;
     color: var(--white);
     padding: 9px 15px;
     text-align: center;
@@ -92,21 +86,19 @@ h4 {
 }
 
 .help-strip a {
-    color: var(--gold);
+    color: #ffe3a0;
     font-weight: 700;
     text-decoration: underline;
     margin-left: 5px;
 }
 
-/* =====================================
-   4. HEADER
-===================================== */
+/* 4. HEADER */
 
 .site-header {
     position: sticky;
     top: 0;
     z-index: 1000;
-    background: rgba(252, 250, 253, 0.96);
+    background: rgba(255, 255, 255, 0.97);
     backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--border);
 }
@@ -138,7 +130,7 @@ h4 {
     place-items: center;
     border-radius: 50%;
     background: var(--primary);
-    color: var(--gold);
+    color: #ffe3a0;
 }
 
 .logo-text {
@@ -173,7 +165,7 @@ h4 {
 
 .nav-link {
     color: var(--foreground);
-    opacity: 0.82;
+    opacity: 0.88;
     font-size: 13px;
     font-weight: 500;
     transition: color 0.2s ease;
@@ -200,9 +192,7 @@ h4 {
     display: none;
 }
 
-/* =====================================
-   5. BUTTONS
-===================================== */
+/* 5. BUTTONS */
 
 .button-outline,
 .button-gold,
@@ -219,22 +209,25 @@ h4 {
     font-size: 14px;
     font-weight: 600;
 
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
 }
 
 .button-outline {
     border: 1px solid var(--primary);
     color: var(--primary);
+    background: var(--white);
 }
 
 .button-gold {
-    background: linear-gradient(120deg, #e9c978, #c99b3e);
+    background: linear-gradient(120deg, #f7df9e, #e5bd65);
     color: #35213e;
+    border: 1px solid #e3bd6d;
 }
 
 .button-royal {
     background: var(--primary);
     color: var(--white);
+    border: 1px solid var(--primary);
 }
 
 .button-outline:hover,
@@ -244,15 +237,33 @@ h4 {
     box-shadow: var(--shadow-soft);
 }
 
-/* =====================================
-   6. FOOTER
-===================================== */
+.button-gold:hover {
+    background: linear-gradient(120deg, #f9e7b8, #edca7b);
+}
+
+.button-royal:hover {
+    background: #654477;
+}
+
+/* 6. FOOTER */
 
 .site-footer {
     width: 100%;
-    background: var(--plum);
-    color: var(--white);
+    background:
+        radial-gradient(
+            circle at 8% 15%,
+            rgba(201, 155, 62, 0.16),
+            transparent 30%
+        ),
+        radial-gradient(
+            circle at 90% 85%,
+            rgba(118, 81, 138, 0.28),
+            transparent 35%
+        ),
+        #49334f;
+    color: #ffffff;
     padding: 60px 7% 20px;
+    border-top: 3px solid var(--gold);
 }
 
 .footer-container {
@@ -267,7 +278,7 @@ h4 {
 /* ABOUT */
 
 .footer-about h2 {
-    color: var(--gold);
+    color: #f2d58e;
     font-family: var(--font-display);
     font-size: 30px;
     margin-bottom: 15px;
@@ -275,7 +286,7 @@ h4 {
 
 .footer-about p {
     max-width: 420px;
-    color: rgba(255, 255, 255, 0.78);
+    color: #eee5f2;
     font-size: 14px;
     line-height: 1.8;
 }
@@ -306,29 +317,31 @@ h4 {
     align-items: center;
     justify-content: center;
 
-    border: 1px solid rgba(214, 173, 84, 0.65);
+    border: 1px solid rgba(201, 155, 62, 0.85);
     border-radius: 50%;
 
-    background: rgba(255, 255, 255, 0.08);
-    color: var(--gold);
+    background: #ffffff;
+    color: #49334f;
 
     font-size: 20px;
     transition: background 0.25s ease,
                 color 0.25s ease,
                 transform 0.25s ease,
-                border-color 0.25s ease;
+                border-color 0.25s ease,
+                box-shadow 0.25s ease;
 }
 
 .social-item:hover .social-icon {
     background: var(--gold);
-    color: var(--plum);
+    color: #ffffff;
     border-color: var(--gold);
     transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(201, 155, 62, 0.22);
 }
 
 .social-label {
     max-width: 95px;
-    color: rgba(255, 255, 255, 0.75);
+    color: #eee5f2;
     font-size: 10px;
     line-height: 1.5;
     font-weight: 500;
@@ -345,7 +358,7 @@ h4 {
 
 .footer-links h3,
 .footer-contact h3 {
-    color: var(--gold);
+    color: #f2d58e;
     font-family: var(--font-sans);
     font-size: 13px;
     font-weight: 700;
@@ -355,13 +368,13 @@ h4 {
 }
 
 .footer-links a {
-    color: rgba(255, 255, 255, 0.78);
+    color: #eee5f2;
     font-size: 14px;
     transition: color 0.2s ease;
 }
 
 .footer-links a:hover {
-    color: var(--gold);
+    color: #f2d58e;
 }
 
 /* CONTACT */
@@ -373,7 +386,7 @@ h4 {
 }
 
 .footer-contact p {
-    color: rgba(255, 255, 255, 0.78);
+    color: #eee5f2;
     font-size: 14px;
     line-height: 1.8;
 }
@@ -383,7 +396,7 @@ h4 {
 }
 
 .footer-contact a:hover {
-    color: var(--gold);
+    color: #f2d58e;
 }
 
 /* COPYRIGHT */
@@ -392,21 +405,26 @@ h4 {
     max-width: 1200px;
     margin: 45px auto 0;
     padding: 20px 0 0;
-    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    border-top: 1px solid rgba(242, 213, 142, 0.3);
     text-align: center;
-    color: rgba(255, 255, 255, 0.65);
+    color: #e4d8e9;
     font-size: 12px;
 }
 
-/* =====================================
-   7. REUSABLE PAGE HERO
-===================================== */
+/* 7. REUSABLE PAGE HERO */
 
 .page-hero {
     position: relative;
     overflow: hidden;
-    background: linear-gradient(135deg, #301b3d, #673b82 65%, #76508a);
-    color: var(--white);
+    background:
+        radial-gradient(
+            circle at 85% 15%,
+            rgba(201, 155, 62, 0.12),
+            transparent 30%
+        ),
+        #ffffff;
+    color: var(--foreground);
+    border-bottom: 1px solid var(--border);
 }
 
 .page-hero-decoration {
@@ -439,6 +457,7 @@ h4 {
 
 .page-hero h1 {
     margin-top: 18px;
+    color: var(--primary);
     font-size: clamp(38px, 6vw, 64px);
     font-weight: 600;
 }
@@ -446,12 +465,10 @@ h4 {
 .page-hero-description {
     max-width: 680px;
     margin: 20px auto 0;
-    color: rgba(255, 255, 255, 0.8);
+    color: var(--muted);
 }
 
-/* =====================================
-   8. GENERAL CONTENT
-===================================== */
+/* 8. GENERAL CONTENT */
 
 .page-content {
     width: min(100% - 40px, 1200px);
@@ -460,9 +477,7 @@ h4 {
     padding: 70px 0;
 }
 
-/* =====================================
-   9. RESPONSIVE DESIGN
-===================================== */
+/* 9. RESPONSIVE DESIGN */
 
 @media (max-width: 1100px) {
     .desktop-navigation {

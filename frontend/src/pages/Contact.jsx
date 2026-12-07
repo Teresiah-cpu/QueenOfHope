@@ -6,7 +6,8 @@ import {
     MapPin,
     Clock,
     Send,
-    MessageCircle
+    MessageCircle,
+    ArrowRight
 } from 'lucide-react';
 
 import './Contact.css';
@@ -100,42 +101,69 @@ function Contact() {
     return (
         <main className="contact-page">
 
-            {/* HERO */}
             <section className="contact-hero">
+                <div className="contact-hero-decoration contact-decoration-one"></div>
+                <div className="contact-hero-decoration contact-decoration-two"></div>
+
                 <div className="contact-hero-content">
                     <span className="eyebrow">
                         WE WOULD LOVE TO HEAR FROM YOU
                     </span>
 
-                    <h1>Contact Us</h1>
+                    <h1>
+                        Let's Start a <span>Conversation</span>
+                    </h1>
 
                     <p>
                         Whether you have a question, need support,
                         want to collaborate or would like to join
                         our community, we are here to listen.
                     </p>
+
+                    <a href="#contact-details" className="contact-hero-link">
+                        Get in touch
+                        <ArrowRight size={17} />
+                    </a>
+                </div>
+
+                <div className="contact-hero-bottom">
+                    <span>Connection</span>
+                    <span className="contact-hero-line"></span>
+                    <span>Community</span>
+                    <span className="contact-hero-line"></span>
+                    <span>Hope</span>
                 </div>
             </section>
 
-            {/* INTRODUCTION */}
-            <section className="contact-intro section-container">
-                <span className="eyebrow">LET'S CONNECT</span>
+            <section className="contact-intro">
+                <div className="contact-intro-content">
+                    <span className="eyebrow">LET'S CONNECT</span>
 
-                <h2>Your Voice Matters</h2>
+                    <h2>
+                        Your Voice Matters,
+                        <span> Your Story Matters.</span>
+                    </h2>
 
-                <p>
-                    At Queen of Hope, we believe meaningful change
-                    begins with connection. Reach out to us and
-                    let us explore how we can support, encourage
-                    and work together.
-                </p>
+                    <p>
+                        At Queen of Hope, we believe meaningful change
+                        begins with connection. Every question, idea
+                        and conversation creates an opportunity to
+                        encourage one another and build a stronger
+                        community. Reach out to us and let us explore
+                        how we can support and work together.
+                    </p>
+
+                    <div className="intro-accent">
+                        <span></span>
+                        <i></i>
+                        <span></span>
+                    </div>
+                </div>
             </section>
 
-            {/* CONTACT CONTENT */}
-            <section className="contact-main">
+            <section className="contact-main" id="contact-details">
                 <div className="section-container contact-layout">
 
-                    {/* CONTACT INFORMATION */}
                     <div className="contact-info">
                         <span className="eyebrow">
                             GET IN TOUCH
@@ -216,9 +244,10 @@ function Contact() {
                         </div>
                     </div>
 
-                    {/* CONTACT FORM */}
                     <div className="contact-form-card">
                         <div className="contact-form-heading">
+                            <span className="eyebrow">WE ARE LISTENING</span>
+
                             <h2>Send Us a Message</h2>
 
                             <p>
@@ -229,7 +258,9 @@ function Contact() {
 
                         {submitted ? (
                             <div className="contact-success">
-                                <Send size={35} />
+                                <div className="contact-success-icon">
+                                    <Send size={32} />
+                                </div>
 
                                 <h3>Thank You for Reaching Out!</h3>
 
@@ -346,7 +377,7 @@ function Contact() {
                                 {error && (
                                     <p
                                         role="alert"
-                                        style={{ color: 'red' }}
+                                        className="contact-error"
                                     >
                                         {error}
                                     </p>
@@ -370,7 +401,6 @@ function Contact() {
                 </div>
             </section>
 
-            {/* GOOGLE MAP */}
             <section className="contact-map-section">
                 <div className="section-container">
 
@@ -403,7 +433,6 @@ function Contact() {
                 </div>
             </section>
 
-            {/* CLOSING CTA */}
             <section className="contact-cta">
                 <div className="section-container">
                     <span className="eyebrow">

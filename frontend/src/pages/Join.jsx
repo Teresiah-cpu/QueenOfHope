@@ -6,7 +6,8 @@ import {
     HandHeart,
     BookOpen,
     Send,
-    ArrowRight
+    ArrowRight,
+    Sparkles
 } from 'lucide-react';
 
 import { Link } from 'react-router-dom';
@@ -136,22 +137,101 @@ function Join() {
 
             {/* HERO */}
             <section className="join-hero">
-                <div className="join-hero-content">
-                    <span className="eyebrow">
-                        YOU BELONG HERE
-                    </span>
+                <div className="join-hero-container">
 
-                    <h1>Join Queen of Hope</h1>
+                    <div className="join-hero-content">
+                        <span className="eyebrow">
+                            YOU BELONG HERE
+                        </span>
 
-                    <p>
-                        Become part of a community that believes
-                        in hope, dignity, empowerment and the
-                        strength of women supporting women.
-                    </p>
+                        <h1>
+                            There Is Strength
+                            <span> in Togetherness.</span>
+                        </h1>
 
-                    <a href="#membership-form" className="button-gold">
-                        Express Your Interest
-                    </a>
+                        <p>
+                            Become part of a community that believes
+                            in hope, dignity, empowerment and the
+                            strength of women supporting women.
+                            Together, we can make a difference.
+                        </p>
+
+                        <div className="join-hero-actions">
+                            <a
+                                href="#membership-form"
+                                className="button-gold"
+                            >
+                                Become a Member
+                                <ArrowRight size={17} />
+                            </a>
+                        </div>
+
+                        <div className="join-hero-note">
+                            <Heart size={17} />
+                            <span>
+                                Every woman deserves to belong, grow and thrive.
+                            </span>
+                        </div>
+                    </div>
+
+                    <div className="join-hero-visual">
+
+                        <div className="join-hero-orbit orbit-one"></div>
+                        <div className="join-hero-orbit orbit-two"></div>
+                        <div className="join-hero-glow"></div>
+
+                        <div className="join-hero-art">
+
+                            <div className="join-art-backdrop"></div>
+
+                            <div className="join-art-person person-one">
+                                <div className="join-person-head"></div>
+                                <div className="join-person-hair"></div>
+                                <div className="join-person-body"></div>
+                            </div>
+
+                            <div className="join-art-person person-two">
+                                <div className="join-person-head"></div>
+                                <div className="join-person-hair"></div>
+                                <div className="join-person-body"></div>
+                            </div>
+
+                            <div className="join-art-person person-three">
+                                <div className="join-person-head"></div>
+                                <div className="join-person-hair"></div>
+                                <div className="join-person-body"></div>
+                            </div>
+
+                            <div className="join-art-sparkle sparkle-one">
+                                <Sparkles size={23} />
+                            </div>
+
+                            <div className="join-art-sparkle sparkle-two">
+                                <Heart size={21} />
+                            </div>
+
+                            <div className="join-floating-card join-card-top">
+                                <div className="join-floating-icon">
+                                    <Heart size={19} />
+                                </div>
+                                <div>
+                                    <strong>One Community</strong>
+                                    <span>Many Beautiful Stories</span>
+                                </div>
+                            </div>
+
+                            <div className="join-floating-card join-card-bottom">
+                                <strong>Hope • Unity • Growth</strong>
+                            </div>
+
+                        </div>
+
+                        <div className="join-hero-caption">
+                            <span></span>
+                            Stronger Together
+                        </div>
+                    </div>
+
                 </div>
             </section>
 
@@ -161,7 +241,10 @@ function Join() {
                     BE PART OF SOMETHING MEANINGFUL
                 </span>
 
-                <h2>Together, We Can Create Lasting Change</h2>
+                <h2>
+                    Together, We Can
+                    <span> Create Lasting Change</span>
+                </h2>
 
                 <p>
                     Queen of Hope welcomes individuals who believe
@@ -169,6 +252,12 @@ function Join() {
                     supporting communities and creating opportunities
                     for positive transformation.
                 </p>
+
+                <div className="join-intro-divider">
+                    <span></span>
+                    <Heart size={18} />
+                    <span></span>
+                </div>
             </section>
 
             {/* BENEFITS */}

@@ -9,12 +9,17 @@ import {
     CalendarDays,
     BookOpen,
     ArrowRight,
+    LifeBuoy,
+    Sprout,
+    HandHeart,
+    ArrowUpRight,
 } from 'lucide-react';
 
 import hero from '../assets/womenmeeting.jpg';
 import meeting from '../assets/gallery-meeting.jpg';
 
 import './Home.css';
+import './HomeExperience.css';
 
 const pillars = [
     {
@@ -46,13 +51,59 @@ const impactStatistics = [
     { number: '12', label: 'Communities' },
 ];
 
+const communityPathways = [
+    {
+        icon: LifeBuoy,
+        number: '01',
+        title: 'I need support',
+        description:
+            'Find helpful resources, support information and guidance when you need it.',
+        action: 'Explore support',
+        path: '/get-help',
+        className: 'support-pathway',
+    },
+    {
+        icon: Sprout,
+        number: '02',
+        title: 'I want to grow',
+        description:
+            'Discover opportunities for personal development, empowerment and mentorship.',
+        action: 'Explore empowerment',
+        path: '/empowerment',
+        className: 'growth-pathway',
+    },
+    {
+        icon: BookOpen,
+        number: '03',
+        title: 'I seek spiritual encouragement',
+        description:
+            'Find devotionals, biblical encouragement and inspiration for your journey.',
+        action: 'Read devotionals',
+        path: '/devotionals',
+        className: 'faith-pathway',
+    },
+    {
+        icon: HandHeart,
+        number: '04',
+        title: 'I want to make a difference',
+        description:
+            'Become part of a community working towards hope, dignity and positive change.',
+        action: 'Join our community',
+        path: '/join',
+        className: 'community-pathway',
+    },
+];
+
 function Home() {
     return (
-        <div className="home-page">
+        <main className="home-page">
 
             {/* HERO SECTION */}
 
-            <section className="home-hero">
+            <section
+                className="home-hero"
+                aria-labelledby="home-hero-title"
+            >
 
                 <img
                     src={hero}
@@ -61,19 +112,21 @@ function Home() {
                     width="1600"
                     height="1008"
                     fetchPriority="high"
+                    decoding="async"
                 />
 
-                <div className="home-hero-overlay"></div>
+                <div
+                    className="home-hero-overlay"
+                    aria-hidden="true"
+                ></div>
 
                 <div className="home-container home-hero-content">
 
                     <div className="home-hero-text">
 
-                        <p className="eyebrow">
-                            Queen of Hope Organization
-                        </p>
+                        
 
-                        <h1>
+                        <h1 id="home-hero-title">
                             Every woman deserves{' '}
                             <span>safety, dignity</span> and hope.
                         </h1>
@@ -81,14 +134,14 @@ function Home() {
                         <p className="home-hero-description">
                             We stand against gender-based violence and for
                             the rights of every woman and girl — through
-                            advocacy, sisterhood and faith.
+                            advocacy, sisterhood, spiritual growth and faith.
                         </p>
 
                         <div className="home-hero-buttons">
 
                             <Link to="/join" className="button-gold">
                                 Become a member
-                                <ArrowRight size={17} />
+                                <ArrowRight size={17} aria-hidden="true" />
                             </Link>
 
                             <Link to="/donate" className="button-outline">
@@ -106,7 +159,10 @@ function Home() {
 
             {/* IMPACT STATISTICS */}
 
-            <section className="impact-section">
+            <section
+                className="impact-section"
+                aria-label="Our organizational impact"
+            >
 
                 <div className="home-container impact-grid">
 
@@ -131,7 +187,10 @@ function Home() {
 
             {/* FOUR PILLARS */}
 
-            <section className="pillars-section">
+            <section
+                className="pillars-section"
+                aria-labelledby="pillars-title"
+            >
 
                 <div className="home-container">
 
@@ -139,7 +198,15 @@ function Home() {
 
                         <p className="eyebrow">What we do</p>
 
-                        <h2>Four pillars of hope</h2>
+                        <h2 id="pillars-title">
+                            Four pillars of hope
+                        </h2>
+
+                        <p className="section-introduction">
+                            We are committed to building a community where
+                            women and girls can live safely, understand their
+                            rights, discover their potential and grow in faith.
+                        </p>
 
                     </div>
 
@@ -155,7 +222,10 @@ function Home() {
                                 >
 
                                     <div className="pillar-icon">
-                                        <Icon size={25} />
+                                        <Icon
+                                            size={25}
+                                            aria-hidden="true"
+                                        />
                                     </div>
 
                                     <h3>{pillar.title}</h3>
@@ -173,9 +243,89 @@ function Home() {
             </section>
 
 
+            {/* FIND YOUR PLACE IN OUR COMMUNITY */}
+
+            <section
+                className="community-pathways-section"
+                aria-labelledby="community-pathways-title"
+            >
+
+                <div className="home-container">
+
+                    <div className="community-pathways-heading">
+
+                        <p className="eyebrow">
+                            Your journey starts here
+                        </p>
+
+                        <h2 id="community-pathways-title">
+                            There is a place for you <span>here.</span>
+                        </h2>
+
+                        <p>
+                            Every journey is different. Whether you are
+                            looking for support, personal growth, spiritual
+                            encouragement or a way to serve, we welcome you.
+                        </p>
+
+                    </div>
+
+                    <div className="community-pathways-grid">
+
+                        {communityPathways.map((pathway) => {
+                            const Icon = pathway.icon;
+
+                            return (
+                                <Link
+                                    to={pathway.path}
+                                    className={`community-pathway-card ${pathway.className}`}
+                                    key={pathway.number}
+                                >
+
+                                    <div className="pathway-card-top">
+
+                                        <span className="pathway-number">
+                                            {pathway.number}
+                                        </span>
+
+                                        <span className="pathway-icon">
+                                            <Icon
+                                                size={25}
+                                                aria-hidden="true"
+                                            />
+                                        </span>
+
+                                    </div>
+
+                                    <h3>{pathway.title}</h3>
+
+                                    <p>{pathway.description}</p>
+
+                                    <span className="pathway-action">
+                                        {pathway.action}
+                                        <ArrowUpRight
+                                            size={18}
+                                            aria-hidden="true"
+                                        />
+                                    </span>
+
+                                </Link>
+                            );
+                        })}
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
             {/* MEETINGS SECTION */}
 
-            <section className="meetings-section">
+            <section
+                className="meetings-section"
+                aria-labelledby="meetings-title"
+            >
 
                 <div className="home-container meetings-grid">
 
@@ -187,6 +337,7 @@ function Home() {
                             width="1024"
                             height="1024"
                             loading="lazy"
+                            decoding="async"
                         />
 
                     </div>
@@ -195,19 +346,26 @@ function Home() {
 
                         <p className="eyebrow">Gather with us</p>
 
-                        <h2>Weekly & monthly meetings</h2>
+                        <h2 id="meetings-title">
+                            Weekly & monthly meetings
+                        </h2>
 
                         <p className="meetings-description">
                             Join our online prayer, sharing and empowerment
                             sessions every week, as well as our monthly
                             community gathering for training and fellowship.
+                            Together, we strengthen our faith, encourage one
+                            another and grow as a community.
                         </p>
 
                         <div className="meeting-schedule">
 
                             <div className="meeting-item">
 
-                                <CalendarDays size={22} />
+                                <CalendarDays
+                                    size={22}
+                                    aria-hidden="true"
+                                />
 
                                 <p>
                                     <strong>Weekly circle</strong>
@@ -218,7 +376,10 @@ function Home() {
 
                             <div className="meeting-item">
 
-                                <CalendarDays size={22} />
+                                <CalendarDays
+                                    size={22}
+                                    aria-hidden="true"
+                                />
 
                                 <p>
                                     <strong>Monthly gathering</strong>
@@ -255,6 +416,7 @@ function Home() {
 
                         <Link to="/meetings" className="button-royal">
                             View meeting information
+                            <ArrowRight size={17} aria-hidden="true" />
                         </Link>
 
                     </div>
@@ -266,14 +428,21 @@ function Home() {
 
             {/* DEVOTIONAL AND GET HELP */}
 
-            <section className="home-container hope-cards-section">
+            <section
+                className="home-container hope-cards-section"
+                aria-label="Spiritual encouragement and support"
+            >
 
                 <Link
                     to="/devotionals"
                     className="devotional-card"
+                    aria-label="Read devotionals and find a word of hope"
                 >
 
-                    <BookOpen size={27} />
+                    <BookOpen
+                        size={27}
+                        aria-hidden="true"
+                    />
 
                     <h3>A Word of Hope</h3>
 
@@ -300,16 +469,22 @@ function Home() {
                     className="get-help-card"
                 >
 
-                    <ShieldCheck size={27} />
+                    <ShieldCheck
+                        size={27}
+                        aria-hidden="true"
+                    />
 
                     <h3>Need help now?</h3>
 
                     <p>
                         Confidential support, hotlines and safety planning
-                        for survivors.
+                        information for survivors.
                     </p>
 
-                    <span>Get help →</span>
+                    <span>
+                        Get help
+                        <ArrowRight size={17} aria-hidden="true" />
+                    </span>
 
                 </Link>
 
@@ -318,23 +493,33 @@ function Home() {
 
             {/* DONATION CALL TO ACTION */}
 
-            <section className="donation-cta">
+            <section
+                className="donation-cta"
+                aria-labelledby="donation-cta-title"
+            >
 
                 <div className="home-container donation-cta-content">
 
-                    <h2>
+                    <p className="eyebrow">
+                        Be part of the change
+                    </p>
+
+                    <h2 id="donation-cta-title">
                         Your gift can <span>change a life</span>
                     </h2>
 
                     <p>
                         Support our work to promote safety, dignity,
                         empowerment and access to support for women and girls.
+                        Together, we can create a community where hope,
+                        opportunity and spiritual growth flourish.
                     </p>
 
                     <div className="donation-cta-buttons">
 
                         <Link to="/donate" className="button-gold">
                             Donate now
+                            <ArrowRight size={17} aria-hidden="true" />
                         </Link>
 
                         <Link to="/volunteer" className="button-outline">
@@ -347,7 +532,7 @@ function Home() {
 
             </section>
 
-        </div>
+        </main>
     );
 }
 

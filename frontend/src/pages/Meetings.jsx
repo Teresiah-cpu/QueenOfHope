@@ -11,7 +11,8 @@ import {
     ArrowRight,
     Video,
     Radio,
-    MessageCircle
+    MessageCircle,
+    Sparkles
 } from 'lucide-react';
 
 import { Link } from 'react-router-dom';
@@ -114,12 +115,17 @@ function Meetings() {
             {/* HERO SECTION */}
 
             <section className="meetings-hero">
+
                 <div className="meetings-hero-content">
+
                     <span className="eyebrow">
                         CONNECT • SHARE • GROW
                     </span>
 
-                    <h1>Our Meetings</h1>
+                    <h1>
+                        Together We Grow,
+                        <span> Together We Rise.</span>
+                    </h1>
 
                     <p>
                         Creating spaces where women come together
@@ -129,14 +135,75 @@ function Meetings() {
 
                     <Link to="/contact" className="button-gold">
                         Enquire About Meetings
+                        <ArrowRight size={17} />
                     </Link>
+
+                    <div className="meetings-hero-note">
+                        <Heart size={16} />
+                        <span>A community built on hope and belonging</span>
+                    </div>
+
                 </div>
+
+                <div className="meetings-hero-visual">
+
+                    <div className="meetings-hero-orbit"></div>
+                    <div className="meetings-hero-glow"></div>
+
+                    <div className="meetings-hero-art">
+
+                        <div className="meeting-art-circle meeting-art-circle-one"></div>
+                        <div className="meeting-art-circle meeting-art-circle-two"></div>
+
+                        <div className="meeting-people">
+
+                            <div className="meeting-person person-one">
+                                <span className="person-head"></span>
+                                <span className="person-body"></span>
+                            </div>
+
+                            <div className="meeting-person person-two">
+                                <span className="person-head"></span>
+                                <span className="person-body"></span>
+                            </div>
+
+                            <div className="meeting-person person-three">
+                                <span className="person-head"></span>
+                                <span className="person-body"></span>
+                            </div>
+
+                        </div>
+
+                        <div className="meeting-art-heart">
+                            <Heart size={24} fill="currentColor" />
+                        </div>
+
+                    </div>
+
+                    <div className="meeting-floating-card meeting-floating-top">
+                        <Users size={18} />
+                        <span>Stronger Together</span>
+                    </div>
+
+                    <div className="meeting-floating-card meeting-floating-bottom">
+                        <Sparkles size={18} />
+                        <span>Faith • Hope • Fellowship</span>
+                    </div>
+
+                    <div className="meetings-hero-caption">
+                        <span></span>
+                        Every woman has a place here
+                    </div>
+
+                </div>
+
             </section>
 
 
             {/* INTRODUCTION */}
 
             <section className="meetings-intro section-container">
+
                 <span className="eyebrow">
                     TOGETHER WE ARE STRONGER
                 </span>
@@ -150,6 +217,13 @@ function Meetings() {
                     participate in activities that promote personal,
                     spiritual and community growth.
                 </p>
+
+                <div className="meetings-intro-divider">
+                    <span></span>
+                    <Heart size={17} />
+                    <span></span>
+                </div>
+
             </section>
 
 
@@ -173,8 +247,6 @@ function Meetings() {
                     </div>
 
                     <div className="meeting-platform-grid">
-
-                        {/* GOOGLE MEET */}
 
                         <article className="meeting-platform-card">
 
@@ -203,8 +275,6 @@ function Meetings() {
                         </article>
 
 
-                        {/* TIKTOK LIVE */}
-
                         <article className="meeting-platform-card">
 
                             <div className="meeting-platform-icon">
@@ -231,8 +301,6 @@ function Meetings() {
                         </article>
 
 
-                        {/* FACEBOOK LIVE */}
-
                         <article className="meeting-platform-card">
 
                             <div className="meeting-platform-icon">
@@ -258,8 +326,6 @@ function Meetings() {
 
                         </article>
 
-
-                        {/* WHATSAPP GROUP */}
 
                         <article className="meeting-platform-card">
 

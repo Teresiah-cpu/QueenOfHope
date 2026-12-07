@@ -7,37 +7,30 @@ function Donate() {
     const [frequency, setFrequency] = useState('One-time');
     const [customAmount, setCustomAmount] = useState('');
 
-    // Donor information
     const [donorName, setDonorName] = useState('');
     const [donorEmail, setDonorEmail] = useState('');
     const [donorPhone, setDonorPhone] = useState('');
     const [purpose, setPurpose] = useState('');
 
-    // Donation submission states
     const [submitted, setSubmitted] = useState(false);
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [apiError, setApiError] = useState('');
     const [donationResult, setDonationResult] = useState(null);
 
-    // M-Pesa payment states
     const [paymentResult, setPaymentResult] = useState(null);
     const [paymentError, setPaymentError] = useState('');
 
-    // Verified payment information
     const [verifiedPayment, setVerifiedPayment] = useState(null);
     const [isCheckingPayment, setIsCheckingPayment] = useState(false);
     const [verificationMessage, setVerificationMessage] = useState('');
     const [paymentCheckAttempt, setPaymentCheckAttempt] = useState(0);
 
-    // Available donation amounts
     const donationAmounts = ['500', '1000', '2500', '5000'];
 
-    // Determine selected donation amount
     const selectedAmount = amount === 'Other'
         ? customAmount
         : amount;
 
-    // Convert frontend donation purposes to Django values
     const purposeMapping = {
         'General Support': 'general',
         "Women's Empowerment": 'empowerment',
@@ -46,17 +39,11 @@ function Donate() {
         'GBV Awareness': 'gbv',
     };
 
-    // =====================================================
-    // AUTOMATIC M-PESA PAYMENT STATUS CHECKING
-    // =====================================================
-
     useEffect(() => {
         const checkoutId = paymentResult?.checkout_request_id;
         const statusToken = donationResult?.status_token;
 
-        if (!checkoutId) {
-            return;
-        }
+        if (!checkoutId) return;
 
         if (!statusToken) {
             setIsCheckingPayment(false);
@@ -104,63 +91,46 @@ function Donate() {
 
                 setVerifiedPayment(data);
 
-                // Payment successfully verified
                 if (data.payment_status === 'successful') {
                     setIsCheckingPayment(false);
-
                     setVerificationMessage(
                         'Your M-Pesa payment has been confirmed successfully.'
                     );
-
                     return;
                 }
 
-                // Payment failed
                 if (data.payment_status === 'failed') {
                     setIsCheckingPayment(false);
-
                     setVerificationMessage(
                         'Safaricom has reported that this payment was unsuccessful.'
                     );
-
                     return;
                 }
 
-                // Payment still pending
                 if (attempts >= maximumAttempts) {
                     setIsCheckingPayment(false);
-
                     setVerificationMessage(
                         'Your payment is still awaiting confirmation. You can check again shortly.'
                     );
-
                     return;
                 }
 
             } catch (error) {
-                console.error(
-                    'Payment status check error:',
-                    error
-                );
+                console.error('Payment status check error:', error);
 
                 if (attempts >= maximumAttempts) {
                     if (isActive) {
                         setIsCheckingPayment(false);
-
                         setVerificationMessage(
                             'We could not confirm your payment yet. Please check again shortly.'
                         );
                     }
-
                     return;
                 }
             }
 
             if (isActive) {
-                timeoutId = setTimeout(
-                    checkPaymentStatus,
-                    3000
-                );
+                timeoutId = setTimeout(checkPaymentStatus, 3000);
             }
         };
 
@@ -177,10 +147,6 @@ function Donate() {
         paymentCheckAttempt
     ]);
 
-    // =====================================================
-    // SUBMIT DONATION FORM
-    // =====================================================
-
     const handleSubmit = async (e) => {
         e.preventDefault();
 
@@ -190,7 +156,6 @@ function Donate() {
         setVerifiedPayment(null);
         setVerificationMessage('');
 
-        // Validate donation amount
         const numericAmount = Number(selectedAmount);
 
         if (
@@ -201,48 +166,39 @@ function Donate() {
             setApiError(
                 'Please enter a valid whole-number donation amount.'
             );
-
             return;
         }
 
-        // Validate donation purpose
         if (!purposeMapping[purpose]) {
             setApiError(
                 'Please select a valid donation purpose.'
             );
-
             return;
         }
 
         setIsSubmitting(true);
 
-        // Prepare donation information
         const donationData = {
             donor_name: donorName.trim(),
             donor_email: donorEmail.trim(),
             donor_phone: donorPhone.trim(),
             amount: numericAmount,
-
             frequency: frequency === 'One-time'
                 ? 'one-time'
                 : 'monthly',
-
             purpose: purposeMapping[purpose],
         };
 
         let createdDonation;
 
-        // STEP 1: SAVE DONATION IN DJANGO
         try {
             const response = await fetch(
                 'http://127.0.0.1:8000/api/donations/create/',
                 {
                     method: 'POST',
-
                     headers: {
                         'Content-Type': 'application/json',
                     },
-
                     body: JSON.stringify(donationData),
                 }
             );
@@ -265,7 +221,6 @@ function Donate() {
                 throw new Error(errorMessages);
             }
 
-            // Confirm that Django returned the security token.
             if (!data.status_token) {
                 throw new Error(
                     'Donation was saved, but the payment security token was not returned. Please contact Queen of Hope before attempting payment.'
@@ -282,10 +237,7 @@ function Donate() {
             setSubmitted(true);
 
         } catch (error) {
-            console.error(
-                'Donation submission error:',
-                error
-            );
+            console.error('Donation submission error:', error);
 
             setApiError(
                 error.message ||
@@ -296,24 +248,20 @@ function Donate() {
             return;
         }
 
-        // STEP 2: INITIATE M-PESA STK PUSH
         try {
             const paymentResponse = await fetch(
                 `http://127.0.0.1:8000/api/donations/${createdDonation.donation_id}/stk-push/`,
                 {
                     method: 'POST',
-
                     headers: {
                         'Content-Type': 'application/json',
                     },
-
                     body: JSON.stringify({}),
                 }
             );
 
             const paymentData = await paymentResponse.json();
 
-            // TEMPORARY DEBUGGING LOGS
             console.log('STK PUSH HTTP STATUS:', paymentResponse.status);
             console.log('STK PUSH RESPONSE:', paymentData);
 
@@ -324,15 +272,10 @@ function Donate() {
                 );
             }
 
-            // Safaricom accepted the STK Push request.
-            // The useEffect above will now check payment status.
             setPaymentResult(paymentData);
 
         } catch (error) {
-            console.error(
-                'M-Pesa payment initiation error:',
-                error
-            );
+            console.error('M-Pesa payment initiation error:', error);
 
             setPaymentError(
                 error.message ||
@@ -344,21 +287,11 @@ function Donate() {
         }
     };
 
-    // =====================================================
-    // MANUALLY CHECK PAYMENT AGAIN
-    // =====================================================
-
     const handleCheckPaymentAgain = () => {
         setVerifiedPayment(null);
         setVerificationMessage('');
-
-        // Restart payment status checking.
         setPaymentCheckAttempt(previous => previous + 1);
     };
-
-    // =====================================================
-    // START A NEW DONATION
-    // =====================================================
 
     const handleNewDonation = () => {
         setSubmitted(false);
@@ -385,41 +318,136 @@ function Donate() {
         setPurpose('');
     };
 
-    // =====================================================
-    // PAGE DISPLAY
-    // =====================================================
-
     return (
         <main className="donate-page">
 
-            {/* HERO SECTION */}
+            {/* DONATION CAMPAIGN HERO */}
             <section className="donate-hero">
+
                 <div className="donate-hero-content">
 
-                    <span className="eyebrow">
-                        MAKE A DIFFERENCE
-                    </span>
+                    <div className="donate-hero-copy">
 
-                    <h1>
-                        Your Giving Can
-                        <span> Change Lives.</span>
-                    </h1>
+                        <span className="eyebrow">
+                            A GIFT OF HOPE · A FUTURE OF POSSIBILITIES
+                        </span>
 
-                    <p>
-                        Every contribution helps us empower women,
-                        support vulnerable communities, raise awareness
-                        and create opportunities for a better future.
-                    </p>
+                        <h1>
+                            A Little Giving.
+                            <span>A Lifetime of Hope.</span>
+                        </h1>
 
-                    <a href="#donation-form" className="button-gold">
-                        Donate Today
-                    </a>
+                        <p>
+                            Behind every woman is a story worth supporting.
+                            Your generosity helps create safer spaces,
+                            brighter opportunities and a future where
+                            women can rise with confidence and dignity.
+                        </p>
+
+                        <div className="donate-hero-actions">
+
+                            <a
+                                href="#donation-form"
+                                className="button-gold"
+                            >
+                                Give Hope Today
+                                <span aria-hidden="true">→</span>
+                            </a>
+
+                            <a
+                                href="#donate-impact"
+                                className="donate-hero-secondary"
+                            >
+                                Discover Your Impact
+                            </a>
+
+                        </div>
+
+                        <div className="donate-hero-signature">
+                            <span className="donate-hero-signature-line"></span>
+                            <span>Every gift carries a story of hope.</span>
+                        </div>
+
+                    </div>
+
+                    <div className="donate-hero-art" aria-label="An artistic illustration celebrating generosity and hope">
+
+                        <div className="donate-art-orbit donate-art-orbit-one"></div>
+                        <div className="donate-art-orbit donate-art-orbit-two"></div>
+
+                        <div className="donate-art-sun"></div>
+
+                        <div className="donate-art-heart">
+                            <span>♡</span>
+                        </div>
+
+                        <div className="donate-art-main-card">
+
+                            <span className="donate-art-overline">
+                                THE POWER OF GIVING
+                            </span>
+
+                            <div className="donate-art-flower">
+                                <span>✳</span>
+                            </div>
+
+                            <h2>
+                                When we give,
+                                <em>hope grows.</em>
+                            </h2>
+
+                            <p>
+                                Together, we can make a meaningful difference
+                                in the lives of women and communities.
+                            </p>
+
+                            <span className="donate-art-card-footer">
+                                QUEEN OF HOPE
+                            </span>
+
+                        </div>
+
+                        <div className="donate-art-floating donate-art-gift">
+                            <span className="donate-art-mini-icon">✦</span>
+                            <div>
+                                <strong>Every gift</strong>
+                                <small>makes a difference</small>
+                            </div>
+                        </div>
+
+                        <div className="donate-art-floating donate-art-hope">
+                            <span className="donate-art-hope-icon">♡</span>
+                            <div>
+                                <strong>Give with love</strong>
+                                <small>Inspire a new beginning</small>
+                            </div>
+                        </div>
+
+                        <span className="donate-art-sparkle donate-sparkle-one">✦</span>
+                        <span className="donate-art-sparkle donate-sparkle-two">✧</span>
+                        <span className="donate-art-sparkle donate-sparkle-three">✦</span>
+
+                    </div>
 
                 </div>
+
+                <div className="donate-hero-bottom">
+                    <span>GIVE</span>
+                    <span className="donate-bottom-dot"></span>
+                    <span>EMPOWER</span>
+                    <span className="donate-bottom-dot"></span>
+                    <span>INSPIRE</span>
+                    <span className="donate-bottom-dot"></span>
+                    <span>RESTORE HOPE</span>
+                </div>
+
             </section>
 
             {/* WHY DONATE SECTION */}
-            <section className="donate-impact section-container">
+            <section
+                className="donate-impact section-container"
+                id="donate-impact"
+            >
 
                 <div className="section-heading">
 
@@ -440,9 +468,7 @@ function Donate() {
 
                     <div className="donate-impact-card">
                         <div className="donate-icon">💜</div>
-
                         <h3>Women's Empowerment</h3>
-
                         <p>
                             Support programmes that equip women with
                             knowledge, confidence, skills and opportunities.
@@ -451,9 +477,7 @@ function Donate() {
 
                     <div className="donate-impact-card">
                         <div className="donate-icon">🤝</div>
-
                         <h3>Community Support</h3>
-
                         <p>
                             Help us reach vulnerable individuals and
                             communities through outreach initiatives.
@@ -462,9 +486,7 @@ function Donate() {
 
                     <div className="donate-impact-card">
                         <div className="donate-icon">🌱</div>
-
                         <h3>Skills and Mentorship</h3>
-
                         <p>
                             Contribute towards mentorship, personal
                             development and economic empowerment.
@@ -473,9 +495,7 @@ function Donate() {
 
                     <div className="donate-impact-card">
                         <div className="donate-icon">🕊️</div>
-
                         <h3>Hope and Healing</h3>
-
                         <p>
                             Help create supportive spaces where women
                             can find encouragement, dignity and hope.
@@ -508,7 +528,6 @@ function Donate() {
 
                         <div className="donate-note">
                             <span>💛</span>
-
                             <p>
                                 Giving is an act of love. Thank you for
                                 standing with Queen of Hope.
@@ -521,8 +540,6 @@ function Donate() {
 
                         {submitted ? (
 
-                            /* DONATION CONFIRMATION SCREEN */
-
                             <div className="donate-success">
 
                                 <div className="donate-success-icon">
@@ -530,44 +547,34 @@ function Donate() {
                                 </div>
 
                                 {verifiedPayment?.payment_status === 'successful' ? (
-
                                     <>
                                         <h2>Payment Successful!</h2>
-
                                         <p>
                                             Thank you! Queen of Hope has
                                             received confirmation of your
                                             M-Pesa donation.
                                         </p>
                                     </>
-
                                 ) : verifiedPayment?.payment_status === 'failed' ? (
-
                                     <>
                                         <h2>Payment Unsuccessful</h2>
-
                                         <p>
                                             Your payment was not completed.
                                             Your donation details remain saved.
                                         </p>
                                     </>
-
                                 ) : (
-
                                     <>
                                         <h2>Thank You!</h2>
-
                                         <p>
                                             Your donation details have been
                                             received by Queen of Hope.
                                         </p>
                                     </>
-
                                 )}
 
                                 <p>
                                     Donation reference:
-
                                     <strong>
                                         {' '}#{donationResult?.donation_id}
                                     </strong>
@@ -575,7 +582,6 @@ function Donate() {
 
                                 <p>
                                     Donation amount:
-
                                     <strong>
                                         {' '}KSh {Number(
                                             donationResult?.amount || selectedAmount
@@ -585,7 +591,6 @@ function Donate() {
 
                                 <p>
                                     Payment status:
-
                                     <strong>
                                         {' '}
                                         {verifiedPayment?.payment_status ||
@@ -594,39 +599,26 @@ function Donate() {
                                     </strong>
                                 </p>
 
-                                {/* SUCCESSFUL PAYMENT AND RECEIPT */}
                                 {verifiedPayment?.payment_status === 'successful' && (
-
                                     <div className="donate-payment-message">
-
                                         <h3>Payment Confirmed!</h3>
-
-                                        <p>
-                                            M-Pesa receipt number:
-                                        </p>
-
+                                        <p>M-Pesa receipt number:</p>
                                         <p>
                                             <strong>
                                                 {verifiedPayment.mpesa_receipt_number}
                                             </strong>
                                         </p>
-
                                         <p>
                                             Your contribution has been
                                             successfully verified. Thank you
                                             for supporting Queen of Hope.
                                         </p>
-
                                     </div>
-
                                 )}
 
-                                {/* PENDING PAYMENT */}
                                 {(!verifiedPayment ||
                                     verifiedPayment.payment_status === 'pending') && (
-
                                     <div className="donate-payment-message">
-
                                         <h3>M-Pesa Payment</h3>
 
                                         {paymentResult && (
@@ -642,9 +634,7 @@ function Donate() {
                                         </p>
 
                                         {isCheckingPayment && (
-                                            <p>
-                                                Checking payment status...
-                                            </p>
+                                            <p>Checking payment status...</p>
                                         )}
 
                                         {!isCheckingPayment && paymentResult && (
@@ -656,38 +646,27 @@ function Donate() {
                                                 Check Payment Again
                                             </button>
                                         )}
-
                                     </div>
-
                                 )}
 
-                                {/* FAILED PAYMENT */}
                                 {verifiedPayment?.payment_status === 'failed' && (
-
                                     <div
                                         className="donate-payment-error"
                                         role="alert"
                                     >
-
                                         <h3>Payment Not Completed</h3>
-
                                         <p>
                                             {verifiedPayment.result_description ||
                                                 'Safaricom reported that the payment was unsuccessful.'}
                                         </p>
-
                                         <p>
                                             Please contact Queen of Hope if
                                             you need assistance.
                                         </p>
-
                                     </div>
-
                                 )}
 
-                                {/* STK PUSH ERROR */}
                                 {paymentError && (
-
                                     <div
                                         className="donate-payment-error"
                                         role="alert"
@@ -697,20 +676,15 @@ function Donate() {
                                             lineHeight: '1.6',
                                         }}
                                     >
-
                                         <h3>Payment Request Not Confirmed</h3>
-
                                         <p>{paymentError}</p>
-
                                         <p>
                                             Your donation details have already
                                             been saved. Please contact Queen of
                                             Hope before submitting another
                                             donation.
                                         </p>
-
                                     </div>
-
                                 )}
 
                                 <button
@@ -726,8 +700,6 @@ function Donate() {
 
                         ) : (
 
-                            /* DONATION FORM */
-
                             <form onSubmit={handleSubmit}>
 
                                 <h3>1. Choose Your Donation</h3>
@@ -739,7 +711,6 @@ function Donate() {
                                 <div className="donation-amounts">
 
                                     {donationAmounts.map((value) => (
-
                                         <button
                                             type="button"
                                             key={value}
@@ -755,7 +726,6 @@ function Donate() {
                                         >
                                             KSh {Number(value).toLocaleString()}
                                         </button>
-
                                     ))}
 
                                     <button
@@ -772,11 +742,8 @@ function Donate() {
 
                                 </div>
 
-                                {/* CUSTOM AMOUNT */}
                                 {amount === 'Other' && (
-
                                     <div className="donate-field">
-
                                         <label htmlFor="customAmount">
                                             Enter Amount (KSh)
                                         </label>
@@ -793,12 +760,9 @@ function Donate() {
                                             }
                                             required
                                         />
-
                                     </div>
-
                                 )}
 
-                                {/* DONATION FREQUENCY */}
                                 <label className="donate-label">
                                     Donation Frequency
                                 </label>
@@ -806,7 +770,6 @@ function Donate() {
                                 <div className="donation-frequency">
 
                                     {['One-time', 'Monthly'].map((option) => (
-
                                         <button
                                             type="button"
                                             key={option}
@@ -819,7 +782,6 @@ function Donate() {
                                         >
                                             {option}
                                         </button>
-
                                     ))}
 
                                 </div>
@@ -828,13 +790,10 @@ function Donate() {
 
                                 <h3>2. Your Details</h3>
 
-                                {/* FULL NAME */}
                                 <div className="donate-field">
-
                                     <label htmlFor="donorName">
                                         Full Name
                                     </label>
-
                                     <input
                                         type="text"
                                         id="donorName"
@@ -845,16 +804,12 @@ function Donate() {
                                         }
                                         required
                                     />
-
                                 </div>
 
-                                {/* EMAIL */}
                                 <div className="donate-field">
-
                                     <label htmlFor="donorEmail">
                                         Email Address
                                     </label>
-
                                     <input
                                         type="email"
                                         id="donorEmail"
@@ -865,16 +820,12 @@ function Donate() {
                                         }
                                         required
                                     />
-
                                 </div>
 
-                                {/* PHONE */}
                                 <div className="donate-field">
-
                                     <label htmlFor="donorPhone">
                                         Phone Number
                                     </label>
-
                                     <input
                                         type="tel"
                                         id="donorPhone"
@@ -885,12 +836,9 @@ function Donate() {
                                         }
                                         required
                                     />
-
                                 </div>
 
-                                {/* DONATION PURPOSE */}
                                 <div className="donate-field">
-
                                     <label htmlFor="donationPurpose">
                                         Where Would You Like to Support?
                                     </label>
@@ -903,53 +851,38 @@ function Donate() {
                                         }
                                         required
                                     >
-
                                         <option value="">
                                             Select an area
                                         </option>
-
                                         <option value="General Support">
                                             General Support
                                         </option>
-
                                         <option value="Women's Empowerment">
                                             Women's Empowerment
                                         </option>
-
                                         <option value="Community Outreach">
                                             Community Outreach
                                         </option>
-
                                         <option value="Mentorship">
                                             Mentorship and Skills Development
                                         </option>
-
                                         <option value="GBV Awareness">
                                             GBV Awareness and Prevention
                                         </option>
-
                                     </select>
-
                                 </div>
 
-                                {/* DONATION SUMMARY */}
                                 <div className="donation-summary">
-
                                     <span>Selected Donation</span>
-
                                     <strong>
                                         KSh {Number(
                                             selectedAmount || 0
                                         ).toLocaleString()}
                                     </strong>
-
                                     <small>{frequency} donation</small>
-
                                 </div>
 
-                                {/* DJANGO API ERROR */}
                                 {apiError && (
-
                                     <p
                                         role="alert"
                                         style={{
@@ -960,10 +893,8 @@ function Donate() {
                                     >
                                         {apiError}
                                     </p>
-
                                 )}
 
-                                {/* SUBMIT BUTTON */}
                                 <button
                                     type="submit"
                                     className="button-gold donate-submit"

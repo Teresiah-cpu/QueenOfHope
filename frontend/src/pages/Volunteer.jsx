@@ -100,32 +100,115 @@ function Volunteer() {
     return (
         <main className="volunteer-page">
 
-            {/* HERO SECTION */}
             <section className="volunteer-hero">
-                <div className="volunteer-hero-content">
-                    <span className="eyebrow">BE PART OF THE CHANGE</span>
+                <div className="volunteer-hero-inner">
+                    <div className="volunteer-hero-content">
+                        <span className="eyebrow">
+                            BE PART OF SOMETHING MEANINGFUL
+                        </span>
 
-                    <h1>
-                        Give Your Time.
-                        <span> Inspire Hope.</span>
-                    </h1>
+                        <h1>
+                            Your Time Can
+                            <span>Change a Life.</span>
+                        </h1>
 
-                    <p>
-                        Your skills, passion and willingness to serve
-                        can make a meaningful difference in the lives
-                        of women and communities. Join us in creating
-                        a future filled with dignity, empowerment and hope.
-                    </p>
+                        <p>
+                            Your skills, compassion and willingness to serve
+                            can help women and communities find new
+                            opportunities, strength and hope. There is a
+                            place for you in the change we are creating.
+                        </p>
 
-                    <a href="#volunteer-form" className="button-gold">
-                        Become a Volunteer
-                    </a>
+                        <div className="volunteer-hero-actions">
+                            <a
+                                href="#volunteer-form"
+                                className="button-gold"
+                            >
+                                Become a Volunteer
+                                <span aria-hidden="true">→</span>
+                            </a>
+
+                            <span className="volunteer-hero-caption">
+                                Every skill. Every hour. Every act matters.
+                            </span>
+                        </div>
+
+                        <div className="volunteer-hero-values">
+                            <span>✦</span>
+                            <p>Serve with purpose. Grow through giving.</p>
+                        </div>
+                    </div>
+
+                    <div className="volunteer-hero-art" aria-hidden="true">
+                        <div className="volunteer-art-circle"></div>
+                        <div className="volunteer-art-orbit"></div>
+                        <div className="volunteer-art-orbit volunteer-art-orbit-inner"></div>
+
+                        <div className="volunteer-art-sun"></div>
+
+                        <div className="volunteer-art-person volunteer-person-one">
+                            <span className="person-head"></span>
+                            <span className="person-body"></span>
+                        </div>
+
+                        <div className="volunteer-art-person volunteer-person-two">
+                            <span className="person-head"></span>
+                            <span className="person-body"></span>
+                        </div>
+
+                        <div className="volunteer-art-person volunteer-person-three">
+                            <span className="person-head"></span>
+                            <span className="person-body"></span>
+                        </div>
+
+                        <div className="volunteer-art-heart">♡</div>
+
+                        <div className="volunteer-art-card volunteer-art-card-main">
+                            <span className="volunteer-art-kicker">
+                                THE POWER OF COMMUNITY
+                            </span>
+                            <strong>
+                                Together,
+                                <br />
+                                we make
+                                <em> hope happen.</em>
+                            </strong>
+                            <span className="volunteer-art-card-line"></span>
+                            <small>There is room for you here</small>
+                        </div>
+
+                        <div className="volunteer-art-note volunteer-art-note-top">
+                            <span>✦</span>
+                            <div>
+                                <strong>Share your gifts</strong>
+                                <small>Make them count</small>
+                            </div>
+                        </div>
+
+                        <div className="volunteer-art-note volunteer-art-note-bottom">
+                            <span>♡</span>
+                            <div>
+                                <strong>Inspire hope</strong>
+                                <small>One act at a time</small>
+                            </div>
+                        </div>
+
+                        <span className="volunteer-art-spark volunteer-spark-one">✦</span>
+                        <span className="volunteer-art-spark volunteer-spark-two">✧</span>
+                        <span className="volunteer-art-spark volunteer-spark-three">✦</span>
+                    </div>
+                </div>
+
+                <div className="volunteer-hero-bottomline">
+                    <span>COMPASSION</span>
+                    <i></i>
+                    <span>COMMUNITY</span>
+                    <i></i>
+                    <span>CHANGE</span>
                 </div>
             </section>
 
-            {/* INTRODUCTION */}
             <section className="volunteer-intro section-container">
-
                 <div className="volunteer-intro-content">
                     <span className="eyebrow">MAKE YOUR CONTRIBUTION COUNT</span>
 
@@ -162,13 +245,10 @@ function Volunteer() {
                         their next step.
                     </p>
                 </div>
-
             </section>
 
-            {/* VOLUNTEERING AREAS */}
             <section className="volunteer-areas-section">
                 <div className="section-container">
-
                     <div className="section-heading">
                         <span className="eyebrow">WAYS TO GET INVOLVED</span>
                         <h2>Where You Can Make a Difference</h2>
@@ -179,7 +259,6 @@ function Volunteer() {
                     </div>
 
                     <div className="volunteer-areas-grid">
-
                         <div className="volunteer-area-card">
                             <div className="volunteer-area-icon">👩‍🏫</div>
                             <h3>Mentorship and Training</h3>
@@ -238,21 +317,17 @@ function Volunteer() {
                                 faith-based community programmes.
                             </p>
                         </div>
-
                     </div>
                 </div>
             </section>
 
-            {/* BENEFITS */}
             <section className="volunteer-benefits section-container">
-
                 <div className="section-heading">
                     <span className="eyebrow">GROW WHILE YOU SERVE</span>
                     <h2>Why Volunteer With Queen of Hope?</h2>
                 </div>
 
                 <div className="volunteer-benefits-grid">
-
                     <div className="volunteer-benefit">
                         <span>01</span>
                         <div>
@@ -296,21 +371,17 @@ function Volunteer() {
                             </p>
                         </div>
                     </div>
-
                 </div>
             </section>
 
-            {/* PROCESS */}
             <section className="volunteer-process-section">
                 <div className="section-container">
-
                     <div className="section-heading">
                         <span className="eyebrow">GETTING STARTED</span>
                         <h2>Your Volunteering Journey</h2>
                     </div>
 
                     <div className="volunteer-process-grid">
-
                         <div className="volunteer-process-card">
                             <span className="volunteer-step">01</span>
                             <h3>Apply</h3>
@@ -339,18 +410,15 @@ function Volunteer() {
                                 activities and programmes.
                             </p>
                         </div>
-
                     </div>
                 </div>
             </section>
 
-            {/* APPLICATION FORM */}
             <section
                 className="volunteer-form-section"
                 id="volunteer-form"
             >
                 <div className="volunteer-form-container">
-
                     <div className="volunteer-form-intro">
                         <span className="eyebrow">WE WOULD LOVE TO HEAR FROM YOU</span>
 
@@ -387,10 +455,8 @@ function Volunteer() {
                     </div>
 
                     <div className="volunteer-form-card">
-
                         {submitted ? (
                             <div className="volunteer-success">
-
                                 <div className="volunteer-success-icon">💜</div>
 
                                 <h2>Thank You for Your Interest!</h2>
@@ -408,19 +474,13 @@ function Volunteer() {
                                 >
                                     Submit Another Application
                                 </button>
-
                             </div>
                         ) : (
-
                             <form onSubmit={handleSubmit}>
-
                                 <h3>Volunteer Application</h3>
 
                                 <div className="volunteer-field">
-                                    <label htmlFor="fullName">
-                                        Full Name
-                                    </label>
-
+                                    <label htmlFor="fullName">Full Name</label>
                                     <input
                                         type="text"
                                         id="fullName"
@@ -433,10 +493,7 @@ function Volunteer() {
                                 </div>
 
                                 <div className="volunteer-field">
-                                    <label htmlFor="email">
-                                        Email Address
-                                    </label>
-
+                                    <label htmlFor="email">Email Address</label>
                                     <input
                                         type="email"
                                         id="email"
@@ -449,10 +506,7 @@ function Volunteer() {
                                 </div>
 
                                 <div className="volunteer-field">
-                                    <label htmlFor="phone">
-                                        Phone Number
-                                    </label>
-
+                                    <label htmlFor="phone">Phone Number</label>
                                     <input
                                         type="tel"
                                         id="phone"
@@ -465,10 +519,7 @@ function Volunteer() {
                                 </div>
 
                                 <div className="volunteer-field">
-                                    <label htmlFor="location">
-                                        Location / County
-                                    </label>
-
+                                    <label htmlFor="location">Location / County</label>
                                     <input
                                         type="text"
                                         id="location"
@@ -483,7 +534,6 @@ function Volunteer() {
                                     <label htmlFor="area">
                                         Preferred Volunteering Area
                                     </label>
-
                                     <select
                                         id="area"
                                         name="area"
@@ -491,37 +541,26 @@ function Volunteer() {
                                         onChange={handleChange}
                                         required
                                     >
-                                        <option value="">
-                                            Select an area
-                                        </option>
-
+                                        <option value="">Select an area</option>
                                         <option value="Mentorship and Training">
                                             Mentorship and Training
                                         </option>
-
                                         <option value="Community Outreach">
                                             Community Outreach
                                         </option>
-
                                         <option value="Digital and Technology">
                                             Digital and Technology
                                         </option>
-
                                         <option value="Communications and Media">
                                             Communications and Media
                                         </option>
-
                                         <option value="Women's Empowerment">
                                             Women's Empowerment
                                         </option>
-
                                         <option value="Faith and Fellowship">
                                             Faith and Fellowship
                                         </option>
-
-                                        <option value="Other">
-                                            Other
-                                        </option>
+                                        <option value="Other">Other</option>
                                     </select>
                                 </div>
 
@@ -529,7 +568,6 @@ function Volunteer() {
                                     <label htmlFor="availability">
                                         Your Availability
                                     </label>
-
                                     <select
                                         id="availability"
                                         name="availability"
@@ -537,25 +575,11 @@ function Volunteer() {
                                         onChange={handleChange}
                                         required
                                     >
-                                        <option value="">
-                                            Select availability
-                                        </option>
-
-                                        <option value="Weekdays">
-                                            Weekdays
-                                        </option>
-
-                                        <option value="Weekends">
-                                            Weekends
-                                        </option>
-
-                                        <option value="Flexible">
-                                            Flexible
-                                        </option>
-
-                                        <option value="Remote">
-                                            Remote / Online
-                                        </option>
+                                        <option value="">Select availability</option>
+                                        <option value="Weekdays">Weekdays</option>
+                                        <option value="Weekends">Weekends</option>
+                                        <option value="Flexible">Flexible</option>
+                                        <option value="Remote">Remote / Online</option>
                                     </select>
                                 </div>
 
@@ -563,7 +587,6 @@ function Volunteer() {
                                     <label htmlFor="experience">
                                         Skills or Previous Experience
                                     </label>
-
                                     <textarea
                                         id="experience"
                                         name="experience"
@@ -578,7 +601,6 @@ function Volunteer() {
                                     <label htmlFor="message">
                                         Why Would You Like to Volunteer?
                                     </label>
-
                                     <textarea
                                         id="message"
                                         name="message"
@@ -591,10 +613,7 @@ function Volunteer() {
                                 </div>
 
                                 {error && (
-                                    <p
-                                        role="alert"
-                                        style={{ color: 'red' }}
-                                    >
+                                    <p role="alert" className="volunteer-error">
                                         {error}
                                     </p>
                                 )}
@@ -613,19 +632,14 @@ function Volunteer() {
                                     Your application will be submitted
                                     to Queen of Hope and stored for review.
                                 </p>
-
                             </form>
                         )}
-
                     </div>
                 </div>
             </section>
 
-            {/* FINAL CTA */}
             <section className="volunteer-final-cta">
-
                 <div className="section-container">
-
                     <span className="eyebrow">TOGETHER WE CAN DO MORE</span>
 
                     <h2>Be the Reason Someone Finds Hope.</h2>
@@ -638,10 +652,8 @@ function Volunteer() {
                     <Link to="/join" className="button-gold">
                         Join Queen of Hope
                     </Link>
-
                 </div>
             </section>
-
         </main>
     );
 }

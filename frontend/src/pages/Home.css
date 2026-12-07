@@ -4,6 +4,7 @@
 .home-page {
     width: 100%;
     overflow: hidden;
+    background: #ffffff;
 }
 
 .home-container {
@@ -11,17 +12,52 @@
     margin: 0 auto;
 }
 
+.home-page a {
+    text-decoration: none;
+}
+
+.home-page a:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 5px;
+    border-radius: 8px;
+}
+
+.home-page img {
+    max-width: 100%;
+}
 
 /* HERO SECTION */
 
 .home-hero {
     position: relative;
-    min-height: 650px;
+    min-height: 700px;
     display: flex;
     align-items: center;
-    background: var(--plum);
-    color: var(--white);
+    background: #eee5f3;
+    color: var(--foreground);
     overflow: hidden;
+    isolation: isolate;
+}
+
+.home-hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background:
+        radial-gradient(
+            circle at 80% 25%,
+            rgba(201, 155, 62, 0.16),
+            transparent 35%
+        ),
+        linear-gradient(
+            90deg,
+            rgba(239, 228, 247, 0.86) 0%,
+            rgba(235, 222, 244, 0.76) 38%,
+            rgba(226, 210, 239, 0.48) 70%,
+            rgba(215, 195, 230, 0.22) 100%
+        );
 }
 
 .home-hero-image {
@@ -31,96 +67,161 @@
     height: 100%;
     object-fit: cover;
     object-position: center;
-    opacity: 0.55;
+    opacity: 0.85;
+    animation: heroImageReveal 1.4s ease-out both;
 }
 
 .home-hero-overlay {
     position: absolute;
     inset: 0;
+    z-index: 1;
     background: linear-gradient(
         90deg,
-        rgba(48, 27, 61, 1) 0%,
-        rgba(48, 27, 61, 0.88) 48%,
-        rgba(48, 27, 61, 0.25) 100%
+        rgba(239, 228, 247, 0.48) 0%,
+        rgba(232, 218, 243, 0.36) 42%,
+        rgba(221, 204, 235, 0.18) 75%,
+        rgba(215, 195, 230, 0.08) 100%
     );
 }
 
 .home-hero-content {
     position: relative;
     z-index: 2;
-    padding-top: 100px;
-    padding-bottom: 100px;
+    padding-top: 120px;
+    padding-bottom: 120px;
 }
 
 .home-hero-text {
-    max-width: 760px;
+    max-width: 780px;
+    animation: heroContentReveal 0.9s ease-out both;
+}
+
+.home-hero .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--gold);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+}
+
+.home-hero .eyebrow::before {
+    content: "";
+    width: 32px;
+    height: 2px;
+    background: var(--gold);
 }
 
 .home-hero h1 {
-    margin-top: 22px;
-    font-size: clamp(43px, 6vw, 76px);
-    font-weight: 600;
-    line-height: 1.08;
-    letter-spacing: -1.5px;
+    max-width: 850px;
+    margin-top: 25px;
+    color: var(--plum);
+    font-size: clamp(46px, 6.5vw, 82px);
+    font-weight: 650;
+    line-height: 1.06;
+    letter-spacing: -2.5px;
 }
 
 .home-hero h1 span {
-    color: var(--gold);
+    color: var(--primary);
     font-style: italic;
 }
 
 .home-hero-description {
     max-width: 620px;
-    margin-top: 25px;
-    color: rgba(255, 255, 255, 0.82);
+    margin-top: 28px;
+    color: #5e5661;
     font-size: 18px;
-    line-height: 1.8;
+    line-height: 1.9;
 }
 
 .home-hero-buttons {
     display: flex;
     flex-wrap: wrap;
     gap: 15px;
-    margin-top: 35px;
+    margin-top: 38px;
 }
 
+.home-hero-buttons a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        background 0.3s ease;
+}
+
+.home-hero-buttons a:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(73, 51, 79, 0.13);
+}
 
 /* IMPACT STATISTICS */
 
 .impact-section {
-    background: linear-gradient(
-        120deg,
-        #e9c978,
-        #c99b3e
-    );
-    color: #35213e;
+    position: relative;
+    background: #ffffff;
+    color: var(--plum);
+    overflow: hidden;
+    border-top: 1px solid #f1e8d6;
+    border-bottom: 1px solid #f1e8d6;
 }
 
 .impact-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 25px;
-    padding-top: 35px;
-    padding-bottom: 35px;
+    padding-top: 45px;
+    padding-bottom: 45px;
 }
 
 .impact-item {
+    position: relative;
     text-align: center;
+    padding: 14px 12px;
+    border-radius: 12px;
+    transition:
+        transform 0.3s ease,
+        background 0.3s ease;
+}
+
+.impact-item:hover {
+    transform: translateY(-5px);
+    background: #fffaf0;
+}
+
+.impact-item:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 15%;
+    right: -13px;
+    height: 70%;
+    width: 1px;
+    background: rgba(201, 155, 62, 0.4);
 }
 
 .impact-number {
     font-family: var(--font-display);
-    font-size: 43px;
+    color: var(--primary);
+    font-size: clamp(34px, 4vw, 48px);
     font-weight: 700;
     line-height: 1.2;
+    letter-spacing: -1px;
+    font-variant-numeric: tabular-nums;
 }
 
 .impact-label {
-    margin-top: 5px;
-    font-size: 14px;
-    font-weight: 600;
+    margin-top: 8px;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
 }
-
 
 /* SECTION HEADINGS */
 
@@ -133,118 +234,188 @@
 .section-heading h2 {
     margin-top: 15px;
     color: var(--primary);
-    font-size: clamp(36px, 5vw, 53px);
+    font-size: clamp(36px, 5vw, 56px);
+    line-height: 1.15;
+    letter-spacing: -1.5px;
 }
 
+.section-introduction {
+    max-width: 650px;
+    margin: 20px auto 0;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+.section-heading .eyebrow,
+.meetings-content .eyebrow {
+    color: var(--gold);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
 
 /* FOUR PILLARS */
 
 .pillars-section {
-    padding: 100px 0;
-    background: var(--background);
+    position: relative;
+    padding: 115px 0;
+    background: #ffffff;
 }
 
 .pillars-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 25px;
-    margin-top: 55px;
+    gap: 22px;
+    margin-top: 60px;
 }
 
 .pillar-card {
-    padding: 30px 25px;
-    background: var(--white);
-    border: 1px solid var(--border);
-    border-radius: 18px;
-    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 36px 28px;
+    background: #ffffff;
+    border: 1px solid #eee8ef;
+    border-radius: 20px;
+    box-shadow: 0 8px 28px rgba(73, 51, 79, 0.045);
+    transition:
+        transform 0.35s ease,
+        box-shadow 0.35s ease,
+        border-color 0.35s ease;
 }
 
 .pillar-card:hover {
-    transform: translateY(-6px);
-    box-shadow: var(--shadow-soft);
+    transform: translateY(-9px);
+    border-color: rgba(201, 155, 62, 0.65);
+    box-shadow: 0 20px 45px rgba(73, 51, 79, 0.10);
 }
 
 .pillar-icon {
     display: grid;
     place-items: center;
-    width: 52px;
-    height: 52px;
-    border-radius: 12px;
-    background: var(--secondary);
+    width: 58px;
+    height: 58px;
+    flex-shrink: 0;
+    border-radius: 17px;
+    background: #f8f3fa;
     color: var(--primary);
-    transition: background 0.25s ease, color 0.25s ease;
+    transition:
+        background 0.35s ease,
+        color 0.35s ease,
+        transform 0.35s ease;
 }
 
 .pillar-card:hover .pillar-icon {
     background: var(--primary);
-    color: var(--gold);
+    color: #ffe3a0;
+    transform: rotate(-5deg) scale(1.08);
 }
 
 .pillar-card h3 {
-    margin-top: 22px;
-    font-size: 25px;
+    margin-top: 25px;
+    color: var(--primary);
+    font-size: 23px;
+    line-height: 1.3;
 }
 
 .pillar-card p {
-    margin-top: 12px;
+    margin-top: 13px;
     color: var(--muted);
     font-size: 14px;
-    line-height: 1.8;
+    line-height: 1.9;
 }
-
 
 /* MEETINGS SECTION */
 
 .meetings-section {
-    background: var(--secondary);
-    padding: 100px 0;
+    position: relative;
+    background: #fbf9fc;
+    padding: 115px 0;
 }
 
 .meetings-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     align-items: center;
-    gap: 65px;
+    gap: 70px;
 }
 
 .meetings-image-wrapper {
+    position: relative;
+    min-width: 0;
     overflow: hidden;
-    border-radius: 25px;
-    box-shadow: var(--shadow-soft);
+    border-radius: 28px;
+    box-shadow: 0 20px 50px rgba(73, 51, 79, 0.12);
+}
+
+.meetings-image-wrapper::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: inherit;
+    pointer-events: none;
 }
 
 .meetings-image-wrapper img {
+    display: block;
     width: 100%;
     aspect-ratio: 4 / 3;
     object-fit: cover;
+    transition: transform 0.7s ease;
+}
+
+.meetings-image-wrapper:hover img {
+    transform: scale(1.045);
+}
+
+.meetings-content {
+    min-width: 0;
 }
 
 .meetings-content h2 {
-    margin-top: 15px;
+    margin-top: 18px;
     color: var(--primary);
-    font-size: clamp(36px, 4vw, 51px);
+    font-size: clamp(36px, 4vw, 54px);
+    line-height: 1.15;
+    letter-spacing: -1.3px;
 }
 
 .meetings-description {
-    margin-top: 20px;
+    margin-top: 22px;
     color: var(--muted);
-    line-height: 1.8;
+    line-height: 1.9;
 }
 
 .meeting-schedule {
     display: grid;
-    gap: 15px;
-    margin-top: 28px;
-    margin-bottom: 28px;
+    gap: 16px;
+    margin-top: 30px;
+    margin-bottom: 30px;
 }
 
 .meeting-item {
     display: flex;
     align-items: center;
-    gap: 15px;
-    padding: 18px;
-    background: var(--white);
-    border-radius: 12px;
+    gap: 17px;
+    padding: 20px;
+    background: #ffffff;
+    border: 1px solid #eee8ef;
+    border-radius: 16px;
+    box-shadow: 0 5px 20px rgba(73, 51, 79, 0.04);
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        border-color 0.25s ease;
+}
+
+.meeting-item:hover {
+    transform: translateX(5px);
+    border-color: rgba(201, 155, 62, 0.5);
+    box-shadow: 0 10px 25px rgba(73, 51, 79, 0.08);
 }
 
 .meeting-item svg {
@@ -255,65 +426,117 @@
 .meeting-item p {
     display: flex;
     flex-direction: column;
-    gap: 3px;
+    gap: 5px;
     font-size: 14px;
+}
+
+.meeting-item strong {
+    color: var(--primary);
 }
 
 .meeting-item span {
     color: var(--muted);
 }
 
+.meeting-platforms {
+    margin-bottom: 28px;
+}
+
+.meeting-platforms h3 {
+    margin-bottom: 15px;
+    color: var(--primary);
+    font-size: 20px;
+}
+
+.meeting-platforms p {
+    margin-top: 12px;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.meeting-platforms strong {
+    color: var(--primary);
+}
 
 /* DEVOTIONAL AND HELP CARDS */
 
 .hope-cards-section {
     display: grid;
-    grid-template-columns: 2fr 1fr;
-    gap: 25px;
-    padding-top: 100px;
-    padding-bottom: 100px;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    gap: 28px;
+    padding-top: 115px;
+    padding-bottom: 115px;
+    background: #ffffff;
 }
 
 .devotional-card {
+    position: relative;
     display: block;
-    padding: 40px;
-    border-radius: 20px;
-    background: var(--primary);
-    color: var(--white);
-    transition: transform 0.25s ease;
+    min-width: 0;
+    padding: 45px;
+    border: 1px solid #eee8ef;
+    border-left: 4px solid var(--gold);
+    border-radius: 24px;
+    background: #fbf9fc;
+    color: var(--foreground);
+    box-shadow: 0 12px 35px rgba(73, 51, 79, 0.07);
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
 }
 
 .devotional-card:hover,
 .get-help-card:hover {
-    transform: translateY(-5px);
+    transform: translateY(-7px);
+    box-shadow: 0 22px 45px rgba(73, 51, 79, 0.12);
 }
 
 .devotional-card > svg {
     color: var(--gold);
 }
 
+.devotional-card h3 {
+    margin-top: 22px;
+    color: var(--primary);
+    font-size: 30px;
+}
+
+.devotional-card > p:not(.devotional-verse):not(.devotional-reference) {
+    margin-top: 15px;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.8;
+}
+
 .devotional-verse {
-    margin-top: 28px;
+    margin-top: 25px;
+    color: var(--plum);
     font-family: var(--font-display);
-    font-size: clamp(27px, 3.2vw, 40px);
+    font-size: clamp(27px, 3.2vw, 42px);
     font-style: italic;
-    line-height: 1.35;
+    line-height: 1.5;
 }
 
 .devotional-reference {
     margin-top: 22px;
     color: var(--gold);
     font-size: 14px;
-    font-weight: 600;
+    font-weight: 700;
 }
 
 .get-help-card {
-    display: block;
-    padding: 35px;
-    border: 2px solid var(--gold);
-    border-radius: 20px;
-    background: var(--gold-light);
-    transition: transform 0.25s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
+    padding: 38px;
+    border: 1px solid rgba(201, 155, 62, 0.55);
+    border-radius: 24px;
+    background: #fffaf0;
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
 }
 
 .get-help-card > svg {
@@ -321,56 +544,90 @@
 }
 
 .get-help-card h3 {
-    margin-top: 25px;
+    margin-top: 27px;
     color: var(--primary);
     font-size: 32px;
+    line-height: 1.2;
 }
 
 .get-help-card p {
-    margin-top: 12px;
+    margin-top: 14px;
     color: var(--muted);
     font-size: 14px;
-    line-height: 1.8;
+    line-height: 1.9;
 }
 
 .get-help-card span {
-    display: inline-block;
-    margin-top: 20px;
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: auto;
+    padding-top: 23px;
     color: var(--primary);
     font-weight: 700;
+    transition: gap 0.3s ease;
 }
 
+.get-help-card:hover span {
+    gap: 14px;
+}
 
 /* DONATION CALL TO ACTION */
 
 .donation-cta {
-    padding: 100px 0;
-    background: linear-gradient(
-        135deg,
-        var(--plum),
-        var(--primary)
-    );
-    color: var(--white);
+    position: relative;
+    overflow: hidden;
+    padding: 105px 0;
+    background:
+        radial-gradient(
+            circle at 12% 20%,
+            rgba(201, 155, 62, 0.12),
+            transparent 32%
+        ),
+        radial-gradient(
+            circle at 90% 85%,
+            rgba(118, 81, 138, 0.07),
+            transparent 35%
+        ),
+        #ffffff;
+    color: var(--foreground);
+    border-top: 1px solid #f0e9f1;
 }
 
 .donation-cta-content {
+    position: relative;
+    z-index: 1;
     max-width: 850px;
     text-align: center;
 }
 
+.donation-cta .eyebrow {
+    display: inline-block;
+    margin-bottom: 22px;
+    color: var(--gold);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
 .donation-cta h2 {
-    font-size: clamp(38px, 5vw, 56px);
+    color: var(--primary);
+    font-size: clamp(38px, 5vw, 60px);
+    line-height: 1.15;
+    letter-spacing: -1.5px;
 }
 
 .donation-cta h2 span {
     color: var(--gold);
+    font-style: italic;
 }
 
-.donation-cta p {
+.donation-cta p:not(.eyebrow) {
     max-width: 650px;
-    margin: 22px auto 0;
-    color: rgba(255, 255, 255, 0.8);
-    line-height: 1.8;
+    margin: 24px auto 0;
+    color: var(--muted);
+    line-height: 1.9;
 }
 
 .donation-cta-buttons {
@@ -378,9 +635,74 @@
     justify-content: center;
     flex-wrap: wrap;
     gap: 15px;
-    margin-top: 32px;
+    margin-top: 35px;
 }
 
+.donation-cta-buttons a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.donation-cta-buttons a:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(73, 51, 79, 0.13);
+}
+
+/* BUTTON INTERACTIONS */
+
+.home-page .button-gold,
+.home-page .button-outline,
+.home-page .button-royal {
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        background 0.3s ease;
+}
+
+.home-page .button-gold:hover,
+.home-page .button-outline:hover,
+.home-page .button-royal:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(73, 51, 79, 0.13);
+}
+
+.home-page .button-royal {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+/* ANIMATIONS */
+
+@keyframes heroImageReveal {
+    from {
+        transform: scale(1.06);
+        opacity: 0.25;
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 0.85;
+    }
+}
+
+@keyframes heroContentReveal {
+    from {
+        transform: translateY(22px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
 
 /* TABLET RESPONSIVENESS */
 
@@ -395,11 +717,15 @@
     }
 
     .home-hero {
-        min-height: 580px;
+        min-height: 620px;
+    }
+
+    .hope-cards-section {
+        grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+        gap: 20px;
     }
 
 }
-
 
 /* MOBILE RESPONSIVENESS */
 
@@ -415,47 +741,69 @@
 
     .home-hero-image {
         object-position: 60% center;
+        opacity: 0.68;
+    }
+
+    .home-hero::after {
+        background: rgba(231, 216, 242, 0.62);
     }
 
     .home-hero-overlay {
-        background: rgba(48, 27, 61, 0.78);
+        background: rgba(220, 199, 235, 0.20);
     }
 
     .home-hero-content {
-        padding-top: 80px;
-        padding-bottom: 80px;
+        padding-top: 85px;
+        padding-bottom: 85px;
     }
 
     .home-hero h1 {
-        font-size: clamp(40px, 10vw, 57px);
+        font-size: clamp(40px, 10vw, 58px);
+        letter-spacing: -1.5px;
     }
 
     .home-hero-description {
         font-size: 16px;
+        line-height: 1.8;
+    }
+
+    .home-hero .eyebrow {
+        font-size: 11px;
+        letter-spacing: 1.8px;
     }
 
     .impact-grid {
         grid-template-columns: repeat(2, 1fr);
-        gap: 30px 15px;
+        gap: 25px 15px;
+        padding-top: 32px;
+        padding-bottom: 32px;
+    }
+
+    .impact-item:nth-child(2)::after {
+        display: none;
     }
 
     .impact-number {
         font-size: 36px;
     }
 
+    .impact-label {
+        font-size: 11px;
+    }
+
     .pillars-section,
     .meetings-section {
-        padding: 70px 0;
+        padding: 75px 0;
     }
 
     .pillars-grid {
         grid-template-columns: 1fr;
         gap: 18px;
-        margin-top: 35px;
+        margin-top: 38px;
     }
 
     .pillar-card {
-        padding: 25px;
+        padding: 28px;
     }
 
     .meetings-grid {
@@ -463,20 +811,24 @@
         gap: 35px;
     }
 
+    .meetings-content h2 {
+        font-size: clamp(35px, 9vw, 45px);
+    }
+
     .hope-cards-section {
         grid-template-columns: 1fr;
         gap: 20px;
-        padding-top: 70px;
-        padding-bottom: 70px;
+        padding-top: 75px;
+        padding-bottom: 75px;
     }
 
     .devotional-card,
     .get-help-card {
-        padding: 28px;
+        padding: 30px;
     }
 
     .donation-cta {
-        padding: 75px 0;
+        padding: 80px 0;
     }
 
 }
@@ -499,40 +851,22 @@
 
 }
 
+/* ACCESSIBILITY */
 
-/* DEVOTIONAL CARD DISPLAY FIX */
+@media (prefers-reduced-motion: reduce) {
 
-.hope-cards-section .devotional-card {
-    background: var(--primary);
-    color: var(--white);
+    .home-hero-image,
+    .home-hero-text {
+        animation: none;
+    }
+
+    .home-page *,
+    .home-page *::before,
+    .home-page *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+
 }
-
-.hope-cards-section .devotional-card h3 {
-    margin-top: 22px;
-    color: var(--white);
-    font-size: 30px;
-}
-
-.hope-cards-section .devotional-card > p:not(.devotional-verse):not(.devotional-reference) {
-    margin-top: 15px;
-    color: rgba(255, 255, 255, 0.85);
-    font-size: 15px;
-    line-height: 1.8;
-}
-
-.hope-cards-section .devotional-card .devotional-verse {
-    margin-top: 25px;
-    color: var(--white);
-    font-family: var(--font-display);
-    font-size: clamp(27px, 3.2vw, 40px);
-    font-style: italic;
-    line-height: 1.5;
-}
-
-.hope-cards-section .devotional-card .devotional-reference {
-    margin-top: 22px;
-    color: var(--gold);
-    font-size: 14px;
-    font-weight: 600;
-}
-

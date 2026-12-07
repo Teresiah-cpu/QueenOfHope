@@ -6,7 +6,9 @@ import {
     Wallet,
     Users,
     ShieldCheck,
-    ArrowRight
+    ArrowRight,
+    Heart,
+    Sparkles
 } from 'lucide-react';
 
 import { Link } from 'react-router-dom';
@@ -58,21 +60,95 @@ function Empowerment() {
 
             {/* HERO */}
             <section className="empowerment-hero">
-                <div className="empowerment-hero-content">
-                    <span className="eyebrow">WOMEN EMPOWERMENT</span>
 
-                    <h1>Every Woman Deserves to Thrive</h1>
+                <div className="empowerment-hero-container">
 
-                    <p>
-                        Building confidence, creating opportunities
-                        and inspiring women to discover their strength,
-                        dignity and purpose.
-                    </p>
+                    <div className="empowerment-hero-content">
 
-                    <Link to="/join" className="button-gold">
-                        Join Our Community
-                    </Link>
+                        <span className="eyebrow">
+                            WOMEN EMPOWERMENT
+                        </span>
+
+                        <h1>
+                            Discover Your Strength.
+                            <span> Embrace Your Potential.</span>
+                        </h1>
+
+                        <p>
+                            Building confidence, creating opportunities
+                            and inspiring women to discover their strength,
+                            dignity and purpose.
+                        </p>
+
+                        <div className="empowerment-hero-actions">
+
+                            <Link to="/join" className="button-gold">
+                                Join Our Community
+                                <ArrowRight size={17} />
+                            </Link>
+
+                            <span className="empowerment-hero-note">
+                                <Heart size={16} />
+                                Every woman deserves the opportunity to thrive.
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                    <div className="empowerment-hero-visual">
+
+                        <div className="empowerment-hero-orbit orbit-one"></div>
+                        <div className="empowerment-hero-orbit orbit-two"></div>
+
+                        <div className="empowerment-hero-glow"></div>
+
+                        <div className="empowerment-hero-art">
+
+                            <div className="empowerment-art-backdrop"></div>
+
+                            <div className="empowerment-art-person">
+                                <div className="empowerment-art-hair"></div>
+                                <div className="empowerment-art-head"></div>
+                                <div className="empowerment-art-neck"></div>
+                                <div className="empowerment-art-body"></div>
+                                <div className="empowerment-art-arm arm-left"></div>
+                                <div className="empowerment-art-arm arm-right"></div>
+                            </div>
+
+                            <div className="empowerment-art-crown">
+                                <Crown size={30} />
+                            </div>
+
+                            <div className="empowerment-art-decoration decoration-one"></div>
+                            <div className="empowerment-art-decoration decoration-two"></div>
+
+                        </div>
+
+                        <div className="empowerment-floating-card empowerment-card-top">
+                            <span className="empowerment-floating-icon">
+                                <Sparkles size={19} />
+                            </span>
+
+                            <div>
+                                <strong>Recognize Your Worth</strong>
+                                <small>Your potential has no limits</small>
+                            </div>
+                        </div>
+
+                        <div className="empowerment-floating-card empowerment-card-bottom">
+                            <Heart size={19} />
+                            <span>Confidence • Growth • Purpose</span>
+                        </div>
+
+                        <div className="empowerment-hero-caption">
+                            Strong women inspire change.
+                        </div>
+
+                    </div>
+
                 </div>
+
             </section>
 
             {/* INTRODUCTION */}
@@ -100,6 +176,12 @@ function Empowerment() {
                     encourage women to take meaningful steps towards
                     a better future.
                 </p>
+
+                <div className="empowerment-intro-divider">
+                    <span></span>
+                    <Heart size={17} />
+                    <span></span>
+                </div>
 
             </section>
 

@@ -1,20 +1,17 @@
 
 import { useEffect, useState } from 'react';
-import { X, Images, ArrowRight } from 'lucide-react';
+import { X, Images, ArrowRight, Heart, Camera } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 import './Gallery.css';
 
 function Gallery() {
     const [selectedImage, setSelectedImage] = useState(null);
-
     const [galleryImages, setGalleryImages] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState('');
-
     const [activeCategory, setActiveCategory] = useState('All');
 
-    // Fetch gallery images from Django.
     useEffect(() => {
         const fetchGalleryImages = async () => {
             try {
@@ -30,13 +27,11 @@ function Gallery() {
 
                 setGalleryImages(data);
                 setError('');
-
             } catch (error) {
                 console.error('Gallery error:', error);
                 setError(
                     'Unable to load gallery images. Please try again later.'
                 );
-
             } finally {
                 setLoading(false);
             }
@@ -63,14 +58,16 @@ function Gallery() {
     return (
         <main className="gallery-page">
 
-            {/* HERO SECTION */}
             <section className="gallery-hero">
                 <div className="gallery-hero-content">
                     <span className="eyebrow">
                         OUR MOMENTS • OUR STORIES
                     </span>
 
-                    <h1>Our Gallery</h1>
+                    <h1>
+                        Every Picture
+                        <span> Holds a Story.</span>
+                    </h1>
 
                     <p>
                         Every picture tells a story of hope,
@@ -78,10 +75,60 @@ function Gallery() {
                         Explore moments from our journey of
                         empowering women and strengthening communities.
                     </p>
+
+                    <div className="gallery-hero-actions">
+                        <a href="#gallery" className="button-gold">
+                            Explore Our Gallery
+                            <ArrowRight size={17} />
+                        </a>
+
+                        <span className="gallery-hero-note">
+                            <Heart size={16} />
+                            Moments that matter. Stories that inspire.
+                        </span>
+                    </div>
+                </div>
+
+                <div className="gallery-hero-visual">
+                    <div className="gallery-visual-orbit"></div>
+
+                    <div className="gallery-visual-frame gallery-frame-one">
+                        <div className="gallery-frame-art">
+                            <Images size={45} />
+                            <span>Hope</span>
+                        </div>
+                    </div>
+
+                    <div className="gallery-visual-frame gallery-frame-two">
+                        <div className="gallery-frame-art">
+                            <Heart size={38} />
+                            <span>Connection</span>
+                        </div>
+                    </div>
+
+                    <div className="gallery-visual-frame gallery-frame-three">
+                        <div className="gallery-frame-art">
+                            <Camera size={35} />
+                            <span>Inspiration</span>
+                        </div>
+                    </div>
+
+                    <div className="gallery-visual-caption">
+                        <span className="gallery-caption-icon">
+                            <Heart size={17} />
+                        </span>
+
+                        <div>
+                            <strong>Our Journey</strong>
+                            <span>Captured with purpose</span>
+                        </div>
+                    </div>
+
+                    <div className="gallery-visual-decoration decoration-one"></div>
+                    <div className="gallery-visual-decoration decoration-two"></div>
                 </div>
             </section>
 
-            {/* INTRODUCTION */}
             <section className="gallery-intro section-container">
                 <Images size={38} />
 
@@ -99,8 +146,7 @@ function Gallery() {
                 </p>
             </section>
 
-            {/* GALLERY */}
-            <section className="gallery-section">
+            <section className="gallery-section" id="gallery">
                 <div className="section-container">
 
                     <div className="section-heading">
@@ -116,7 +162,6 @@ function Gallery() {
                         </p>
                     </div>
 
-                    {/* CATEGORY FILTERS */}
                     <div className="gallery-filters">
                         {categories.map((category) => (
                             <button
@@ -134,7 +179,6 @@ function Gallery() {
                         ))}
                     </div>
 
-                    {/* IMAGE GRID */}
                     <div className="gallery-grid">
 
                         {loading && (
@@ -183,11 +227,9 @@ function Gallery() {
                         ))}
 
                     </div>
-
                 </div>
             </section>
 
-            {/* IMAGE LIGHTBOX */}
             {selectedImage && (
                 <div
                     className="gallery-lightbox"
@@ -222,7 +264,6 @@ function Gallery() {
                 </div>
             )}
 
-            {/* CALL TO ACTION */}
             <section className="gallery-cta">
                 <div className="section-container">
                     <span className="eyebrow">
