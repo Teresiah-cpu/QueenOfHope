@@ -1,4 +1,6 @@
 
+import { useEffect, useState } from 'react';
+
 import {
     CalendarDays,
     Clock,
@@ -6,7 +8,10 @@ import {
     Users,
     Heart,
     BookOpen,
-    ArrowRight
+    ArrowRight,
+    Video,
+    Radio,
+    MessageCircle
 } from 'lucide-react';
 
 import { Link } from 'react-router-dom';
@@ -14,6 +19,10 @@ import { Link } from 'react-router-dom';
 import './Meetings.css';
 
 function Meetings() {
+    const [meetings, setMeetings] = useState([]);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState('');
+
     const meetingTypes = [
         {
             id: 1,
@@ -45,10 +54,65 @@ function Meetings() {
         }
     ];
 
+    useEffect(() => {
+        const fetchMeetings = async () => {
+            try {
+                const response = await fetch(
+                    'http://127.0.0.1:8000/api/meetings/'
+                );
+
+                if (!response.ok) {
+                    throw new Error('Unable to retrieve meeting information.');
+                }
+
+                const data = await response.json();
+
+                setMeetings(data);
+                setError('');
+            } catch (err) {
+                setError(
+                    'Meeting information is currently unavailable. Please contact our team for details.'
+                );
+            } finally {
+                setLoading(false);
+            }
+        };
+
+        fetchMeetings();
+    }, []);
+
+    const formatMeetingDate = (date) => {
+        if (!date) return 'To be announced';
+
+        const meetingDate = new Date(`${date}T00:00:00`);
+
+        return meetingDate.toLocaleDateString('en-KE', {
+            day: 'numeric',
+            month: 'long',
+            year: 'numeric'
+        });
+    };
+
+    const formatMeetingTime = (time) => {
+        if (!time) return 'To be confirmed';
+
+        const [hours, minutes] = time.split(':');
+
+        const meetingTime = new Date();
+        meetingTime.setHours(Number(hours), Number(minutes), 0, 0);
+
+        return meetingTime.toLocaleTimeString('en-KE', {
+            hour: 'numeric',
+            minute: '2-digit',
+            hour12: true
+        });
+    };
+
     return (
         <main className="meetings-page">
 
             {/* HERO SECTION */}
+
             <section className="meetings-hero">
                 <div className="meetings-hero-content">
                     <span className="eyebrow">
@@ -69,7 +133,9 @@ function Meetings() {
                 </div>
             </section>
 
+
             {/* INTRODUCTION */}
+
             <section className="meetings-intro section-container">
                 <span className="eyebrow">
                     TOGETHER WE ARE STRONGER
@@ -86,7 +152,161 @@ function Meetings() {
                 </p>
             </section>
 
+
+            {/* WEEKLY MEETING PLATFORMS */}
+
+            <section className="meeting-platform-section">
+                <div className="section-container">
+
+                    <div className="section-heading">
+                        <span className="eyebrow">
+                            STAY CONNECTED
+                        </span>
+
+                        <h2>Join Our Weekly Meetings</h2>
+
+                        <p>
+                            You don't have to be physically present to
+                            be part of our community. Connect with us
+                            online through our different meeting platforms.
+                        </p>
+                    </div>
+
+                    <div className="meeting-platform-grid">
+
+                        {/* GOOGLE MEET */}
+
+                        <article className="meeting-platform-card">
+
+                            <div className="meeting-platform-icon">
+                                <Video size={28} />
+                            </div>
+
+                            <h3>Google Meet</h3>
+
+                            <span className="platform-frequency">
+                                Weekly Online Meetings
+                            </span>
+
+                            <p>
+                                Join our weekly online gatherings through
+                                Google Meet. The meeting link is shared
+                                every week through our WhatsApp group
+                                and official social media platforms.
+                            </p>
+
+                            <p className="platform-instruction">
+                                Check our WhatsApp group or social media
+                                pages for the latest meeting link.
+                            </p>
+
+                        </article>
+
+
+                        {/* TIKTOK LIVE */}
+
+                        <article className="meeting-platform-card">
+
+                            <div className="meeting-platform-icon">
+                                <Radio size={28} />
+                            </div>
+
+                            <h3>TikTok LIVE</h3>
+
+                            <span className="platform-frequency">
+                                Live Online Sessions
+                            </span>
+
+                            <p>
+                                Join our TikTok LIVE sessions for
+                                encouragement, conversations, prayer
+                                and community engagement.
+                            </p>
+
+                            <p className="platform-instruction">
+                                Visit our official TikTok page and join
+                                us whenever we go live.
+                            </p>
+
+                        </article>
+
+
+                        {/* FACEBOOK LIVE */}
+
+                        <article className="meeting-platform-card">
+
+                            <div className="meeting-platform-icon">
+                                <Radio size={28} />
+                            </div>
+
+                            <h3>Facebook LIVE</h3>
+
+                            <span className="platform-frequency">
+                                Live Online Sessions
+                            </span>
+
+                            <p>
+                                Connect with Queen of Hope through
+                                Facebook LIVE sessions and participate
+                                in our online community gatherings.
+                            </p>
+
+                            <p className="platform-instruction">
+                                Follow our official Facebook page to
+                                join our live sessions.
+                            </p>
+
+                        </article>
+
+
+                        {/* WHATSAPP GROUP */}
+
+                        <article className="meeting-platform-card">
+
+                            <div className="meeting-platform-icon">
+                                <MessageCircle size={28} />
+                            </div>
+
+                            <h3>WhatsApp Community</h3>
+
+                            <span className="platform-frequency">
+                                Meeting Updates and Links
+                            </span>
+
+                            <p>
+                                Join our WhatsApp group to receive
+                                weekly Google Meet links, meeting
+                                announcements and important updates.
+                            </p>
+
+                            <p className="platform-instruction">
+                                Google Meet links are shared in the
+                                group every week.
+                            </p>
+
+                        </article>
+
+                    </div>
+
+                    <div className="meeting-platform-note">
+                        <MessageCircle size={22} />
+
+                        <p>
+                            <strong>Stay informed:</strong> Our weekly
+                            Google Meet links and meeting announcements
+                            are shared through our WhatsApp group and
+                            official social media platforms. Make sure
+                            you follow our pages or join our community
+                            group so you don't miss a gathering.
+                        </p>
+                    </div>
+
+                </div>
+            </section>
+
+
             {/* TYPES OF MEETINGS */}
+
             <section className="meeting-types">
                 <div className="section-container">
 
@@ -127,7 +347,9 @@ function Meetings() {
                 </div>
             </section>
 
+
             {/* MEETING INFORMATION */}
+
             <section className="meeting-information section-container">
 
                 <div className="meeting-information-content">
@@ -155,54 +377,139 @@ function Meetings() {
                     </Link>
                 </div>
 
-                <div className="meeting-details-card">
-                    <h3>Meeting Details</h3>
+                <div>
+                    {loading ? (
+                        <div className="meeting-details-card">
+                            <h3>Meeting Details</h3>
 
-                    <div className="meeting-detail-item">
-                        <CalendarDays size={21} />
-
-                        <div>
-                            <strong>Meeting Date</strong>
-                            <span>To be announced</span>
+                            <p className="meeting-note">
+                                Loading meeting information...
+                            </p>
                         </div>
-                    </div>
+                    ) : error ? (
+                        <div className="meeting-details-card">
+                            <h3>Meeting Details</h3>
 
-                    <div className="meeting-detail-item">
-                        <Clock size={21} />
-
-                        <div>
-                            <strong>Meeting Time</strong>
-                            <span>To be confirmed</span>
+                            <p className="meeting-note">
+                                {error}
+                            </p>
                         </div>
-                    </div>
+                    ) : meetings.length === 0 ? (
+                        <div className="meeting-details-card">
+                            <h3>Meeting Details</h3>
 
-                    <div className="meeting-detail-item">
-                        <MapPin size={21} />
+                            <div className="meeting-detail-item">
+                                <CalendarDays size={21} />
 
-                        <div>
-                            <strong>Meeting Venue</strong>
-                            <span>To be confirmed</span>
+                                <div>
+                                    <strong>Meeting Date</strong>
+                                    <span>To be announced</span>
+                                </div>
+                            </div>
+
+                            <div className="meeting-detail-item">
+                                <Clock size={21} />
+
+                                <div>
+                                    <strong>Meeting Time</strong>
+                                    <span>To be confirmed</span>
+                                </div>
+                            </div>
+
+                            <div className="meeting-detail-item">
+                                <MapPin size={21} />
+
+                                <div>
+                                    <strong>Meeting Venue</strong>
+                                    <span>To be confirmed</span>
+                                </div>
+                            </div>
+
+                            <div className="meeting-detail-item">
+                                <Users size={21} />
+
+                                <div>
+                                    <strong>Who Can Attend?</strong>
+
+                                    <span>
+                                        Contact us for participation details
+                                    </span>
+                                </div>
+                            </div>
+
+                            <p className="meeting-note">
+                                Please contact Queen of Hope for the latest
+                                meeting arrangements before making plans to attend.
+                            </p>
                         </div>
-                    </div>
+                    ) : (
+                        meetings.map((meeting) => (
+                            <div
+                                className="meeting-details-card"
+                                key={meeting.id}
+                                style={{ marginBottom: '20px' }}
+                            >
+                                <h3>{meeting.title}</h3>
 
-                    <div className="meeting-detail-item">
-                        <Users size={21} />
+                                <div className="meeting-detail-item">
+                                    <CalendarDays size={21} />
 
-                        <div>
-                            <strong>Who Can Attend?</strong>
-                            <span>Contact us for participation details</span>
-                        </div>
-                    </div>
+                                    <div>
+                                        <strong>Meeting Date</strong>
 
-                    <p className="meeting-note">
-                        Please contact Queen of Hope for the latest
-                        meeting arrangements before making plans to attend.
-                    </p>
+                                        <span>
+                                            {formatMeetingDate(meeting.meeting_date)}
+                                        </span>
+                                    </div>
+                                </div>
+
+                                <div className="meeting-detail-item">
+                                    <Clock size={21} />
+
+                                    <div>
+                                        <strong>Meeting Time</strong>
+
+                                        <span>
+                                            {formatMeetingTime(meeting.meeting_time)}
+                                        </span>
+                                    </div>
+                                </div>
+
+                                <div className="meeting-detail-item">
+                                    <MapPin size={21} />
+
+                                    <div>
+                                        <strong>Meeting Venue</strong>
+                                        <span>{meeting.venue}</span>
+                                    </div>
+                                </div>
+
+                                <div className="meeting-detail-item">
+                                    <Users size={21} />
+
+                                    <div>
+                                        <strong>Who Can Attend?</strong>
+
+                                        <span>
+                                            {meeting.attendance_information}
+                                        </span>
+                                    </div>
+                                </div>
+
+                                <p className="meeting-note">
+                                    Please contact Queen of Hope for any
+                                    additional meeting arrangements.
+                                </p>
+                            </div>
+                        ))
+                    )}
                 </div>
 
             </section>
 
+
             {/* WHAT TO EXPECT */}
+
             <section className="meeting-expect">
                 <div className="section-container">
 
@@ -224,7 +531,9 @@ function Meetings() {
 
                         <div className="meeting-expect-item">
                             <Heart size={25} />
+
                             <h3>A Welcoming Community</h3>
+
                             <p>
                                 Connect with people in an environment
                                 built around dignity, respect and care.
@@ -233,7 +542,9 @@ function Meetings() {
 
                         <div className="meeting-expect-item">
                             <BookOpen size={25} />
+
                             <h3>Learning and Encouragement</h3>
+
                             <p>
                                 Take part in meaningful discussions,
                                 reflections and personal development.
@@ -242,7 +553,9 @@ function Meetings() {
 
                         <div className="meeting-expect-item">
                             <Users size={25} />
+
                             <h3>Meaningful Connections</h3>
+
                             <p>
                                 Build relationships and discover
                                 opportunities to support one another.
@@ -253,7 +566,9 @@ function Meetings() {
                 </div>
             </section>
 
+
             {/* CALL TO ACTION */}
+
             <section className="meetings-cta">
                 <div className="section-container">
                     <span className="eyebrow">

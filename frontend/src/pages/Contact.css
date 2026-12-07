@@ -355,3 +355,42 @@
         padding: 65px 0;
     }
 }
+
+
+/* GOOGLE MAP SECTION */
+.contact-map-section {
+    padding: 70px 0;
+    background: #fcfafd;
+}
+
+.contact-map-heading {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 35px;
+}
+
+.contact-map-heading h2 {
+    color: #301b3d;
+    font-size: 32px;
+    margin: 12px 0;
+}
+
+.contact-map-heading p {
+    color: #756b7a;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+.contact-map-container {
+    width: 100%;
+    overflow: hidden;
+    border-radius: 16px;
+    box-shadow: 0 8px 25px rgba(48, 27, 61, 0.12);
+    border: 1px solid #e7deeb;
+}
+
+.contact-map-container iframe {
+    display: block;
+    width: 100%;
+    height: 400px;
+}

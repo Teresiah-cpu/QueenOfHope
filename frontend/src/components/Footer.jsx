@@ -1,6 +1,14 @@
 
 import { Link } from 'react-router-dom';
 
+import {
+    FaFacebookF,
+    FaTiktok,
+    FaWhatsapp,
+    FaInstagram,
+    FaYoutube
+} from 'react-icons/fa6';
+
 function Footer() {
     return (
         <footer className="site-footer">
@@ -14,6 +22,56 @@ function Footer() {
                         Empowering women, restoring hope and transforming
                         lives through advocacy, sisterhood and faith.
                     </p>
+
+                    {/* Social Media */}
+                    <div className="footer-socials">
+
+                        <div className="social-item">
+                            <span className="social-icon">
+                                <FaFacebookF />
+                            </span>
+                            <span className="social-label">
+                                Follow us on Facebook
+                            </span>
+                        </div>
+
+                        <div className="social-item">
+                            <span className="social-icon">
+                                <FaTiktok />
+                            </span>
+                            <span className="social-label">
+                                Follow us on TikTok
+                            </span>
+                        </div>
+
+                        <div className="social-item">
+                            <span className="social-icon">
+                                <FaWhatsapp />
+                            </span>
+                            <span className="social-label">
+                                Join our WhatsApp community
+                            </span>
+                        </div>
+
+                        <div className="social-item">
+                            <span className="social-icon">
+                                <FaInstagram />
+                            </span>
+                            <span className="social-label">
+                                Follow us on Instagram
+                            </span>
+                        </div>
+
+                        <div className="social-item">
+                            <span className="social-icon">
+                                <FaYoutube />
+                            </span>
+                            <span className="social-label">
+                                Subscribe on YouTube
+                            </span>
+                        </div>
+
+                    </div>
                 </div>
 
                 {/* Explore */}
@@ -41,8 +99,18 @@ function Footer() {
                 <div className="footer-contact">
                     <h3>Reach Us</h3>
 
-                    <p>Contact details to be confirmed</p>
-                    <p>Phone number to be confirmed</p>
+                    <p>
+                        Phone: <a href="tel:+254741626119">
+                            +254 741 626 119
+                        </a>
+                    </p>
+
+                    <p>
+                        Email: <a href="mailto:terrywambo2018@gmail.com">
+                            terrywambo2018@gmail.com
+                        </a>
+                    </p>
+
                     <p>Kenya</p>
                 </div>
 

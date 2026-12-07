@@ -5,6 +5,8 @@ import './GetHelp.css';
 
 function GetHelp() {
     const [submitted, setSubmitted] = useState(false);
+    const [submitting, setSubmitting] = useState(false);
+    const [error, setError] = useState('');
 
     const [formData, setFormData] = useState({
         fullName: '',
@@ -22,12 +24,84 @@ function GetHelp() {
             ...previousData,
             [name]: value
         }));
+
+        if (error) {
+            setError('');
+        }
     };
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault();
 
-        setSubmitted(true);
+        setSubmitting(true);
+        setError('');
+
+        const supportRequest = {
+            full_name: formData.fullName,
+            email: formData.email,
+            phone: formData.phone,
+            support_type: formData.supportType,
+            preferred_contact: formData.preferredContact,
+            message: formData.message
+        };
+
+        try {
+            const response = await fetch(
+                'http://127.0.0.1:8000/api/support-request/',
+                {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(supportRequest)
+                }
+            );
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                const errorMessage =
+                    typeof data === 'object'
+                        ? Object.entries(data)
+                            .map(([field, messages]) => {
+                                const readableMessages = Array.isArray(messages)
+                                    ? messages.join(', ')
+                                    : String(messages);
+
+                                return `${field}: ${readableMessages}`;
+                            })
+                            .join(' | ')
+                        : 'Please check your information and try again.';
+
+                throw new Error(
+                    errorMessage || 'Your request could not be submitted.'
+                );
+            }
+
+            setSubmitted(true);
+
+        } catch (err) {
+            setError(
+                err.message ||
+                'Unable to submit your request. Please check your connection and try again.'
+            );
+        } finally {
+            setSubmitting(false);
+        }
+    };
+
+    const handleReset = () => {
+        setSubmitted(false);
+        setError('');
+
+        setFormData({
+            fullName: '',
+            email: '',
+            phone: '',
+            supportType: '',
+            preferredContact: '',
+            message: ''
+        });
     };
 
     return (
@@ -53,6 +127,109 @@ function GetHelp() {
                     <a href="#support-options" className="button-gold">
                         Explore Support Options
                     </a>
+                </div>
+            </section>
+
+            {/* KENYAN EMERGENCY CONTACTS */}
+            <section className="help-emergency-section">
+                <div className="section-container">
+
+                    <div className="help-emergency-warning">
+                        <span className="help-emergency-icon">⚠️</span>
+
+                        <div>
+                            <h2>Are You in Immediate Danger?</h2>
+
+                            <p>
+                                Do not wait for Queen of Hope to respond.
+                                Queen of Hope is not an emergency-response
+                                service. If you or someone else is in
+                                immediate danger, move to a safer place
+                                if possible and contact emergency services
+                                or a trusted person.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div className="help-emergency-heading">
+                        <span className="eyebrow">
+                            KENYA EMERGENCY AND SUPPORT CONTACTS
+                        </span>
+
+                        <h2>Help Is Available</h2>
+
+                        <p>
+                            You can contact the following services
+                            directly for emergency assistance and
+                            specialist support.
+                        </p>
+                    </div>
+
+                    <div className="help-emergency-grid">
+
+                        <div className="help-emergency-card">
+                            <h3>Police Emergency</h3>
+
+                            <p>
+                                For immediate danger or urgent police
+                                assistance.
+                            </p>
+
+                            <a href="tel:999">999</a>
+                            <a href="tel:112">112</a>
+                            <a href="tel:911">911</a>
+                        </div>
+
+                        <div className="help-emergency-card">
+                            <h3>GBV Support Helpline</h3>
+
+                            <p>
+                                National helpline for gender-based
+                                violence support, counselling and
+                                referrals.
+                            </p>
+
+                            <a href="tel:1195">1195</a>
+
+                            <span className="help-emergency-detail">
+                                Available 24 hours
+                            </span>
+                        </div>
+
+                        <div className="help-emergency-card">
+                            <h3>Child Helpline</h3>
+
+                            <p>
+                                Free support for children in need
+                                of care and protection.
+                            </p>
+
+                            <a href="tel:116">116</a>
+
+                            <span className="help-emergency-detail">
+                                Free, available 24 hours
+                            </span>
+
+                            <a
+                                href="https://wa.me/254722116116"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="help-emergency-whatsapp"
+                            >
+                                WhatsApp: 0722 116 116
+                            </a>
+                        </div>
+
+                    </div>
+
+                    <p className="help-emergency-note">
+                        These are external support services. Queen of Hope
+                        does not operate or control these helplines.
+                        If a number does not connect, seek assistance
+                        through another official emergency or protection
+                        service.
+                    </p>
+
                 </div>
             </section>
 
@@ -280,32 +457,21 @@ function GetHelp() {
                                 <h2>Thank You for Reaching Out.</h2>
 
                                 <p>
-                                    Your form has been completed in this
-                                    demonstration. It has not been sent
-                                    to Queen of Hope yet.
+                                    Your support request has been
+                                    submitted successfully to Queen
+                                    of Hope.
                                 </p>
 
                                 <p>
-                                    When we connect the form to our
-                                    Django backend, support requests
-                                    can be securely submitted and
-                                    managed.
+                                    Please remember that this form is
+                                    not an emergency service and does
+                                    not guarantee an immediate response.
                                 </p>
 
                                 <button
                                     type="button"
                                     className="button-royal"
-                                    onClick={() => {
-                                        setSubmitted(false);
-                                        setFormData({
-                                            fullName: '',
-                                            email: '',
-                                            phone: '',
-                                            supportType: '',
-                                            preferredContact: '',
-                                            message: ''
-                                        });
-                                    }}
+                                    onClick={handleReset}
                                 >
                                     Submit Another Request
                                 </button>
@@ -316,6 +482,21 @@ function GetHelp() {
                             <form onSubmit={handleSubmit}>
 
                                 <h3>Tell Us How We Can Help</h3>
+
+                                {error && (
+                                    <div
+                                        className="help-form-error"
+                                        role="alert"
+                                    >
+                                        <strong>Submission failed.</strong>
+                                        <p>{error}</p>
+                                        <p>
+                                            Your information has not been
+                                            confirmed as saved. Please try
+                                            again.
+                                        </p>
+                                    </div>
+                                )}
 
                                 <div className="help-form-field">
                                     <label htmlFor="fullName">
@@ -463,14 +644,19 @@ function GetHelp() {
                                 <button
                                     type="submit"
                                     className="button-gold help-submit"
+                                    disabled={submitting}
                                 >
-                                    Submit Support Request
+                                    {submitting
+                                        ? 'Submitting...'
+                                        : 'Submit Support Request'}
                                 </button>
 
                                 <p className="help-form-disclaimer">
-                                    This demonstration form does not
-                                    transmit or store your information.
-                                    It is not an emergency response service.
+                                    This form sends your request to
+                                    Queen of Hope. It is not an
+                                    emergency-response service and
+                                    submission does not guarantee an
+                                    immediate response.
                                 </p>
 
                             </form>
@@ -495,8 +681,15 @@ function GetHelp() {
                             Your immediate safety is more important
                             than completing this form. If you are in
                             immediate danger, move to a safer place
-                            if possible and contact local emergency
-                            services or someone you trust.
+                            if possible and contact emergency services
+                            or someone you trust.
+                        </p>
+
+                        <p>
+                            In Kenya, you can call Police Emergency
+                            on 999, 112 or 911. For gender-based
+                            violence support, call 1195. For child
+                            protection assistance, call 116.
                         </p>
 
                         <p>

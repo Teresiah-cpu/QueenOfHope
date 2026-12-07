@@ -21,13 +21,9 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 load_dotenv(BASE_DIR / ".env")
 
 
-# Quick-start development settings - unsuitable for production
-# See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
-
-# SECURITY WARNING: keep the secret key used in production secret!
+#secret key
 SECRET_KEY = 'django-insecure-697!^us)x*je-v8^e0v@^0n-66u+uhzc8#r$u%v@h*^-w$=1yb'
 
-# SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
 
@@ -147,6 +143,11 @@ MAILERS = {
         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
     },
 }
+
+# Uploaded media files (Gallery photographs and other uploads)
+MEDIA_URL = '/media/'
+MEDIA_ROOT = BASE_DIR / 'media'
+
 # React frontend address
 CORS_ALLOWED_ORIGINS = [
     "http://localhost:5173",

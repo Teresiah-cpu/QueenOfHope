@@ -1,5 +1,5 @@
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { X, Images, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
@@ -8,52 +8,42 @@ import './Gallery.css';
 function Gallery() {
     const [selectedImage, setSelectedImage] = useState(null);
 
-    // Sample gallery images.
-    // Replace these paths with the actual organization photographs.
-    const galleryImages = [
-        {
-            id: 1,
-            title: 'Women Empowerment',
-            category: 'Empowerment',
-            image: '/images/hero-women.jpg',
-            description: 'Celebrating the strength and potential of women.'
-        },
-        {
-            id: 2,
-            title: 'Community Gathering',
-            category: 'Meetings',
-            image: '/images/gallery-meeting.jpg',
-            description: 'Women coming together to connect and encourage one another.'
-        },
-        {
-            id: 3,
-            title: 'Community Outreach',
-            category: 'Outreach',
-            image: '/images/gallery-march.jpg',
-            description: 'Creating awareness and promoting positive community change.'
-        },
-        {
-            id: 4,
-            title: 'Faith and Fellowship',
-            category: 'Fellowship',
-            image: '/images/devotion.jpg',
-            description: 'Growing together through faith, encouragement and fellowship.'
-        },
-        {
-            id: 5,
-            title: 'Women Supporting Women',
-            category: 'Empowerment',
-            image: '/images/gallery-meeting.jpg',
-            description: 'Building a community where women support one another.'
-        },
-        {
-            id: 6,
-            title: 'Together for Change',
-            category: 'Outreach',
-            image: '/images/gallery-march.jpg',
-            description: 'Working together towards stronger and safer communities.'
-        }
-    ];
+    const [galleryImages, setGalleryImages] = useState([]);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState('');
+
+    const [activeCategory, setActiveCategory] = useState('All');
+
+    // Fetch gallery images from Django.
+    useEffect(() => {
+        const fetchGalleryImages = async () => {
+            try {
+                const response = await fetch(
+                    'http://127.0.0.1:8000/api/gallery/'
+                );
+
+                if (!response.ok) {
+                    throw new Error('Failed to load gallery images.');
+                }
+
+                const data = await response.json();
+
+                setGalleryImages(data);
+                setError('');
+
+            } catch (error) {
+                console.error('Gallery error:', error);
+                setError(
+                    'Unable to load gallery images. Please try again later.'
+                );
+
+            } finally {
+                setLoading(false);
+            }
+        };
+
+        fetchGalleryImages();
+    }, []);
 
     const categories = [
         'All',
@@ -62,8 +52,6 @@ function Gallery() {
         'Outreach',
         'Fellowship'
     ];
-
-    const [activeCategory, setActiveCategory] = useState('All');
 
     const filteredImages =
         activeCategory === 'All'
@@ -148,7 +136,23 @@ function Gallery() {
 
                     {/* IMAGE GRID */}
                     <div className="gallery-grid">
-                        {filteredImages.map((item) => (
+
+                        {loading && (
+                            <p>Loading gallery images...</p>
+                        )}
+
+                        {!loading && error && (
+                            <p>{error}</p>
+                        )}
+
+                        {!loading && !error && filteredImages.length === 0 && (
+                            <p>
+                                No gallery images available in this category yet.
+                                Please check back soon.
+                            </p>
+                        )}
+
+                        {!loading && !error && filteredImages.map((item) => (
                             <article
                                 className="gallery-card"
                                 key={item.id}
@@ -177,6 +181,7 @@ function Gallery() {
                                 </div>
                             </article>
                         ))}
+
                     </div>
 
                 </div>

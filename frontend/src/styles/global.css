@@ -280,6 +280,61 @@ h4 {
     line-height: 1.8;
 }
 
+/* SOCIAL MEDIA */
+
+.footer-socials {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 12px;
+    max-width: 480px;
+    margin-top: 25px;
+}
+
+.social-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    text-align: center;
+}
+
+.social-icon {
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid rgba(214, 173, 84, 0.65);
+    border-radius: 50%;
+
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--gold);
+
+    font-size: 20px;
+    transition: background 0.25s ease,
+                color 0.25s ease,
+                transform 0.25s ease,
+                border-color 0.25s ease;
+}
+
+.social-item:hover .social-icon {
+    background: var(--gold);
+    color: var(--plum);
+    border-color: var(--gold);
+    transform: translateY(-4px);
+}
+
+.social-label {
+    max-width: 95px;
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 10px;
+    line-height: 1.5;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+}
+
 /* FOOTER LINKS */
 
 .footer-links {
@@ -321,6 +376,14 @@ h4 {
     color: rgba(255, 255, 255, 0.78);
     font-size: 14px;
     line-height: 1.8;
+}
+
+.footer-contact a {
+    transition: color 0.2s ease;
+}
+
+.footer-contact a:hover {
+    color: var(--gold);
 }
 
 /* COPYRIGHT */
@@ -417,6 +480,19 @@ h4 {
     .logo-name {
         font-size: 21px;
     }
+
+    .footer-container {
+        gap: 25px;
+    }
+
+    .footer-socials {
+        gap: 8px;
+    }
+
+    .social-icon {
+        width: 40px;
+        height: 40px;
+    }
 }
 
 @media (max-width: 900px) {
@@ -479,6 +555,10 @@ h4 {
     .footer-about {
         grid-column: 1 / -1;
     }
+
+    .footer-socials {
+        max-width: 520px;
+    }
 }
 
 @media (max-width: 600px) {
@@ -525,6 +605,23 @@ h4 {
 
     .site-footer {
         padding: 45px 6% 20px;
+    }
+
+    .footer-socials {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px 12px;
+        max-width: 360px;
+    }
+
+    .social-icon {
+        width: 46px;
+        height: 46px;
+        font-size: 21px;
+    }
+
+    .social-label {
+        max-width: 100px;
+        font-size: 11px;
     }
 }
 

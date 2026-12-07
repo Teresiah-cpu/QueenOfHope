@@ -5,6 +5,8 @@ import './Volunteer.css';
 
 function Volunteer() {
     const [submitted, setSubmitted] = useState(false);
+    const [submitting, setSubmitting] = useState(false);
+    const [error, setError] = useState('');
 
     const [formData, setFormData] = useState({
         fullName: '',
@@ -26,9 +28,73 @@ function Volunteer() {
         }));
     };
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault();
-        setSubmitted(true);
+
+        setSubmitting(true);
+        setError('');
+
+        const applicationData = {
+            full_name: formData.fullName,
+            email: formData.email,
+            phone: formData.phone,
+            location: formData.location,
+            area: formData.area,
+            availability: formData.availability,
+            experience: formData.experience,
+            message: formData.message
+        };
+
+        try {
+            const response = await fetch(
+                'http://127.0.0.1:8000/api/volunteer/',
+                {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(applicationData)
+                }
+            );
+
+            const responseData = await response.json();
+
+            if (!response.ok) {
+                throw new Error(
+                    responseData.message ||
+                    JSON.stringify(responseData)
+                );
+            }
+
+            setSubmitted(true);
+
+        } catch (err) {
+            console.error('Volunteer application error:', err);
+
+            setError(
+                err.message ||
+                'Something went wrong. Please try again.'
+            );
+
+        } finally {
+            setSubmitting(false);
+        }
+    };
+
+    const resetForm = () => {
+        setSubmitted(false);
+        setError('');
+
+        setFormData({
+            fullName: '',
+            email: '',
+            phone: '',
+            location: '',
+            area: '',
+            availability: '',
+            experience: '',
+            message: ''
+        });
     };
 
     return (
@@ -331,28 +397,14 @@ function Volunteer() {
 
                                 <p>
                                     Your volunteer application has been
-                                    completed in this demonstration.
-                                    It has not yet been sent to
-                                    Queen of Hope.
+                                    successfully submitted to Queen of Hope.
+                                    Thank you for your willingness to serve.
                                 </p>
 
                                 <button
                                     type="button"
                                     className="button-royal"
-                                    onClick={() => {
-                                        setSubmitted(false);
-
-                                        setFormData({
-                                            fullName: '',
-                                            email: '',
-                                            phone: '',
-                                            location: '',
-                                            area: '',
-                                            availability: '',
-                                            experience: '',
-                                            message: ''
-                                        });
-                                    }}
+                                    onClick={resetForm}
                                 >
                                     Submit Another Application
                                 </button>
@@ -538,17 +590,28 @@ function Volunteer() {
                                     ></textarea>
                                 </div>
 
+                                {error && (
+                                    <p
+                                        role="alert"
+                                        style={{ color: 'red' }}
+                                    >
+                                        {error}
+                                    </p>
+                                )}
+
                                 <button
                                     type="submit"
                                     className="button-gold volunteer-submit"
+                                    disabled={submitting}
                                 >
-                                    Submit Volunteer Application
+                                    {submitting
+                                        ? 'Submitting...'
+                                        : 'Submit Volunteer Application'}
                                 </button>
 
                                 <p className="volunteer-disclaimer">
-                                    This is currently a demonstration form.
-                                    Your information is not being transmitted
-                                    or stored.
+                                    Your application will be submitted
+                                    to Queen of Hope and stored for review.
                                 </p>
 
                             </form>

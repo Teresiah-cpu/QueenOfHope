@@ -50,6 +50,123 @@
     color: rgba(255, 255, 255, 0.9);
 }
 
+/* KENYAN EMERGENCY CONTACTS */
+
+.help-emergency-section {
+    padding: 65px 0;
+    background: #fffaf2;
+}
+
+.help-emergency-warning {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    padding: 25px;
+    background: #fff0e9;
+    border-left: 5px solid #b94a48;
+    border-radius: 10px;
+    margin-bottom: 50px;
+}
+
+.help-emergency-icon {
+    font-size: 30px;
+}
+
+.help-emergency-warning h2 {
+    color: #8f302d;
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+}
+
+.help-emergency-warning p {
+    color: var(--foreground);
+    line-height: 1.8;
+}
+
+.help-emergency-heading {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 35px;
+}
+
+.help-emergency-heading h2 {
+    font-family: var(--font-display);
+    color: var(--primary);
+    font-size: clamp(2rem, 4vw, 2.7rem);
+    margin: 15px 0;
+}
+
+.help-emergency-heading p {
+    color: var(--muted);
+    line-height: 1.8;
+}
+
+.help-emergency-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.help-emergency-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 30px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    border-bottom: 4px solid var(--gold);
+    box-shadow: var(--shadow-soft);
+}
+
+.help-emergency-card h3 {
+    font-family: var(--font-display);
+    color: var(--primary);
+    font-size: 1.35rem;
+    margin-bottom: 12px;
+}
+
+.help-emergency-card p {
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 18px;
+}
+
+.help-emergency-card > a:not(.help-emergency-whatsapp) {
+    color: var(--primary);
+    font-size: 1.5rem;
+    font-weight: 700;
+    text-decoration: none;
+    margin-bottom: 8px;
+}
+
+.help-emergency-card a:hover {
+    text-decoration: underline;
+}
+
+.help-emergency-detail {
+    color: var(--muted);
+    font-size: 0.85rem;
+    margin-top: 5px;
+}
+
+.help-emergency-card .help-emergency-whatsapp {
+    color: var(--primary);
+    font-weight: 600;
+    text-decoration: underline;
+    margin-top: 15px;
+    line-height: 1.6;
+}
+
+.help-emergency-note {
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.88rem;
+    line-height: 1.7;
+    margin-top: 30px;
+}
+
 /* INTRODUCTION */
 
 .help-intro {
@@ -338,12 +455,31 @@
     padding: 16px;
 }
 
+.help-submit:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
 .help-form-disclaimer {
     text-align: center;
     color: var(--muted);
     font-size: 0.8rem;
     line-height: 1.6;
     margin-top: 16px;
+}
+
+.help-form-error {
+    padding: 16px;
+    margin-bottom: 22px;
+    background: #fff0e9;
+    border-left: 4px solid #b94a48;
+    border-radius: 8px;
+    color: #8f302d;
+    line-height: 1.7;
+}
+
+.help-form-error p {
+    margin-top: 7px;
 }
 
 /* SUCCESS MESSAGE */
@@ -435,7 +571,8 @@
         gap: 35px;
     }
 
-    .help-support-grid {
+    .help-support-grid,
+    .help-emergency-grid {
         grid-template-columns: repeat(2, 1fr);
     }
 
@@ -463,8 +600,21 @@
     }
 
     .help-support-grid,
-    .help-process-grid {
+    .help-process-grid,
+    .help-emergency-grid {
         grid-template-columns: 1fr;
+    }
+
+    .help-emergency-section {
+        padding: 50px 5%;
+    }
+
+    .help-emergency-warning {
+        padding: 20px 15px;
+    }
+
+    .help-emergency-card {
+        padding: 25px;
     }
 
     .help-request-section {

@@ -11,7 +11,7 @@ import {
     ArrowRight,
 } from 'lucide-react';
 
-import hero from '../assets/hero-women.jpg';
+import hero from '../assets/womenmeeting.jpg';
 import meeting from '../assets/gallery-meeting.jpg';
 
 import './Home.css';
@@ -198,9 +198,9 @@ function Home() {
                         <h2>Weekly & monthly meetings</h2>
 
                         <p className="meetings-description">
-                            Join our online prayer and sharing circles every
-                            week, and our monthly community gathering for
-                            training and fellowship.
+                            Join our online prayer, sharing and empowerment
+                            sessions every week, as well as our monthly
+                            community gathering for training and fellowship.
                         </p>
 
                         <div className="meeting-schedule">
@@ -229,8 +229,32 @@ function Home() {
 
                         </div>
 
+                        <div className="meeting-platforms">
+
+                            <h3>Where we meet</h3>
+
+                            <p>
+                                <strong>Google Meet:</strong> Join our online
+                                meetings using the weekly meeting link shared
+                                through our WhatsApp group or social media pages.
+                            </p>
+
+                            <p>
+                                <strong>TikTok LIVE and Facebook LIVE:</strong>
+                                Join our live sessions through our official
+                                social media pages.
+                            </p>
+
+                            <p>
+                                <strong>WhatsApp group:</strong> Join our
+                                community group to receive weekly Google Meet
+                                links, meeting updates and announcements.
+                            </p>
+
+                        </div>
+
                         <Link to="/meetings" className="button-royal">
-                            See meeting links
+                            View meeting information
                         </Link>
 
                     </div>
@@ -250,6 +274,14 @@ function Home() {
                 >
 
                     <BookOpen size={27} />
+
+                    <h3>A Word of Hope</h3>
+
+                    <p>
+                        Take a moment to pause, reflect on God's Word and
+                        find encouragement for your journey. Let His promises
+                        remind you that you are never alone.
+                    </p>
 
                     <p className="devotional-verse">
                         “She is clothed with strength and dignity; she can

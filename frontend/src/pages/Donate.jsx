@@ -313,6 +313,10 @@ function Donate() {
 
             const paymentData = await paymentResponse.json();
 
+            // TEMPORARY DEBUGGING LOGS
+            console.log('STK PUSH HTTP STATUS:', paymentResponse.status);
+            console.log('STK PUSH RESPONSE:', paymentData);
+
             if (!paymentResponse.ok || !paymentData.success) {
                 throw new Error(
                     paymentData.message ||

@@ -1,44 +1,80 @@
 
-import { CalendarDays, MapPin, Clock, ArrowRight } from 'lucide-react';
+import { useEffect, useState } from 'react';
+
+import {
+    CalendarDays,
+    MapPin,
+    Clock,
+    ArrowRight
+} from 'lucide-react';
+
 import { Link } from 'react-router-dom';
 
 import './Events.css';
 
 function Events() {
-    // Temporary sample events.
-    // Later, these will come from the Django API.
-    const upcomingEvents = [
-        {
-            id: 1,
-            title: 'Women Empowerment Forum',
-            date: 'To Be Announced',
-            time: 'To Be Announced',
-            location: 'Location to be confirmed',
-            description:
-                'An opportunity for women to connect, share experiences, learn and explore opportunities for personal growth.',
-            category: 'Empowerment'
-        },
-        {
-            id: 2,
-            title: 'Community Awareness Outreach',
-            date: 'To Be Announced',
-            time: 'To Be Announced',
-            location: 'Location to be confirmed',
-            description:
-                'A community engagement initiative promoting awareness, dignity, safety and collective responsibility.',
-            category: 'Community'
-        },
-        {
-            id: 3,
-            title: 'Mentorship and Fellowship Gathering',
-            date: 'To Be Announced',
-            time: 'To Be Announced',
-            location: 'Location to be confirmed',
-            description:
-                'A gathering focused on encouragement, mentorship, connection and sharing meaningful experiences.',
-            category: 'Mentorship'
+    const [upcomingEvents, setUpcomingEvents] = useState([]);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState('');
+
+    useEffect(() => {
+        const fetchEvents = async () => {
+            try {
+                const response = await fetch(
+                    'http://127.0.0.1:8000/api/events/'
+                );
+
+                if (!response.ok) {
+                    throw new Error('Unable to load events.');
+                }
+
+                const data = await response.json();
+
+                setUpcomingEvents(data);
+
+            } catch (error) {
+                console.error('Error fetching events:', error);
+                setError('Events are currently unavailable. Please try again later.');
+
+            } finally {
+                setLoading(false);
+            }
+        };
+
+        fetchEvents();
+    }, []);
+
+    const formatEventDate = (date) => {
+        if (!date) {
+            return 'To Be Announced';
         }
-    ];
+
+        return new Date(`${date}T00:00:00`).toLocaleDateString(
+            'en-KE',
+            {
+                day: 'numeric',
+                month: 'long',
+                year: 'numeric'
+            }
+        );
+    };
+
+    const formatEventTime = (time) => {
+        if (!time) {
+            return 'To Be Announced';
+        }
+
+        const [hours, minutes] = time.split(':');
+
+        const eventTime = new Date();
+        eventTime.setHours(Number(hours), Number(minutes), 0, 0);
+
+        return eventTime.toLocaleTimeString('en-KE', {
+            hour: 'numeric',
+            minute: '2-digit',
+            hour12: true
+        });
+    };
 
     return (
         <main className="events-page">
@@ -87,54 +123,79 @@ function Events() {
                         </p>
                     </div>
 
-                    <div className="events-grid">
+                    {loading && (
+                        <p>Loading upcoming events...</p>
+                    )}
 
-                        {upcomingEvents.map((event) => (
-                            <article className="event-card" key={event.id}>
+                    {!loading && error && (
+                        <p>{error}</p>
+                    )}
 
-                                <div className="event-card-category">
-                                    {event.category}
-                                </div>
+                    {!loading && !error && upcomingEvents.length === 0 && (
+                        <p>
+                            There are currently no upcoming events.
+                            Please check back soon.
+                        </p>
+                    )}
 
-                                <div className="event-card-content">
+                    {!loading && !error && upcomingEvents.length > 0 && (
+                        <div className="events-grid">
 
-                                    <h3>{event.title}</h3>
+                            {upcomingEvents.map((event) => (
+                                <article className="event-card" key={event.id}>
 
-                                    <p className="event-description">
-                                        {event.description}
-                                    </p>
-
-                                    <div className="event-details">
-                                        <div>
-                                            <CalendarDays size={17} />
-                                            <span>{event.date}</span>
-                                        </div>
-
-                                        <div>
-                                            <Clock size={17} />
-                                            <span>{event.time}</span>
-                                        </div>
-
-                                        <div>
-                                            <MapPin size={17} />
-                                            <span>{event.location}</span>
-                                        </div>
+                                    <div className="event-card-category">
+                                        {event.category}
                                     </div>
 
-                                    <Link
-                                        to="/contact"
-                                        className="event-link"
-                                    >
-                                        Enquire About This Event
-                                        <ArrowRight size={16} />
-                                    </Link>
+                                    <div className="event-card-content">
 
-                                </div>
+                                        <h3>{event.title}</h3>
 
-                            </article>
-                        ))}
+                                        <p className="event-description">
+                                            {event.description}
+                                        </p>
 
-                    </div>
+                                        <div className="event-details">
+
+                                            <div>
+                                                <CalendarDays size={17} />
+                                                <span>
+                                                    {formatEventDate(event.event_date)}
+                                                </span>
+                                            </div>
+
+                                            <div>
+                                                <Clock size={17} />
+                                                <span>
+                                                    {formatEventTime(event.event_time)}
+                                                </span>
+                                            </div>
+
+                                            <div>
+                                                <MapPin size={17} />
+                                                <span>
+                                                    {event.location || 'Location to be confirmed'}
+                                                </span>
+                                            </div>
+
+                                        </div>
+
+                                        <Link
+                                            to="/contact"
+                                            className="event-link"
+                                        >
+                                            Enquire About This Event
+                                            <ArrowRight size={16} />
+                                        </Link>
+
+                                    </div>
+
+                                </article>
+                            ))}
+
+                        </div>
+                    )}
 
                 </div>
             </section>

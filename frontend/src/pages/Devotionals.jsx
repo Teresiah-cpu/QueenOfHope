@@ -1,35 +1,41 @@
+
+import { useEffect, useState } from 'react';
+
 import { BookOpen, Heart, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 import './Devotionals.css';
 
 function Devotionals() {
-    const devotionals = [
-        {
-            id: 1,
-            title: 'You Are Far Above Rubies',
-            scripture: 'Proverbs 31:10',
-            message:
-                'Your worth is not determined by your circumstances, past mistakes or the opinions of others. You are valuable, worthy of dignity and deserving of love.',
-            category: 'Identity and Worth'
-        },
-        {
-            id: 2,
-            title: 'It Is Not the End',
-            scripture: 'Isaiah 43:19',
-            message:
-                'Even when life feels difficult, remember that your current season does not define your entire story. God can bring new beginnings and hope.',
-            category: 'Hope and Restoration'
-        },
-        {
-            id: 3,
-            title: 'Strength for Today',
-            scripture: 'Philippians 4:13',
-            message:
-                'You do not have to face every challenge alone. Take each day one step at a time, trusting God for strength, wisdom and courage.',
-            category: 'Faith and Strength'
-        }
-    ];
+    const [devotionals, setDevotionals] = useState([]);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState('');
+
+    useEffect(() => {
+        const fetchDevotionals = async () => {
+            try {
+                const response = await fetch(
+                    'http://127.0.0.1:8000/api/devotionals/'
+                );
+
+                if (!response.ok) {
+                    throw new Error('Unable to load devotionals.');
+                }
+
+                const data = await response.json();
+
+                setDevotionals(data);
+            } catch (err) {
+                setError(
+                    'We could not load the devotionals. Please try again later.'
+                );
+            } finally {
+                setLoading(false);
+            }
+        };
+
+        fetchDevotionals();
+    }, []);
 
     return (
         <main className="devotionals-page">
@@ -76,7 +82,27 @@ function Devotionals() {
                     </div>
 
                     <div className="devotionals-grid">
-                        {devotionals.map((devotional) => (
+
+                        {loading && (
+                            <p>
+                                Loading devotionals...
+                            </p>
+                        )}
+
+                        {!loading && error && (
+                            <p>
+                                {error}
+                            </p>
+                        )}
+
+                        {!loading && !error && devotionals.length === 0 && (
+                            <p>
+                                No devotionals are available at the moment.
+                                Please check back soon.
+                            </p>
+                        )}
+
+                        {!loading && !error && devotionals.map((devotional) => (
                             <article
                                 className="devotional-card"
                                 key={devotional.id}
@@ -105,6 +131,7 @@ function Devotionals() {
                                 </div>
                             </article>
                         ))}
+
                     </div>
 
                 </div>

@@ -21,6 +21,8 @@ function Contact() {
     });
 
     const [submitted, setSubmitted] = useState(false);
+    const [submitting, setSubmitting] = useState(false);
+    const [error, setError] = useState('');
 
     function handleChange(event) {
         const { name, value } = event.target;
@@ -31,12 +33,68 @@ function Contact() {
         }));
     }
 
-    function handleSubmit(event) {
+    async function handleSubmit(event) {
         event.preventDefault();
 
-        // This currently validates the form in the browser.
-        // We will connect it to Django later.
-        setSubmitted(true);
+        setSubmitting(true);
+        setError('');
+
+        try {
+            const response = await fetch(
+                'http://127.0.0.1:8000/api/contact/',
+                {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(formData)
+                }
+            );
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                const errorMessage = Object.entries(data)
+                    .map(([field, messages]) => {
+                        const details = Array.isArray(messages)
+                            ? messages.join(', ')
+                            : String(messages);
+
+                        return `${field}: ${details}`;
+                    })
+                    .join(' | ');
+
+                throw new Error(
+                    errorMessage || 'Unable to submit your message.'
+                );
+            }
+
+            setSubmitted(true);
+
+        } catch (err) {
+            console.error('Contact form error:', err);
+
+            setError(
+                err.message ||
+                'Something went wrong. Please try again.'
+            );
+
+        } finally {
+            setSubmitting(false);
+        }
+    }
+
+    function resetForm() {
+        setSubmitted(false);
+        setError('');
+
+        setFormData({
+            name: '',
+            email: '',
+            phone: '',
+            subject: 'General Enquiry',
+            message: ''
+        });
     }
 
     return (
@@ -100,7 +158,11 @@ function Contact() {
 
                                 <div>
                                     <h3>Email Address</h3>
-                                    <p>Contact email to be confirmed</p>
+                                    <p>
+                                        <a href="mailto:terrywambo2018@gmail.com">
+                                            terrywambo2018@gmail.com
+                                        </a>
+                                    </p>
                                 </div>
                             </div>
 
@@ -111,7 +173,11 @@ function Contact() {
 
                                 <div>
                                     <h3>Phone Number</h3>
-                                    <p>Phone number to be confirmed</p>
+                                    <p>
+                                        <a href="tel:+254741626119">
+                                            0741626119
+                                        </a>
+                                    </p>
                                 </div>
                             </div>
 
@@ -122,7 +188,7 @@ function Contact() {
 
                                 <div>
                                     <h3>Location</h3>
-                                    <p>Location details to be confirmed</p>
+                                    <p>Nairobi, Kenya</p>
                                 </div>
                             </div>
 
@@ -168,24 +234,16 @@ function Contact() {
                                 <h3>Thank You for Reaching Out!</h3>
 
                                 <p>
-                                    Your form has been completed.
-                                    Message submission will be enabled
-                                    when we connect this form to Django.
+                                    Your message has been successfully
+                                    submitted. Thank you for contacting
+                                    Queen of Hope. We appreciate hearing
+                                    from you.
                                 </p>
 
                                 <button
                                     type="button"
                                     className="button-royal"
-                                    onClick={() => {
-                                        setSubmitted(false);
-                                        setFormData({
-                                            name: '',
-                                            email: '',
-                                            phone: '',
-                                            subject: 'General Enquiry',
-                                            message: ''
-                                        });
-                                    }}
+                                    onClick={resetForm}
                                 >
                                     Send Another Message
                                 </button>
@@ -285,15 +343,61 @@ function Contact() {
                                     />
                                 </div>
 
+                                {error && (
+                                    <p
+                                        role="alert"
+                                        style={{ color: 'red' }}
+                                    >
+                                        {error}
+                                    </p>
+                                )}
+
                                 <button
                                     type="submit"
                                     className="contact-submit"
+                                    disabled={submitting}
                                 >
-                                    Send Message
+                                    {submitting
+                                        ? 'Sending...'
+                                        : 'Send Message'
+                                    }
                                     <Send size={17} />
                                 </button>
                             </form>
                         )}
+                    </div>
+
+                </div>
+            </section>
+
+            {/* GOOGLE MAP */}
+            <section className="contact-map-section">
+                <div className="section-container">
+
+                    <div className="contact-map-heading">
+                        <span className="eyebrow">
+                            OUR LOCATION
+                        </span>
+
+                        <h2>Find Us in Nairobi</h2>
+
+                        <p>
+                            Queen of Hope is based in Nairobi, Kenya.
+                            Contact us for further location details.
+                        </p>
+                    </div>
+
+                    <div className="contact-map-container">
+                        <iframe
+                            title="Map showing Nairobi, Kenya"
+                            src="https://maps.google.com/maps?q=Nairobi%2C%20Kenya&t=&z=12&ie=UTF8&iwloc=&output=embed"
+                            width="100%"
+                            height="400"
+                            style={{ border: 0 }}
+                            loading="lazy"
+                            referrerPolicy="no-referrer-when-downgrade"
+                            allowFullScreen
+                        />
                     </div>
 
                 </div>

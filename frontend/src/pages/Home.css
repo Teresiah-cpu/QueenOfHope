@@ -498,3 +498,41 @@
     }
 
 }
+
+
+/* DEVOTIONAL CARD DISPLAY FIX */
+
+.hope-cards-section .devotional-card {
+    background: var(--primary);
+    color: var(--white);
+}
+
+.hope-cards-section .devotional-card h3 {
+    margin-top: 22px;
+    color: var(--white);
+    font-size: 30px;
+}
+
+.hope-cards-section .devotional-card > p:not(.devotional-verse):not(.devotional-reference) {
+    margin-top: 15px;
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.hope-cards-section .devotional-card .devotional-verse {
+    margin-top: 25px;
+    color: var(--white);
+    font-family: var(--font-display);
+    font-size: clamp(27px, 3.2vw, 40px);
+    font-style: italic;
+    line-height: 1.5;
+}
+
+.hope-cards-section .devotional-card .devotional-reference {
+    margin-top: 22px;
+    color: var(--gold);
+    font-size: 14px;
+    font-weight: 600;
+}
+

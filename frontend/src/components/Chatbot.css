@@ -1,0 +1,246 @@
+
+/* Main chatbot container */
+.queen-chatbot {
+    position: fixed;
+    bottom: 100px;
+    right: 25px;
+    z-index: 9998;
+    font-family: inherit;
+}
+
+/* Floating chatbot button */
+.chatbot-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    padding: 14px 20px;
+    border: none;
+    border-radius: 50px;
+
+    background: #673b82;
+    color: #ffffff;
+
+    font-size: 15px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+
+    transition: all 0.3s ease;
+}
+
+.chatbot-toggle:hover {
+    background: #301b3d;
+    transform: translateY(-4px);
+    box-shadow: 0 7px 20px rgba(0, 0, 0, 0.25);
+}
+
+/* Chat window */
+.chatbot-window {
+    position: absolute;
+    bottom: 75px;
+    right: 0;
+
+    width: 360px;
+    max-width: calc(100vw - 30px);
+    height: 480px;
+    max-height: calc(100vh - 180px);
+
+    display: flex;
+    flex-direction: column;
+
+    background: #ffffff;
+    border: 1px solid #e7deeb;
+    border-radius: 16px;
+
+    overflow: hidden;
+
+    box-shadow: 0 8px 30px rgba(48, 27, 61, 0.2);
+}
+
+/* Chat header */
+.chatbot-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 18px 20px;
+
+    background: #301b3d;
+    color: #ffffff;
+}
+
+.chatbot-header h3 {
+    margin: 0;
+    color: #f5e8c9;
+    font-size: 18px;
+}
+
+.chatbot-header p {
+    margin: 4px 0 0;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 12px;
+}
+
+/* Close button */
+.chatbot-close {
+    border: none;
+    background: transparent;
+    color: #ffffff;
+
+    font-size: 28px;
+    cursor: pointer;
+
+    transition: color 0.3s ease;
+}
+
+.chatbot-close:hover {
+    color: #d6ad54;
+}
+
+/* Chat messages area */
+.chatbot-messages {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    padding: 18px;
+
+    overflow-y: auto;
+    background: #fcfafd;
+}
+
+/* Individual messages */
+.chat-message {
+    max-width: 85%;
+    padding: 11px 14px;
+
+    border-radius: 14px;
+
+    font-size: 13px;
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+/* Bot messages */
+.chat-message.bot {
+    align-self: flex-start;
+
+    background: #f2edf5;
+    color: #35213e;
+
+    border-bottom-left-radius: 4px;
+}
+
+/* Visitor messages */
+.chat-message.user {
+    align-self: flex-end;
+
+    background: #673b82;
+    color: #ffffff;
+
+    border-bottom-right-radius: 4px;
+}
+
+/* Message input area */
+.chatbot-input-area {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 12px;
+
+    border-top: 1px solid #e7deeb;
+    background: #ffffff;
+}
+
+.chatbot-input-area input {
+    flex: 1;
+    min-width: 0;
+
+    padding: 12px;
+
+    border: 1px solid #e7deeb;
+    border-radius: 25px;
+    outline: none;
+
+    font-size: 13px;
+}
+
+.chatbot-input-area input:focus {
+    border-color: #673b82;
+}
+
+.chatbot-input-area button {
+    padding: 11px 16px;
+
+    border: none;
+    border-radius: 25px;
+
+    background: #673b82;
+    color: #ffffff;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+.chatbot-input-area button:hover {
+    background: #301b3d;
+}
+
+.chatbot-input-area button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Privacy and accuracy disclaimer */
+.chatbot-disclaimer {
+    margin: 0;
+    padding: 8px 12px;
+
+    background: #ffffff;
+    color: #756b7a;
+
+    text-align: center;
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+/* Mobile layout */
+@media (max-width: 600px) {
+    .queen-chatbot {
+        bottom: 88px;
+        right: 15px;
+    }
+
+    .chatbot-toggle {
+        width: 54px;
+        height: 54px;
+        padding: 0;
+
+        border-radius: 50%;
+        font-size: 22px;
+    }
+
+    .chatbot-toggle span {
+        display: none;
+    }
+
+    .chatbot-window {
+        position: fixed;
+        right: 15px;
+        bottom: 155px;
+
+        width: calc(100vw - 30px);
+        height: 450px;
+        max-height: calc(100vh - 180px);
+    }
+}

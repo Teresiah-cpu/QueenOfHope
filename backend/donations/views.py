@@ -23,18 +23,23 @@ from .services.mpesa import (
 logger = logging.getLogger(__name__)
 
 
-
 # 1. CREATE DONATION
-
 
 @api_view(['POST'])
 def create_donation(request):
+
+    logger.info("CREATE DONATION ENDPOINT HIT")
 
     serializer = DonationSerializer(data=request.data)
 
     if serializer.is_valid():
 
         donation = serializer.save()
+
+        logger.info(
+            "Donation created successfully. Donation ID: %s",
+            donation.id
+        )
 
         return Response(
             {
@@ -47,6 +52,11 @@ def create_donation(request):
             status=status.HTTP_201_CREATED
         )
 
+    logger.warning(
+        "Donation validation failed: %s",
+        serializer.errors
+    )
+
     return Response(
         {
             "success": False,
@@ -56,19 +66,26 @@ def create_donation(request):
     )
 
 
-
 # 2. INITIATE M-PESA STK PUSH
 
 @api_view(['POST'])
 def start_donation_payment(request, donation_id):
-    """
-    Initiate M-Pesa STK Push for an existing donation.
-    """
+
+    logger.info(
+        "STK PUSH ENDPOINT HIT - Donation ID: %s",
+        donation_id
+    )
 
     donation = get_object_or_404(Donation, id=donation_id)
 
     # Prevent duplicate payment prompts.
     if donation.checkout_request_id:
+
+        logger.warning(
+            "Duplicate STK request blocked for donation %s",
+            donation.id
+        )
+
         return Response({
             "success": False,
             "message": (
@@ -79,26 +96,57 @@ def start_donation_payment(request, donation_id):
         }, status=status.HTTP_409_CONFLICT)
 
     if donation.payment_status != "pending":
+
+        logger.warning(
+            "Payment unavailable for donation %s",
+            donation.id
+        )
+
         return Response({
             "success": False,
             "message": "This donation is not available for payment.",
         }, status=status.HTTP_400_BAD_REQUEST)
 
     try:
+
+        logger.info(
+            "STARTING STK PUSH - Donation ID: %s",
+            donation.id
+        )
+
         mpesa_response = initiate_stk_push(
             amount=donation.amount,
             phone_number=donation.donor_phone,
             donation_id=donation.id,
         )
 
+        # Log safe response fields only.
+        logger.info(
+            "DARAJA RESPONSE - Donation ID: %s | "
+            "ResponseCode: %s | ResponseDescription: %s | "
+            "CustomerMessage: %s | Checkout ID received: %s",
+            donation.id,
+            mpesa_response.get("ResponseCode"),
+            mpesa_response.get("ResponseDescription"),
+            mpesa_response.get("CustomerMessage"),
+            bool(mpesa_response.get("CheckoutRequestID")),
+        )
+
         if str(mpesa_response.get("ResponseCode")) != "0":
 
             donation.payment_status = "failed"
+
             donation.result_description = mpesa_response.get(
                 "ResponseDescription",
                 "Safaricom rejected the payment request."
             )
+
             donation.save()
+
+            logger.error(
+                "Safaricom rejected STK Push for donation %s",
+                donation.id
+            )
 
             return Response({
                 "success": False,
@@ -110,6 +158,12 @@ def start_donation_payment(request, donation_id):
         merchant_id = mpesa_response.get("MerchantRequestID")
 
         if not checkout_id:
+
+            logger.error(
+                "No CheckoutRequestID returned for donation %s",
+                donation.id
+            )
+
             return Response({
                 "success": False,
                 "message": (
@@ -127,6 +181,11 @@ def start_donation_payment(request, donation_id):
         )
 
         donation.save()
+
+        logger.info(
+            "STK PUSH ACCEPTED - Donation ID: %s",
+            donation.id
+        )
 
         return Response({
             "success": True,
@@ -149,6 +208,17 @@ def start_donation_payment(request, donation_id):
             "message": str(error),
         }, status=status.HTTP_400_BAD_REQUEST)
 
+    except Exception:
+
+        logger.exception(
+            "Unexpected STK Push error for donation %s",
+            donation.id
+        )
+
+        return Response({
+            "success": False,
+            "message": "An unexpected error occurred while initiating payment.",
+        }, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
 
 
 # 3. M-PESA CALLBACK AND SAFARICOM VERIFICATION
@@ -156,6 +226,7 @@ def start_donation_payment(request, donation_id):
 @api_view(['POST'])
 @permission_classes([AllowAny])
 def mpesa_callback(request):
+
     """
     Receive the M-Pesa callback and independently query
     Safaricom before updating the donation status.
@@ -165,7 +236,6 @@ def mpesa_callback(request):
 
     try:
 
-        # STEP 1: Read callback information.
         callback = request.data.get(
             "Body", {}
         ).get("stkCallback", {})
@@ -176,12 +246,12 @@ def mpesa_callback(request):
         callback_description = callback.get("ResultDesc", "")
 
         if not checkout_id or callback_result_code is None:
+
             return Response({
                 "ResultCode": 1,
                 "ResultDesc": "Invalid callback data."
             }, status=status.HTTP_400_BAD_REQUEST)
 
-        # STEP 2: Find the original donation.
         donation = Donation.objects.filter(
             checkout_request_id=checkout_id
         ).first()
@@ -189,8 +259,7 @@ def mpesa_callback(request):
         if donation is None:
 
             logger.warning(
-                "No donation found for checkout ID %s",
-                checkout_id
+                "No donation found for incoming M-Pesa callback."
             )
 
             return Response({
@@ -198,7 +267,6 @@ def mpesa_callback(request):
                 "ResultDesc": "Callback received."
             })
 
-        # STEP 3: Check the merchant reference.
         if (
             donation.merchant_request_id
             and donation.merchant_request_id != merchant_id
@@ -214,7 +282,6 @@ def mpesa_callback(request):
                 "ResultDesc": "Merchant reference mismatch."
             }, status=status.HTTP_400_BAD_REQUEST)
 
-        # STEP 4: Check whether already processed.
         if donation.payment_status in ["successful", "failed"]:
 
             return Response({
@@ -222,7 +289,11 @@ def mpesa_callback(request):
                 "ResultDesc": "Transaction already processed."
             })
 
-        # STEP 5: Query Safaricom directly.
+        logger.info(
+            "Verifying M-Pesa callback for donation %s",
+            donation.id
+        )
+
         mpesa_verification = query_stk_push(checkout_id)
 
         verified_checkout_id = mpesa_verification.get(
@@ -240,8 +311,7 @@ def mpesa_callback(request):
         if verified_checkout_id != checkout_id:
 
             logger.error(
-                "Checkout reference mismatch during verification "
-                "for donation %s",
+                "Checkout reference mismatch for donation %s",
                 donation.id
             )
 
@@ -259,8 +329,7 @@ def mpesa_callback(request):
         ):
 
             logger.error(
-                "Safaricom merchant reference mismatch "
-                "for donation %s",
+                "Safaricom merchant reference mismatch for donation %s",
                 donation.id
             )
 
@@ -275,8 +344,7 @@ def mpesa_callback(request):
         if verified_result_code is None:
 
             logger.info(
-                "Transaction verification is still pending "
-                "for donation %s",
+                "Transaction verification still pending for donation %s",
                 donation.id
             )
 
@@ -288,8 +356,7 @@ def mpesa_callback(request):
         if str(callback_result_code) != str(verified_result_code):
 
             logger.error(
-                "Callback and Safaricom result mismatch "
-                "for donation %s",
+                "Callback and Safaricom result mismatch for donation %s",
                 donation.id
             )
 
@@ -301,14 +368,12 @@ def mpesa_callback(request):
                 )
             })
 
-        # STEP 6: Process the verified result safely.
         with transaction.atomic():
 
             donation = Donation.objects.select_for_update().get(
                 id=donation.id
             )
 
-            # Protect against duplicate callbacks.
             if donation.payment_status in ["successful", "failed"]:
 
                 return Response({
@@ -346,8 +411,8 @@ def mpesa_callback(request):
                         )
                     })
 
-                # Validate amount.
                 try:
+
                     callback_amount = Decimal(str(amount))
 
                 except (InvalidOperation, TypeError, ValueError):
@@ -375,7 +440,6 @@ def mpesa_callback(request):
                         )
                     })
 
-                # Validate phone number.
                 callback_phone = normalize_phone_number(phone)
 
                 donation_phone = normalize_phone_number(
@@ -397,7 +461,6 @@ def mpesa_callback(request):
                         )
                     })
 
-                # Prevent reuse of receipt numbers.
                 receipt_exists = Donation.objects.filter(
                     mpesa_receipt_number=receipt
                 ).exclude(id=donation.id).exists()
@@ -405,8 +468,7 @@ def mpesa_callback(request):
                 if receipt_exists:
 
                     logger.error(
-                        "Duplicate M-Pesa receipt detected: %s",
-                        receipt
+                        "Duplicate M-Pesa receipt detected."
                     )
 
                     return Response({
@@ -417,7 +479,6 @@ def mpesa_callback(request):
                         )
                     })
 
-                # All available checks have passed.
                 donation.payment_status = "successful"
                 donation.mpesa_receipt_number = receipt
 
@@ -480,14 +541,9 @@ def mpesa_callback(request):
 
 # 4. SECURE DONATION PAYMENT STATUS
 
-
 @api_view(['GET'])
 @permission_classes([AllowAny])
 def donation_payment_status(request):
-    """
-    Return payment status only when both the Checkout Request ID
-    and the private donation status token are provided.
-    """
 
     checkout_id = request.query_params.get(
         "checkout_request_id"
@@ -498,6 +554,7 @@ def donation_payment_status(request):
     )
 
     if not checkout_id or not supplied_token:
+
         return Response({
             "success": False,
             "message": (
@@ -510,16 +567,17 @@ def donation_payment_status(request):
     ).first()
 
     if donation is None:
+
         return Response({
             "success": False,
             "message": "Donation transaction not found."
         }, status=status.HTTP_404_NOT_FOUND)
 
-    # Compare the supplied token with the private donation token.
     if not secrets.compare_digest(
         str(donation.status_token),
         str(supplied_token)
     ):
+
         return Response({
             "success": False,
             "message": "Invalid payment verification credentials."

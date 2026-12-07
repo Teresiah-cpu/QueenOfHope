@@ -19,6 +19,7 @@ import GetHelp from './pages/GetHelp';
 import Volunteer from './pages/Volunteer';
 
 import FloatingWhatsApp from './components/FloatingWhatsApp';
+import Chatbot from './components/Chatbot';
 
 import './styles/global.css';
 
@@ -94,6 +95,8 @@ function App() {
             </Routes>
 
             <FloatingWhatsApp />
+            <Chatbot />
+
             <Footer />
         </BrowserRouter>
     );

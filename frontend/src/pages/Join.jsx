@@ -24,6 +24,8 @@ function Join() {
     });
 
     const [submitted, setSubmitted] = useState(false);
+    const [submitting, setSubmitting] = useState(false);
+    const [error, setError] = useState('');
 
     function handleChange(event) {
         const { name, value } = event.target;
@@ -34,9 +36,72 @@ function Join() {
         }));
     }
 
-    function handleSubmit(event) {
+    async function handleSubmit(event) {
         event.preventDefault();
-        setSubmitted(true);
+
+        setSubmitting(true);
+        setError('');
+
+        const membershipData = {
+            full_name: formData.fullName,
+            email: formData.email,
+            phone: formData.phone,
+            location: formData.location,
+            interest: formData.interest,
+            reason: formData.reason
+        };
+
+        try {
+            const response = await fetch(
+                'http://127.0.0.1:8000/api/membership/',
+                {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(membershipData)
+                }
+            );
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                const errorMessage = Object.values(data)
+                    .flat()
+                    .join(' ');
+
+                throw new Error(
+                    errorMessage || 'Unable to submit your application.'
+                );
+            }
+
+            setSubmitted(true);
+
+        } catch (error) {
+            console.error('Membership submission error:', error);
+
+            setError(
+                error.message ||
+                'Something went wrong. Please try again.'
+            );
+
+        } finally {
+            setSubmitting(false);
+        }
+    }
+
+    function resetForm() {
+        setSubmitted(false);
+        setError('');
+
+        setFormData({
+            fullName: '',
+            email: '',
+            phone: '',
+            location: '',
+            interest: 'Women Empowerment',
+            reason: ''
+        });
     }
 
     const membershipBenefits = [
@@ -209,27 +274,17 @@ function Join() {
                                 <h3>Thank You for Your Interest!</h3>
 
                                 <p>
-                                    Your form has been completed.
-                                    We will enable actual submission
-                                    and follow-up when we connect
-                                    this form to Django.
+                                    Your membership application has
+                                    been submitted successfully.
+                                    We appreciate your interest in
+                                    joining Queen of Hope. Our team
+                                    will follow up with you.
                                 </p>
 
                                 <button
                                     type="button"
                                     className="button-royal"
-                                    onClick={() => {
-                                        setSubmitted(false);
-
-                                        setFormData({
-                                            fullName: '',
-                                            email: '',
-                                            phone: '',
-                                            location: '',
-                                            interest: 'Women Empowerment',
-                                            reason: ''
-                                        });
-                                    }}
+                                    onClick={resetForm}
                                 >
                                     Submit Another Response
                                 </button>
@@ -343,11 +398,21 @@ function Join() {
                                     />
                                 </div>
 
+                                {error && (
+                                    <p role="alert" className="join-error">
+                                        {error}
+                                    </p>
+                                )}
+
                                 <button
                                     type="submit"
                                     className="join-submit"
+                                    disabled={submitting}
                                 >
-                                    Submit Interest
+                                    {submitting
+                                        ? 'Submitting...'
+                                        : 'Submit Interest'}
+
                                     <Send size={17} />
                                 </button>
                             </form>
