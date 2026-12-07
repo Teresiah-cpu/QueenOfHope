@@ -1,12 +1,15 @@
 
 import { Link } from 'react-router-dom';
-import { Crown } from 'lucide-react';
+import logoImage from '../assets/logo.png';
 
 function Logo() {
     return (
         <Link to="/" className="logo" aria-label="Queen of Hope Organization home">
             <span className="logo-icon">
-                <Crown size={22} strokeWidth={2} />
+                <img
+                    src={logoImage}
+                    alt="Queen of Hope Organization logo"
+                />
             </span>
 
             <span className="logo-text">

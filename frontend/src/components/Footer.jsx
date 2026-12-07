@@ -93,6 +93,15 @@ function Footer() {
                     <Link to="/volunteer">Volunteer</Link>
                     <Link to="/donate">Donate</Link>
                     <Link to="/get-help">Get Help</Link>
+
+                    {/* Administration */}
+                    <a
+                        href="http://127.0.0.1:8000/admin/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        Staff Login
+                    </a>
                 </div>
 
                 {/* Contact */}
