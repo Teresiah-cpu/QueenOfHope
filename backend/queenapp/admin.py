@@ -264,3 +264,5 @@ class GalleryImageAdmin(admin.ModelAdmin):
 
     # Arrange gallery images alphabetically by title.
     ordering = ('title',)
+
+admin.site.index_template = "admin/custom_index.html"

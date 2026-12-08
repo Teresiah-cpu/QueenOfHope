@@ -1,0 +1,337 @@
+
+{% extends "admin/index.html" %}
+
+{% load static %}
+
+{% block content %}
+
+<div class="container-fluid queen-dashboard-charts">
+
+    <div class="dashboard-header">
+        <div>
+            <h2 class="dashboard-heading">Queen of Hope Analytics</h2>
+            <p class="dashboard-description">
+                An overview of applications, donations and website engagement.
+            </p>
+        </div>
+
+        <form method="get" class="dashboard-filter-form">
+            <label for="chartRange">Reporting period</label>
+
+            <select
+                name="range"
+                id="chartRange"
+                onchange="this.form.submit()"
+            >
+                <option value="30d"
+                    {% if dashboard_chart_data.selected_range == "30d" %}selected{% endif %}>
+                    Last 30 Days
+                </option>
+
+                <option value="6m"
+                    {% if dashboard_chart_data.selected_range == "6m" %}selected{% endif %}>
+                    Last 6 Months
+                </option>
+
+                <option value="12m"
+                    {% if dashboard_chart_data.selected_range == "12m" %}selected{% endif %}>
+                    Last 12 Months
+                </option>
+
+                <option value="all"
+                    {% if dashboard_chart_data.selected_range == "all" %}selected{% endif %}>
+                    All Time
+                </option>
+            </select>
+        </form>
+    </div>
+
+    <div class="row">
+
+        <div class="col-lg-6 mb-4">
+            <div class="card chart-card">
+                <div class="card-body">
+                    <h5>Membership Growth</h5>
+                    <canvas id="membershipChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6 mb-4">
+            <div class="card chart-card">
+                <div class="card-body">
+                    <h5>Volunteer Applications</h5>
+                    <canvas id="volunteerChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6 mb-4">
+            <div class="card chart-card">
+                <div class="card-body">
+                    <h5>Successful Donations (KSh)</h5>
+                    <canvas id="donationIncomeChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6 mb-4">
+            <div class="card chart-card">
+                <div class="card-body">
+                    <h5>Donation Payment Status</h5>
+                    <canvas id="donationStatusChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6 mb-4">
+            <div class="card chart-card">
+                <div class="card-body">
+                    <h5>Website Enquiries</h5>
+                    <canvas id="enquiriesChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6 mb-4">
+            <div class="card chart-card">
+                <div class="card-body">
+                    <h5>Membership Interests</h5>
+                    <canvas id="membershipInterestChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<style>
+    .queen-dashboard-charts {
+        padding: 20px 10px;
+    }
+
+    .dashboard-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 20px;
+        flex-wrap: wrap;
+        margin-bottom: 25px;
+    }
+
+    .dashboard-heading {
+        color: #54245f;
+        font-weight: 700;
+        margin-bottom: 8px;
+    }
+
+    .dashboard-description {
+        color: #777;
+        margin-bottom: 0;
+    }
+
+    .dashboard-filter-form {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    .dashboard-filter-form label {
+        color: #54245f;
+        font-weight: 600;
+        margin: 0;
+    }
+
+    .dashboard-filter-form select {
+        min-width: 160px;
+        padding: 10px 14px;
+        border: 1px solid #e2d4e7;
+        border-radius: 8px;
+        background: #fff;
+        color: #54245f;
+        outline: none;
+    }
+
+    .dashboard-filter-form select:focus {
+        border-color: #754080;
+        box-shadow: 0 0 0 3px rgba(117, 64, 128, 0.12);
+    }
+
+    .chart-card {
+        height: 100%;
+        min-height: 340px;
+        border: 1px solid #eee3f0;
+        border-radius: 14px;
+        box-shadow: 0 4px 18px rgba(70, 30, 80, 0.06);
+    }
+
+    .chart-card h5 {
+        color: #54245f;
+        font-weight: 700;
+        margin-bottom: 22px;
+    }
+
+    .chart-card canvas {
+        max-height: 260px;
+    }
+
+    @media (max-width: 600px) {
+        .dashboard-header {
+            align-items: stretch;
+        }
+
+        .dashboard-filter-form {
+            align-items: stretch;
+            flex-direction: column;
+        }
+
+        .dashboard-filter-form select {
+            width: 100%;
+        }
+    }
+</style>
+
+{{ dashboard_chart_data|json_script:"queen-dashboard-data" }}
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const dataElement = document.getElementById("queen-dashboard-data");
+
+    if (!dataElement || typeof Chart === "undefined") {
+        return;
+    }
+
+    const data = JSON.parse(dataElement.textContent);
+
+    const purple = "#754080";
+    const gold = "#c49a45";
+
+    const commonOptions = {
+        responsive: true,
+        maintainAspectRatio: true,
+        plugins: {
+            legend: {
+                position: "bottom"
+            }
+        }
+    };
+
+    new Chart(document.getElementById("membershipChart"), {
+        type: "line",
+        data: {
+            labels: data.labels,
+            datasets: [{
+                label: "Membership applications",
+                data: data.membership,
+                borderColor: purple,
+                backgroundColor: "rgba(117, 64, 128, 0.12)",
+                fill: true,
+                tension: 0.35
+            }]
+        },
+        options: commonOptions
+    });
+
+    new Chart(document.getElementById("volunteerChart"), {
+        type: "bar",
+        data: {
+            labels: data.labels,
+            datasets: [{
+                label: "Volunteer applications",
+                data: data.volunteers,
+                backgroundColor: gold,
+                borderRadius: 6
+            }]
+        },
+        options: commonOptions
+    });
+
+    new Chart(document.getElementById("donationIncomeChart"), {
+        type: "bar",
+        data: {
+            labels: data.labels,
+            datasets: [{
+                label: "Successful donations (KSh)",
+                data: data.donation_income,
+                backgroundColor: purple,
+                borderRadius: 6
+            }]
+        },
+        options: commonOptions
+    });
+
+    new Chart(document.getElementById("donationStatusChart"), {
+        type: "doughnut",
+        data: {
+            labels: data.donation_status_labels,
+            datasets: [{
+                data: data.donation_status_values,
+                backgroundColor: [
+                    "#4b9b70",
+                    "#d6a84c",
+                    "#c65b5b",
+                    "#8c8c99"
+                ],
+                borderWidth: 2
+            }]
+        },
+        options: commonOptions
+    });
+
+    new Chart(document.getElementById("enquiriesChart"), {
+        type: "line",
+        data: {
+            labels: data.labels,
+            datasets: [
+                {
+                    label: "Contact messages",
+                    data: data.contact_messages,
+                    borderColor: purple,
+                    backgroundColor: "rgba(117, 64, 128, 0.10)",
+                    tension: 0.35
+                },
+                {
+                    label: "Support requests",
+                    data: data.support_requests,
+                    borderColor: gold,
+                    backgroundColor: "rgba(196, 154, 69, 0.10)",
+                    tension: 0.35
+                }
+            ]
+        },
+        options: commonOptions
+    });
+
+    new Chart(document.getElementById("membershipInterestChart"), {
+        type: "doughnut",
+        data: {
+            labels: data.interest_labels,
+            datasets: [{
+                data: data.interest_values,
+                backgroundColor: [
+                    "#754080",
+                    "#c49a45",
+                    "#9c78a5",
+                    "#d7b86d",
+                    "#a6a0b5",
+                    "#b66b83",
+                    "#719b91",
+                    "#d29b70"
+                ],
+                borderWidth: 2
+            }]
+        },
+        options: commonOptions
+    });
+
+});
+</script>
+
+{{ block.super }}
+
+{% endblock %}

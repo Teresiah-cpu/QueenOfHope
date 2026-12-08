@@ -17,7 +17,7 @@ load_dotenv(BASE_DIR / ".env")
 
 
 # Django security settings.
-SECRET_KEY = 'django-insecure-697!^us)x*je-v8^e0v@^0n-66u+uhzc8#r$u%v@h*^-w$=1yb'
+SECRET_KEY = 'HIDDEN'
 
 DEBUG = True
 
@@ -65,13 +65,16 @@ ROOT_URLCONF = "queen.urls"
 TEMPLATES = [
     {
         "BACKEND": "django.template.backends.django.DjangoTemplates",
-        "DIRS": [],
+        
+        "DIRS": [BASE_DIR / "templates"],
         "APP_DIRS": True,
         "OPTIONS": {
             "context_processors": [
+
                 "django.template.context_processors.request",
                 "django.contrib.auth.context_processors.auth",
                 "django.contrib.messages.context_processors.messages",
+                "queenapp.context_processors.dashboard_charts",
             ],
         },
     },
@@ -279,3 +282,34 @@ MPESA_CONSUMER_SECRET = os.getenv("MPESA_CONSUMER_SECRET")
 MPESA_SHORTCODE = os.getenv("MPESA_SHORTCODE")
 MPESA_PASSKEY = os.getenv("MPESA_PASSKEY")
 MPESA_CALLBACK_URL = os.getenv("MPESA_CALLBACK_URL")
+
+
+
+# Gmail configuration for password-reset emails.
+MAILERS = {
+    "default": {
+        "BACKEND": "django.core.mail.backends.smtp.EmailBackend",
+        "OPTIONS": {
+            "host": "smtp.gmail.com",
+            "port": 465,
+            "username": os.getenv("EMAIL_HOST_USER"),
+            "password": os.getenv("EMAIL_HOST_PASSWORD"),
+            "use_ssl": True,
+            "use_tls": False,
+            "timeout": 30,
+        },
+    },
+}
+
+DEFAULT_FROM_EMAIL = os.getenv(
+    "DEFAULT_FROM_EMAIL",
+    os.getenv("EMAIL_HOST_USER", "")
+)
+
+
+# Admin session security
+SESSION_EXPIRE_AT_BROWSER_CLOSE = True
+SESSION_COOKIE_AGE = 1800
+SESSION_SAVE_EVERY_REQUEST = True
+
+
