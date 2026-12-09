@@ -6,6 +6,7 @@ Django settings for queen project.
 from pathlib import Path
 import os
 
+import dj_database_url
 from dotenv import load_dotenv
 
 from jazzmin.menu import Group, Model
@@ -16,16 +17,38 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 load_dotenv(BASE_DIR / ".env")
 
 
-# Django security settings.
-SECRET_KEY = 'HIDDEN'
+# Environment settings.
+DEBUG = os.getenv("DJANGO_DEBUG", "True").lower() == "true"
 
-DEBUG = True
+SECRET_KEY = os.getenv(
+    "DJANGO_SECRET_KEY",
+    "REPLACE_WITH_YOUR_EXISTING_LOCAL_SECRET_KEY",
+)
 
+
+# Allowed website hosts.
 ALLOWED_HOSTS = [
     "127.0.0.1",
     "localhost",
     "subdued-rocking-occupancy.ngrok-free.dev",
 ]
+
+ALLOWED_HOSTS += [
+    host.strip()
+    for host in os.getenv("ALLOWED_HOSTS", "").split(",")
+    if host.strip()
+]
+
+render_hostname = os.getenv("RENDER_EXTERNAL_HOSTNAME")
+if render_hostname:
+    ALLOWED_HOSTS.append(render_hostname)
+
+
+# Frontend URL.
+FRONTEND_URL = os.getenv(
+    "FRONTEND_URL",
+    "http://localhost:5173",
+).rstrip("/")
 
 
 # Installed Django and third-party applications.
@@ -47,6 +70,7 @@ INSTALLED_APPS = [
 # Request and response middleware.
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
+    "whitenoise.middleware.WhiteNoiseMiddleware",
     "corsheaders.middleware.CorsMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
@@ -65,12 +89,10 @@ ROOT_URLCONF = "queen.urls"
 TEMPLATES = [
     {
         "BACKEND": "django.template.backends.django.DjangoTemplates",
-        
         "DIRS": [BASE_DIR / "templates"],
         "APP_DIRS": True,
         "OPTIONS": {
             "context_processors": [
-
                 "django.template.context_processors.request",
                 "django.contrib.auth.context_processors.auth",
                 "django.contrib.messages.context_processors.messages",
@@ -84,13 +106,24 @@ TEMPLATES = [
 WSGI_APPLICATION = "queen.wsgi.application"
 
 
-# SQLite database configuration.
-DATABASES = {
-    "default": {
-        "ENGINE": "django.db.backends.sqlite3",
-        "NAME": BASE_DIR / "db.sqlite3",
+# Use PostgreSQL on Render and SQLite locally.
+DATABASE_URL = os.getenv("DATABASE_URL")
+
+if DATABASE_URL:
+    DATABASES = {
+        "default": dj_database_url.config(
+            default=DATABASE_URL,
+            conn_max_age=600,
+            ssl_require=True,
+        )
     }
-}
+else:
+    DATABASES = {
+        "default": {
+            "ENGINE": "django.db.backends.sqlite3",
+            "NAME": BASE_DIR / "db.sqlite3",
+        }
+    }
 
 
 # Password validation rules.
@@ -118,18 +151,19 @@ USE_TZ = True
 
 
 # Static files configuration.
-STATIC_URL = "static/"
+STATIC_URL = "/static/"
+STATIC_ROOT = BASE_DIR / "staticfiles"
 
 STATICFILES_DIRS = [
-    BASE_DIR / "static",
     ("queen_gallery", BASE_DIR / "media" / "gallery"),
 ]
 
-
-# Console email configuration.
-MAILERS = {
+STORAGES = {
     "default": {
-        "BACKEND": "django.core.mail.backends.console.EmailBackend",
+        "BACKEND": "django.core.files.storage.FileSystemStorage",
+    },
+    "staticfiles": {
+        "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage",
     },
 }
 
@@ -139,10 +173,42 @@ MEDIA_URL = "/media/"
 MEDIA_ROOT = BASE_DIR / "media"
 
 
+# Email configuration.
+MAILERS = {
+    "default": {
+        "BACKEND": "django.core.mail.backends.smtp.EmailBackend",
+        "OPTIONS": {
+            "host": "smtp.gmail.com",
+            "port": 465,
+            "username": os.getenv("EMAIL_HOST_USER"),
+            "password": os.getenv("EMAIL_HOST_PASSWORD"),
+            "use_ssl": True,
+            "use_tls": False,
+            "timeout": 30,
+        },
+    },
+}
+
+DEFAULT_FROM_EMAIL = os.getenv(
+    "DEFAULT_FROM_EMAIL",
+    os.getenv("EMAIL_HOST_USER", ""),
+)
+
+
 # React frontend connection.
 CORS_ALLOWED_ORIGINS = [
-    "http://localhost:5173",
-    "http://127.0.0.1:5173",
+    origin.strip()
+    for origin in os.getenv(
+        "CORS_ALLOWED_ORIGINS",
+        "http://localhost:5173,http://127.0.0.1:5173",
+    ).split(",")
+    if origin.strip()
+]
+
+CSRF_TRUSTED_ORIGINS = [
+    origin.strip()
+    for origin in os.getenv("CSRF_TRUSTED_ORIGINS", "").split(",")
+    if origin.strip()
 ]
 
 
@@ -152,7 +218,6 @@ JAZZMIN_SETTINGS = {
     "site_header": "Queen of Hope Admin",
     "site_brand": "",
 
-    # Queen of Hope branding images.
     "site_logo": "queen_gallery/logo.png",
     "login_logo": "queen_gallery/logo.png",
     "site_logo_classes": "img-fluid",
@@ -162,11 +227,9 @@ JAZZMIN_SETTINGS = {
     ),
     "copyright": "Queen of Hope Organization",
 
-    # Dashboard navigation layout.
     "show_sidebar": True,
     "navigation_expanded": True,
 
-    # Database record counts.
     "dashboard_counts": [
         "queenapp.membershipapplication",
         "queenapp.volunteerapplication",
@@ -179,7 +242,6 @@ JAZZMIN_SETTINGS = {
         "donations.donation",
     ],
 
-    # Dashboard and sidebar model groups.
     "side_menu": [
         Group(
             "Community",
@@ -224,7 +286,6 @@ JAZZMIN_SETTINGS = {
         ),
     ],
 
-    # Model navigation icons.
     "icons": {
         "queenapp.membershipapplication": "fas fa-users",
         "queenapp.contactmessage": "fas fa-envelope",
@@ -239,21 +300,18 @@ JAZZMIN_SETTINGS = {
         "auth.group": "fas fa-users-cog",
     },
 
-    # Dashboard appearance controls.
     "show_ui_builder": True,
     "show_theme_chooser": True,
     "use_google_fonts_cdn": False,
 
-    # Main website navigation link.
     "topmenu_links": [
         {
             "name": "View Main Website",
-            "url": "http://localhost:5173",
+            "url": FRONTEND_URL,
             "new_window": True,
         },
     ],
 
-    # Admin form layout.
     "changeform_format": "horizontal_tabs",
 }
 
@@ -284,32 +342,15 @@ MPESA_PASSKEY = os.getenv("MPESA_PASSKEY")
 MPESA_CALLBACK_URL = os.getenv("MPESA_CALLBACK_URL")
 
 
-
-# Gmail configuration for password-reset emails.
-MAILERS = {
-    "default": {
-        "BACKEND": "django.core.mail.backends.smtp.EmailBackend",
-        "OPTIONS": {
-            "host": "smtp.gmail.com",
-            "port": 465,
-            "username": os.getenv("EMAIL_HOST_USER"),
-            "password": os.getenv("EMAIL_HOST_PASSWORD"),
-            "use_ssl": True,
-            "use_tls": False,
-            "timeout": 30,
-        },
-    },
-}
-
-DEFAULT_FROM_EMAIL = os.getenv(
-    "DEFAULT_FROM_EMAIL",
-    os.getenv("EMAIL_HOST_USER", "")
-)
-
-
-# Admin session security
+# Admin session security.
 SESSION_EXPIRE_AT_BROWSER_CLOSE = True
 SESSION_COOKIE_AGE = 1800
 SESSION_SAVE_EVERY_REQUEST = True
 
 
+# Production security settings.
+if not DEBUG:
+    SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+    SECURE_SSL_REDIRECT = True
+    SESSION_COOKIE_SECURE = True
+    CSRF_COOKIE_SECURE = True
