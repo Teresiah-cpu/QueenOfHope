@@ -60,6 +60,8 @@ INSTALLED_APPS = [
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
+    "cloudinary_storage",
+    "cloudinary",
     "queenapp",
     "donations",
     "rest_framework",
@@ -158,9 +160,10 @@ STATICFILES_DIRS = [
     ("queen_gallery", BASE_DIR / "media" / "gallery"),
 ]
 
+# Keep static files on WhiteNoise and store uploaded media on Cloudinary.
 STORAGES = {
     "default": {
-        "BACKEND": "django.core.files.storage.FileSystemStorage",
+        "BACKEND": "cloudinary_storage.storage.MediaCloudinaryStorage",
     },
     "staticfiles": {
         "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage",
