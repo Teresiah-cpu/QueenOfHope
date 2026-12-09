@@ -54,7 +54,7 @@ function Join() {
 
         try {
             const response = await fetch(
-                'http://127.0.0.1:8000/api/membership/',
+                'https://queen-of-hope-backend.onrender.com/api/membership/',
                 {
                     method: 'POST',
                     headers: {

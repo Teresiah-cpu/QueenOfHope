@@ -47,7 +47,7 @@ function GetHelp() {
 
         try {
             const response = await fetch(
-                'http://127.0.0.1:8000/api/support-request/',
+                'https://queen-of-hope-backend.onrender.com/api/support-request/',
                 {
                     method: 'POST',
                     headers: {

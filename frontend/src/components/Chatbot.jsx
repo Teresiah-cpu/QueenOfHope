@@ -41,7 +41,7 @@ function Chatbot() {
 
         try {
             const response = await fetch(
-                'http://127.0.0.1:8000/api/chatbot/',
+                'https://queen-of-hope-backend.onrender.com/api/chatbot/',
                 {
                     method: 'POST',
                     headers: {

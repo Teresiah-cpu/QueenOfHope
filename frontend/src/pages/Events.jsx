@@ -23,7 +23,7 @@ function Events() {
         const fetchEvents = async () => {
             try {
                 const response = await fetch(
-                    'http://127.0.0.1:8000/api/events/'
+                    'https://queen-of-hope-backend.onrender.com/api/events/'
                 );
 
                 if (!response.ok) {

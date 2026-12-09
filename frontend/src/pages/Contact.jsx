@@ -42,7 +42,7 @@ function Contact() {
 
         try {
             const response = await fetch(
-                'http://127.0.0.1:8000/api/contact/',
+                'https://queen-of-hope-backend.onrender.com/api/contact/',
                 {
                     method: 'POST',
                     headers: {

@@ -76,7 +76,7 @@ function Donate() {
                 });
 
                 const response = await fetch(
-                    `http://127.0.0.1:8000/api/donations/payment-status/?${queryParams.toString()}`
+                    `https://queen-of-hope-backend.onrender.com/api/donations/payment-status/?${queryParams.toString()}`
                 );
 
                 const data = await response.json();
@@ -193,7 +193,7 @@ function Donate() {
 
         try {
             const response = await fetch(
-                'http://127.0.0.1:8000/api/donations/create/',
+                'https://queen-of-hope-backend.onrender.com/api/donations/create/',
                 {
                     method: 'POST',
                     headers: {
@@ -250,7 +250,7 @@ function Donate() {
 
         try {
             const paymentResponse = await fetch(
-                `http://127.0.0.1:8000/api/donations/${createdDonation.donation_id}/stk-push/`,
+                `https://queen-of-hope-backend.onrender.com/api/donations/${createdDonation.donation_id}/stk-push/`,
                 {
                     method: 'POST',
                     headers: {

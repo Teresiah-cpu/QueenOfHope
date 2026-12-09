@@ -47,7 +47,7 @@ function Volunteer() {
 
         try {
             const response = await fetch(
-                'http://127.0.0.1:8000/api/volunteer/',
+                'https://queen-of-hope-backend.onrender.com/api/volunteer/',
                 {
                     method: 'POST',
                     headers: {
