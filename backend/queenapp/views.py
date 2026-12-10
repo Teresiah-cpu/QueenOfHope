@@ -46,7 +46,8 @@ def submit_membership(request):
     serializer = MembershipApplicationSerializer(data=request.data)
 
     if serializer.is_valid():
-        serializer.save()
+        user = request.user if request.user.is_authenticated else None
+        serializer.save(user=user)
 
         return Response(
             {
@@ -88,7 +89,8 @@ def submit_volunteer_application(request):
     serializer = VolunteerApplicationSerializer(data=request.data)
 
     if serializer.is_valid():
-        serializer.save()
+        user = request.user if request.user.is_authenticated else None
+        serializer.save(user=user)
 
         return Response(
             {
@@ -109,7 +111,8 @@ def submit_support_request(request):
     serializer = SupportRequestSerializer(data=request.data)
 
     if serializer.is_valid():
-        serializer.save()
+        user = request.user if request.user.is_authenticated else None
+        serializer.save(user=user)
 
         return Response(
             {

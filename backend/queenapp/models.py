@@ -1,4 +1,5 @@
 
+from django.conf import settings
 from django.db import models
 
 
@@ -14,6 +15,14 @@ class MembershipApplication(models.Model):
         ('Partnership', 'Partnership'),
         ('General Membership', 'General Membership'),
     ]
+
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name='membership_applications'
+    )
 
     full_name = models.CharField(max_length=255)
     email = models.EmailField()
@@ -61,6 +70,14 @@ class ContactMessage(models.Model):
 
 class VolunteerApplication(models.Model):
 
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name='volunteer_applications'
+    )
+
     full_name = models.CharField(max_length=255)
     email = models.EmailField()
     phone = models.CharField(max_length=20)
@@ -96,6 +113,14 @@ class SupportRequest(models.Model):
         ('WhatsApp', 'WhatsApp'),
     ]
 
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name='support_requests'
+    )
+
     full_name = models.CharField(max_length=255)
     email = models.EmailField(blank=True)
     phone = models.CharField(max_length=20, blank=True)
@@ -112,7 +137,6 @@ class SupportRequest(models.Model):
     )
 
     message = models.TextField()
-
     created_at = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
@@ -184,7 +208,6 @@ class GalleryImage(models.Model):
     )
 
     image = models.ImageField(upload_to='gallery/')
-
     description = models.TextField()
 
     def __str__(self):

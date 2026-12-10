@@ -1,6 +1,7 @@
 
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { apiRequest } from '../utils/api';
 import './GetHelp.css';
 
 function GetHelp() {
@@ -46,37 +47,13 @@ function GetHelp() {
         };
 
         try {
-            const response = await fetch(
-                'https://queen-of-hope-backend.onrender.com/api/support-request/',
-                {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json'
-                    },
-                    body: JSON.stringify(supportRequest)
-                }
-            );
-
-            const data = await response.json();
-
-            if (!response.ok) {
-                const errorMessage =
-                    typeof data === 'object'
-                        ? Object.entries(data)
-                            .map(([field, messages]) => {
-                                const readableMessages = Array.isArray(messages)
-                                    ? messages.join(', ')
-                                    : String(messages);
-
-                                return `${field}: ${readableMessages}`;
-                            })
-                            .join(' | ')
-                        : 'Please check your information and try again.';
-
-                throw new Error(
-                    errorMessage || 'Your request could not be submitted.'
-                );
-            }
+            await apiRequest('/api/support-request/', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(supportRequest)
+            });
 
             setSubmitted(true);
 

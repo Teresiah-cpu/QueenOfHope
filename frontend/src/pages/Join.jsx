@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 
 import { Link } from 'react-router-dom';
+import { apiRequest } from '../utils/api';
 
 import './Join.css';
 
@@ -53,28 +54,13 @@ function Join() {
         };
 
         try {
-            const response = await fetch(
-                'https://queen-of-hope-backend.onrender.com/api/membership/',
-                {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json'
-                    },
-                    body: JSON.stringify(membershipData)
-                }
-            );
-
-            const data = await response.json();
-
-            if (!response.ok) {
-                const errorMessage = Object.values(data)
-                    .flat()
-                    .join(' ');
-
-                throw new Error(
-                    errorMessage || 'Unable to submit your application.'
-                );
-            }
+            await apiRequest('/api/membership/', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(membershipData)
+            });
 
             setSubmitted(true);
 

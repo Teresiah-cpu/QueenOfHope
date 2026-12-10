@@ -1,6 +1,7 @@
 
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { apiRequest } from '../utils/api';
 import './Volunteer.css';
 
 function Volunteer() {
@@ -46,25 +47,13 @@ function Volunteer() {
         };
 
         try {
-            const response = await fetch(
-                'https://queen-of-hope-backend.onrender.com/api/volunteer/',
-                {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json'
-                    },
-                    body: JSON.stringify(applicationData)
-                }
-            );
-
-            const responseData = await response.json();
-
-            if (!response.ok) {
-                throw new Error(
-                    responseData.message ||
-                    JSON.stringify(responseData)
-                );
-            }
+            await apiRequest('/api/volunteer/', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(applicationData)
+            });
 
             setSubmitted(true);
 

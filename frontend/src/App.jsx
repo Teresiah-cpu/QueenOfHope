@@ -1,5 +1,5 @@
 
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 
 import Header from './components/Header';
 import Footer from './components/Footer';
@@ -18,81 +18,79 @@ import Donate from './pages/Donate';
 import GetHelp from './pages/GetHelp';
 import Volunteer from './pages/Volunteer';
 
+import Login from './pages/Login';
+import Register from './pages/Register';
+import MemberDashboard from './pages/MemberDashboard';
+
+import { AuthProvider, useAuth } from './context/AuthContext';
+
 import FloatingWhatsApp from './components/FloatingWhatsApp';
 import Chatbot from './components/Chatbot';
 import BackToTop from './components/BackToTop';
 
 import './styles/global.css';
+import './styles/account.css';
 
-// Temporary page component
-function PagePlaceholder({ title, description }) {
-    return (
-        <main className="page-content">
-            <h1>{title}</h1>
-            <p>{description}</p>
-        </main>
-    );
+function ProtectedRoute({ children }) {
+    const { user, loading } = useAuth();
+
+    if (loading) {
+        return (
+            <main className="page-content">
+                <p>Loading your account...</p>
+            </main>
+        );
+    }
+
+    return user ? children : <Navigate to="/login" replace />;
 }
 
-// Page displayed when a URL does not exist
-function NotFound() {
+function AppContent() {
     return (
-        <main className="page-content">
-            <h1>Page Not Found</h1>
-            <p>
-                Sorry, the page you are looking for could not be found.
-            </p>
-        </main>
-    );
-}
-
-function App() {
-    return (
-        <BrowserRouter>
+        <>
             <Header />
 
             <Routes>
-                {/* Home */}
                 <Route path="/" element={<Home />} />
-
-                {/* About */}
                 <Route path="/about" element={<About />} />
-
-                {/* Programs */}
                 <Route path="/programs" element={<Programs />} />
-
-                {/* Empowerment */}
                 <Route path="/empowerment" element={<Empowerment />} />
-
-                {/* Events */}
                 <Route path="/events" element={<Events />} />
-
-                {/* Meetings */}
                 <Route path="/meetings" element={<Meetings />} />
-
-                {/* Devotionals */}
                 <Route path="/devotionals" element={<Devotionals />} />
-
-                {/* Gallery */}
                 <Route path="/gallery" element={<Gallery />} />
-
-                {/* Contact */}
                 <Route path="/contact" element={<Contact />} />
 
-                {/* Membership */}
+                {/* Existing public forms */}
                 <Route path="/join" element={<Join />} />
-
-                {/* Donations */}
                 <Route path="/donate" element={<Donate />} />
-
-                {/* Get Help */}
                 <Route path="/get-help" element={<GetHelp />} />
-
-                {/* Volunteer */}
                 <Route path="/volunteer" element={<Volunteer />} />
 
-                {/* Unknown routes */}
-                <Route path="*" element={<NotFound />} />
+                {/* Member account pages */}
+                <Route path="/login" element={<Login />} />
+                <Route path="/register" element={<Register />} />
+
+                <Route
+                    path="/dashboard"
+                    element={
+                        <ProtectedRoute>
+                            <MemberDashboard />
+                        </ProtectedRoute>
+                    }
+                />
+
+                <Route
+                    path="*"
+                    element={
+                        <main className="page-content">
+                            <h1>Page Not Found</h1>
+                            <p>
+                                Sorry, the page you are looking for could not be found.
+                            </p>
+                        </main>
+                    }
+                />
             </Routes>
 
             <FloatingWhatsApp />
@@ -100,7 +98,17 @@ function App() {
             <BackToTop />
 
             <Footer />
-        </BrowserRouter>
+        </>
+    );
+}
+
+function App() {
+    return (
+        <AuthProvider>
+            <BrowserRouter>
+                <AppContent />
+            </BrowserRouter>
+        </AuthProvider>
     );
 }
 
